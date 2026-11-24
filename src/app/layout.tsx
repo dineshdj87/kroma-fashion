@@ -8,9 +8,9 @@ import { SearchModal } from '@/components/SearchModal';
 import { ToastNotification } from '@/components/ToastNotification';
 
 export const metadata: Metadata = {
-  title: 'KROMA — Premium Indian Fashion & Streetwear',
-  description: 'Designed in India. Heavyweight 280 GSM oversized tees, structured blazers, 700 GSM French terry hoodies, and verified Cash on Delivery across all Indian PIN codes.',
-  keywords: 'KROMA, Indian streetwear, fashion e-commerce India, cash on delivery clothing, oversized t-shirts, kwabey fashion, designer blazers, New Delhi fashion',
+  title: 'KROMA — Modern Streetwear & Fashion (Official Store)',
+  description: 'Buy Trendy Oversized T-Shirts, Hoodies, Cargo Pants & Tailored Streetwear. 100% Cash On Delivery Available Across India.',
+  keywords: 'KROMA, Kwabey, Indian streetwear, oversized t-shirts, cash on delivery clothing, combos 3 for 999, graphic tees, hoodies',
 };
 
 export default function RootLayout({
@@ -24,11 +24,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-white text-gray-900 selection:bg-gray-900 selection:text-white antialiased overflow-x-hidden min-h-screen flex flex-col">
+      <body className="bg-white text-gray-900 selection:bg-black selection:text-white antialiased overflow-x-hidden min-h-screen flex flex-col font-sans">
         <StoreProvider>
           {/* Main Navigation */}
           <Navbar />

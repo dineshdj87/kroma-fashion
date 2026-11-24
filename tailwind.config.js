@@ -10,6 +10,18 @@ export default {
   theme: {
     extend: {
       colors: {
+        kwabey: {
+          yellow: '#ffd100',
+          yellowLight: '#ffe600',
+          green: '#018849',
+          greenHover: '#016f3c',
+          black: '#2e2e2e',
+          dark: '#000000',
+          gray: '#efefef',
+          grayLight: '#f8f9fa',
+          muted: '#888888',
+          border: '#cccccc',
+        },
         obsidian: {
           DEFAULT: '#08090B',
           950: '#050507',
@@ -36,8 +48,8 @@ export default {
         }
       },
       fontFamily: {
-        display: ['"Cinzel"', '"Syne"', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Montserrat"', '"Cinzel"', 'sans-serif'],
+        sans: ['"Montserrat"', '"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       letterSpacing: {
@@ -46,9 +58,9 @@ export default {
         'widest-2xl': '0.5em',
       },
       animation: {
-        'marquee': 'marquee 35s linear infinite',
-        'marquee-reverse': 'marquee-reverse 35s linear infinite',
-        'pulse-subtle': 'pulseSubtle 4s ease-in-out infinite',
+        'marquee': 'marquee 25s linear infinite',
+        'marquee-reverse': 'marquee-reverse 25s linear infinite',
+        'pulse-subtle': 'pulse-subtle 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       keyframes: {
         marquee: {
@@ -59,10 +71,10 @@ export default {
           '0%': { transform: 'translateX(-50%)' },
           '100%': { transform: 'translateX(0%)' },
         },
-        pulseSubtle: {
-          '0%, 100%': { opacity: '0.8' },
-          '50%': { opacity: '0.4' },
-        },
+        'pulse-subtle': {
+          '0%, 100%': { opacity: 1 },
+          '50%': { opacity: 0.8 },
+        }
       }
     },
   },

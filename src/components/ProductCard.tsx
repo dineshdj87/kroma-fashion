@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Heart, Plus, Eye } from 'lucide-react';
+import { Heart, ShoppingBag, Eye } from 'lucide-react';
 import { Product } from '../data/types';
 import { useStore } from '../context/StoreContext';
 
@@ -18,129 +18,105 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
 
   const displayImage = isHovered && product.images[1] ? product.images[1] : product.images[0];
 
+  const handleQuickAdd = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product, 'L', product.colors[0]?.name || 'Classic Black', 1);
+  };
+
+  // Determine badge text
+  const badgeText = product.isNew
+    ? 'NEW DROP'
+    : product.isBestSeller
+    ? 'BEST SELLER'
+    : product.discountPercent && product.discountPercent > 30
+    ? 'SELLING FAST'
+    : null;
+
   return (
     <div
-      className="group relative flex flex-col bg-white border border-gray-200 transition-all duration-300 hover:shadow-lg hover:border-gray-300"
+      className="group relative flex flex-col bg-white border border-gray-200 transition-all duration-200 hover:shadow-md hover:border-gray-300"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Product Image Frame */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-50">
-        
-        {/* Badges */}
-        <div className="absolute top-3 left-3 z-10 flex flex-col space-y-1.5 pointer-events-none">
-          {product.isNew && (
-            <span className="bg-black text-[10px] font-mono tracking-wider text-white px-2.5 py-0.5 uppercase font-medium">
-              NEW
-            </span>
-          )}
-          {product.discountPercent && product.discountPercent > 0 && (
-            <span className="bg-emerald-600 text-[10px] font-mono tracking-wider text-white font-bold px-2.5 py-0.5 uppercase">
-              {product.discountPercent}% OFF
-            </span>
-          )}
-          {product.isBestSeller && !product.isNew && (
-            <span className="bg-gray-100 text-[10px] font-mono tracking-wider text-gray-900 border border-gray-300 px-2 py-0.5 uppercase font-semibold">
-              POPULAR
-            </span>
-          )}
-        </div>
-
-        {/* Wishlist Button */}
-        <button
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleWishlist(product.id);
-          }}
-          className={`absolute top-3 right-3 z-10 p-2 rounded-full transition-all duration-200 ${
-            wishlisted
-              ? 'bg-black text-white shadow-md'
-              : 'bg-white/90 text-gray-700 hover:bg-white hover:text-black shadow-sm'
-          }`}
-          aria-label="Save to wishlist"
-        >
-          <Heart className={`w-4 h-4 ${wishlisted ? 'fill-white' : ''}`} />
-        </button>
-
-        {/* Main Image with Zoom Transition */}
-        <Link href={`/products/${product.slug}`} className="block w-full h-full">
+      <Link href={`/products/${product.slug}`} className="block relative">
+        {/* Product Image (3:4 portrait format) */}
+        <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-50">
           <img
             src={displayImage}
             alt={product.name}
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           />
-        </Link>
 
-        {/* Quick Actions Drawer Overlay */}
-        <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-white via-white/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-250 ease-out flex items-center justify-between space-x-2">
+          {/* Top-Left Kwabey Urgency Pill Badge */}
+          {badgeText && (
+            <div className="absolute top-2 left-2 z-10 pointer-events-none">
+              <span className="bg-[#2e2e2e] text-white text-[9px] font-extrabold px-2 py-0.5 tracking-wider uppercase rounded-sm shadow-sm">
+                {badgeText}
+              </span>
+            </div>
+          )}
+
+          {/* Top-Right Floating Wishlist Icon */}
           <button
-            onClick={() => {
-              addToCart(product, product.sizes[0], product.colors[0]?.name || 'Standard');
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleWishlist(product.id);
             }}
-            className="flex-1 py-2.5 bg-black text-white text-[11px] font-mono font-bold tracking-wider uppercase hover:bg-gray-800 transition-all flex items-center justify-center space-x-1 shadow-sm"
+            aria-label="Wishlist"
+            className={`absolute top-2 right-2 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+              wishlisted
+                ? 'bg-black text-white shadow-md'
+                : 'bg-white/80 text-[#2e2e2e] hover:bg-white hover:text-red-500 shadow-sm'
+            }`}
           >
-            <Plus className="w-3.5 h-3.5" />
-            <span>ADD TO BAG ({product.sizes[0]})</span>
+            <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
           </button>
 
-          {onQuickView && (
-            <button
-              onClick={() => onQuickView(product)}
-              className="p-2.5 bg-white text-gray-900 border border-gray-300 hover:bg-gray-50 transition-colors shadow-sm"
-              title="Quick view"
-            >
-              <Eye className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Meta and Details */}
-      <div className="p-4 space-y-2 flex flex-col flex-1 justify-between bg-white">
-        <div>
-          <div className="flex items-center justify-between text-[11px] font-mono uppercase text-gray-500 tracking-wider">
-            <span>{product.category}</span>
-            <span>{product.madeIn}</span>
-          </div>
-
-          <Link
-            href={`/products/${product.slug}`}
-            className="block text-sm font-semibold text-gray-900 hover:text-black transition-colors line-clamp-1 mt-1"
+          {/* Quick Add To Bag Hover Pill */}
+          <button
+            onClick={handleQuickAdd}
+            className="absolute bottom-2 left-2 right-2 py-2 bg-[#018849] hover:bg-[#016f3c] text-white text-xs font-bold uppercase tracking-wider rounded transition-opacity duration-200 opacity-0 group-hover:opacity-100 flex items-center justify-center space-x-1.5 shadow-md"
           >
-            {product.name}
-          </Link>
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span>Quick Add (L)</span>
+          </button>
         </div>
 
-        {/* Price & Swatches */}
-        <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-          <div className="flex items-center space-x-2 font-mono text-sm">
-            <span className="text-gray-950 font-bold">
+        {/* Product Info Block */}
+        <div className="p-2.5 sm:p-3 flex flex-col justify-between flex-1 space-y-1">
+          {/* Category Tag */}
+          <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
+            {product.category}
+          </span>
+
+          {/* Product Title */}
+          <h3 className="text-xs sm:text-[13px] font-medium text-[#2e2e2e] line-clamp-1 group-hover:text-black transition-colors">
+            {product.name}
+          </h3>
+
+          {/* Pricing Row (Kwabey signature layout: Bold Selling Price, Strikethrough MRP, Green Discount %) */}
+          <div className="flex items-center flex-wrap pt-0.5">
+            <span className="text-xs sm:text-sm font-bold text-[#000000]">
               ₹{product.price.toLocaleString('en-IN')}
             </span>
-            {product.compareAtPrice && (
-              <span className="text-gray-400 line-through text-xs">
+
+            {product.compareAtPrice && product.compareAtPrice > product.price && (
+              <span className="text-[11px] text-[#888888] line-through ml-1.5">
                 ₹{product.compareAtPrice.toLocaleString('en-IN')}
               </span>
             )}
-          </div>
 
-          {/* Color swatches */}
-          {product.colors && product.colors.length > 0 && (
-            <div className="flex items-center space-x-1.5">
-              {product.colors.map((c, i) => (
-                <span
-                  key={i}
-                  title={c.name}
-                  className="w-3 h-3 rounded-full border border-gray-300 shadow-2xs"
-                  style={{ backgroundColor: c.hex }}
-                />
-              ))}
-            </div>
-          )}
+            {product.discountPercent && product.discountPercent > 0 && (
+              <span className="text-[11px] font-bold text-[#018849] ml-1.5">
+                -{product.discountPercent}% OFF
+              </span>
+            )}
+          </div>
         </div>
-      </div>
+      </Link>
     </div>
   );
 };
