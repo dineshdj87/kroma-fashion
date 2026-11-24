@@ -12,7 +12,6 @@ import {
   ShieldCheck,
   Plus,
   Trash2,
-  Edit,
   CheckCircle2,
   Tag,
   ArrowRight
@@ -48,7 +47,7 @@ export default function AdminDashboardPage() {
     discountPercent: 40,
     description: '',
     composition: '100% Super Combed Organic Cotton',
-    madeIn: 'New Delhi Atelier',
+    madeIn: 'New Delhi Studio',
     stockCount: 50,
     imageUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop',
   });
@@ -94,12 +93,12 @@ export default function AdminDashboardPage() {
       price: Number(newProductForm.price),
       compareAtPrice: Number(newProductForm.compareAtPrice),
       discountPercent: Number(newProductForm.discountPercent),
-      description: newProductForm.description || 'Architectural luxury silhouette.',
-      details: ['Overbuilt high-density construction', 'Surgical titanium hardware closures'],
+      description: newProductForm.description || 'Premium heavyweight streetwear staple.',
+      details: ['High density combed cotton', 'Pre-shrunk fabric to prevent shrinking'],
       composition: newProductForm.composition,
       madeIn: newProductForm.madeIn,
       images: [newProductForm.imageUrl],
-      colors: [{ name: 'Obsidian Black', hex: '#08090B' }],
+      colors: [{ name: 'Classic Black', hex: '#111827' }],
       sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
       isNew: true,
       inStock: true,
@@ -116,19 +115,19 @@ export default function AdminDashboardPage() {
     <div className="min-h-screen py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       
       {/* Admin Header */}
-      <div className="pb-6 border-b border-white/10 flex flex-col sm:flex-row justify-between sm:items-end gap-4">
+      <div className="pb-6 border-b border-gray-200 flex flex-col sm:flex-row justify-between sm:items-end gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[10px] font-mono tracking-widest-xl uppercase text-emerald-400 font-bold">
-              KROMA MAISON OPERATIONS & ATELIER CMS
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-[11px] font-mono tracking-widest uppercase text-emerald-700 font-bold">
+              Operations Center
             </span>
           </div>
-          <h1 className="font-display font-black text-3xl sm:text-4xl uppercase text-white mt-1">
-            ADMIN <span className="text-chrome">DASHBOARD</span>
+          <h1 className="font-display font-bold text-3xl sm:text-4xl text-gray-900 mt-1">
+            Store Management
           </h1>
-          <p className="text-xs font-mono text-metallic-dark mt-1">
-            Role: <strong className="text-white">{isAdmin ? 'ADMINISTRATOR (FULL ACCESS)' : 'GUEST / CUSTOMER'}</strong>
+          <p className="text-xs text-gray-500 mt-1 font-mono">
+            Active User: <strong className="text-gray-900">{isAdmin ? 'Administrator (Full Access)' : 'Guest View'}</strong>
           </p>
         </div>
 
@@ -137,109 +136,109 @@ export default function AdminDashboardPage() {
           {!isAdmin && (
             <button
               onClick={() => login('admin@kroma.in')}
-              className="px-4 py-2 bg-emerald-500 text-obsidian font-mono text-xs font-bold uppercase hover:bg-emerald-400 transition-all shadow-lg"
+              className="px-4 py-2 bg-emerald-600 text-white font-mono text-xs font-bold uppercase hover:bg-emerald-700 transition-colors rounded-md shadow-sm"
             >
-              Unlock Full Admin Rights
+              Unlock Admin Rights
             </button>
           )}
           <Link
             href="/"
-            className="px-4 py-2 border border-white/20 text-white font-mono text-xs uppercase hover:bg-white/10"
+            className="px-4 py-2 border border-gray-300 text-gray-700 font-mono text-xs uppercase hover:bg-gray-100 rounded-md transition-colors"
           >
-            Storefront →
+            Visit Storefront →
           </Link>
         </div>
       </div>
 
       {/* 1. KEY STATISTICS CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-6 gap-4 font-mono">
-        <div className="p-5 bg-obsidian-900 border border-white/10 space-y-1">
-          <div className="flex justify-between items-center text-metallic-dark text-[11px] uppercase">
+        <div className="p-5 bg-white border border-gray-200 rounded-lg shadow-sm space-y-1">
+          <div className="flex justify-between items-center text-gray-500 text-[11px] uppercase">
             <span>Total Orders</span>
-            <Package className="w-4 h-4 text-metallic" />
+            <Package className="w-4 h-4 text-gray-400" />
           </div>
-          <div className="text-2xl font-bold text-white">{totalOrders}</div>
-          <span className="text-[10px] text-emerald-400">100% Cash On Delivery</span>
+          <div className="text-2xl font-bold text-gray-900">{totalOrders}</div>
+          <span className="text-[11px] text-emerald-600 font-medium">100% Cash On Delivery</span>
         </div>
 
-        <div className="p-5 bg-obsidian-900 border border-white/10 space-y-1">
-          <div className="flex justify-between items-center text-metallic-dark text-[11px] uppercase">
+        <div className="p-5 bg-white border border-gray-200 rounded-lg shadow-sm space-y-1">
+          <div className="flex justify-between items-center text-gray-500 text-[11px] uppercase">
             <span>Total Revenue</span>
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
+            <TrendingUp className="w-4 h-4 text-emerald-600" />
           </div>
-          <div className="text-2xl font-bold text-white">
+          <div className="text-2xl font-bold text-gray-900">
             ₹{totalRevenue.toLocaleString('en-IN')}
           </div>
-          <span className="text-[10px] text-metallic-dark">Indian Rupee (INR)</span>
+          <span className="text-[11px] text-gray-500">Collected in INR</span>
         </div>
 
-        <div className="p-5 bg-obsidian-900 border border-white/10 space-y-1">
-          <div className="flex justify-between items-center text-metallic-dark text-[11px] uppercase">
-            <span>Pending Orders</span>
-            <Clock className="w-4 h-4 text-amber-400" />
+        <div className="p-5 bg-white border border-gray-200 rounded-lg shadow-sm space-y-1">
+          <div className="flex justify-between items-center text-gray-500 text-[11px] uppercase">
+            <span>Pending Dispatch</span>
+            <Clock className="w-4 h-4 text-amber-500" />
           </div>
-          <div className="text-2xl font-bold text-amber-400">{pendingOrders}</div>
-          <span className="text-[10px] text-metallic-dark">Awaiting Dispatch</span>
+          <div className="text-2xl font-bold text-amber-600">{pendingOrders}</div>
+          <span className="text-[11px] text-gray-500">Awaiting Courier</span>
         </div>
 
-        <div className="p-5 bg-obsidian-900 border border-white/10 space-y-1">
-          <div className="flex justify-between items-center text-metallic-dark text-[11px] uppercase">
-            <span>Total Products</span>
-            <ShoppingBag className="w-4 h-4 text-metallic" />
+        <div className="p-5 bg-white border border-gray-200 rounded-lg shadow-sm space-y-1">
+          <div className="flex justify-between items-center text-gray-500 text-[11px] uppercase">
+            <span>Products</span>
+            <ShoppingBag className="w-4 h-4 text-gray-400" />
           </div>
-          <div className="text-2xl font-bold text-white">{products.length}</div>
-          <span className="text-[10px] text-metallic-dark">Active Silhouettes</span>
+          <div className="text-2xl font-bold text-gray-900">{products.length}</div>
+          <span className="text-[11px] text-gray-500">Active Catalog Items</span>
         </div>
 
-        <div className="p-5 bg-obsidian-900 border border-white/10 space-y-1">
-          <div className="flex justify-between items-center text-metallic-dark text-[11px] uppercase">
+        <div className="p-5 bg-white border border-gray-200 rounded-lg shadow-sm space-y-1">
+          <div className="flex justify-between items-center text-gray-500 text-[11px] uppercase">
             <span>Low Stock</span>
-            <AlertTriangle className="w-4 h-4 text-red-400" />
+            <AlertTriangle className="w-4 h-4 text-red-500" />
           </div>
-          <div className="text-2xl font-bold text-red-400">{lowStockProducts}</div>
-          <span className="text-[10px] text-metallic-dark">&lt; 15 pieces left</span>
+          <div className="text-2xl font-bold text-red-600">{lowStockProducts}</div>
+          <span className="text-[11px] text-gray-500">&lt; 15 units left</span>
         </div>
 
-        <div className="p-5 bg-obsidian-900 border border-white/10 space-y-1">
-          <div className="flex justify-between items-center text-metallic-dark text-[11px] uppercase">
-            <span>Patrons</span>
-            <Users className="w-4 h-4 text-metallic" />
+        <div className="p-5 bg-white border border-gray-200 rounded-lg shadow-sm space-y-1">
+          <div className="flex justify-between items-center text-gray-500 text-[11px] uppercase">
+            <span>Customers</span>
+            <Users className="w-4 h-4 text-gray-400" />
           </div>
-          <div className="text-2xl font-bold text-white">{Math.max(uniqueCustomers, 14)}</div>
-          <span className="text-[10px] text-emerald-400">Verified Buyers</span>
+          <div className="text-2xl font-bold text-gray-900">{Math.max(uniqueCustomers, 14)}</div>
+          <span className="text-[11px] text-emerald-600 font-medium">Verified Buyers</span>
         </div>
       </div>
 
       {/* 2. ADMIN TABS NAVIGATION */}
-      <div className="flex border-b border-white/10 font-mono text-xs overflow-x-auto">
+      <div className="flex border-b border-gray-200 text-xs overflow-x-auto">
         <button
           onClick={() => setActiveTab('orders')}
-          className={`py-3 px-6 border-b-2 font-bold uppercase tracking-wider transition-colors whitespace-nowrap ${
+          className={`py-3 px-5 border-b-2 font-semibold uppercase tracking-wider transition-colors whitespace-nowrap ${
             activeTab === 'orders'
-              ? 'border-white text-white bg-white/5'
-              : 'border-transparent text-metallic-dark hover:text-white'
+              ? 'border-black text-black'
+              : 'border-transparent text-gray-500 hover:text-black'
           }`}
         >
-          Customer Orders ({orders.length})
+          Orders ({orders.length})
         </button>
 
         <button
           onClick={() => setActiveTab('products')}
-          className={`py-3 px-6 border-b-2 font-bold uppercase tracking-wider transition-colors whitespace-nowrap ${
+          className={`py-3 px-5 border-b-2 font-semibold uppercase tracking-wider transition-colors whitespace-nowrap ${
             activeTab === 'products'
-              ? 'border-white text-white bg-white/5'
-              : 'border-transparent text-metallic-dark hover:text-white'
+              ? 'border-black text-black'
+              : 'border-transparent text-gray-500 hover:text-black'
           }`}
         >
-          Catalog & Inventory ({products.length})
+          Product Catalog ({products.length})
         </button>
 
         <button
           onClick={() => setActiveTab('coupons')}
-          className={`py-3 px-6 border-b-2 font-bold uppercase tracking-wider transition-colors whitespace-nowrap ${
+          className={`py-3 px-5 border-b-2 font-semibold uppercase tracking-wider transition-colors whitespace-nowrap ${
             activeTab === 'coupons'
-              ? 'border-white text-white bg-white/5'
-              : 'border-transparent text-metallic-dark hover:text-white'
+              ? 'border-black text-black'
+              : 'border-transparent text-gray-500 hover:text-black'
           }`}
         >
           Coupons & Discounts
@@ -247,10 +246,10 @@ export default function AdminDashboardPage() {
 
         <button
           onClick={() => setActiveTab('analytics')}
-          className={`py-3 px-6 border-b-2 font-bold uppercase tracking-wider transition-colors whitespace-nowrap ${
+          className={`py-3 px-5 border-b-2 font-semibold uppercase tracking-wider transition-colors whitespace-nowrap ${
             activeTab === 'analytics'
-              ? 'border-white text-white bg-white/5'
-              : 'border-transparent text-metallic-dark hover:text-white'
+              ? 'border-black text-black'
+              : 'border-transparent text-gray-500 hover:text-black'
           }`}
         >
           Sales & Logistics Analytics
@@ -261,17 +260,17 @@ export default function AdminDashboardPage() {
       {activeTab === 'orders' && (
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-            <h3 className="font-display font-bold uppercase text-base tracking-wider text-white">
-              Customer Cash On Delivery Orders
+            <h3 className="font-display font-bold text-base text-gray-900">
+              Customer Orders (Cash on Delivery)
             </h3>
 
             {/* Filter by Status */}
-            <div className="flex items-center space-x-2 font-mono text-xs">
-              <span className="text-metallic-dark uppercase text-[11px]">Filter Status:</span>
+            <div className="flex items-center space-x-2 text-xs">
+              <span className="text-gray-500 uppercase text-[11px] font-semibold">Filter Status:</span>
               <select
                 value={selectedStatusFilter}
                 onChange={(e) => setSelectedStatusFilter(e.target.value)}
-                className="bg-obsidian-900 border border-white/20 text-white px-3 py-1.5 uppercase focus:outline-none"
+                className="bg-white border border-gray-300 text-gray-900 rounded-md px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-black text-xs"
               >
                 <option value="all">All Statuses ({orders.length})</option>
                 {orderStatuses.map((st) => (
@@ -283,53 +282,53 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-white/10 bg-obsidian-900">
-            <table className="w-full text-left font-mono text-xs">
-              <thead className="bg-obsidian-950 text-metallic uppercase tracking-wider border-b border-white/10 text-[11px]">
+          <div className="overflow-x-auto border border-gray-200 rounded-lg bg-white shadow-sm">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-gray-50 text-gray-500 uppercase tracking-wider border-b border-gray-200 text-[11px]">
                 <tr>
-                  <th className="py-3 px-4">Order ID & Date</th>
-                  <th className="py-3 px-4">Customer & City</th>
-                  <th className="py-3 px-4">Items Reserved</th>
-                  <th className="py-3 px-4">COD Total</th>
-                  <th className="py-3 px-4">Update Order Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3 px-4 font-semibold">Order ID & Date</th>
+                  <th className="py-3 px-4 font-semibold">Customer & City</th>
+                  <th className="py-3 px-4 font-semibold">Ordered Items</th>
+                  <th className="py-3 px-4 font-semibold">COD Total</th>
+                  <th className="py-3 px-4 font-semibold">Update Status</th>
+                  <th className="py-3 px-4 text-right font-semibold">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-luxury-white">
+              <tbody className="divide-y divide-gray-100">
                 {filteredOrders.map((order) => (
-                  <tr key={order.id} className="hover:bg-white/5 transition-colors">
-                    <td className="py-4 px-4 font-bold text-white">
+                  <tr key={order.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="py-4 px-4 font-bold text-gray-900">
                       <div>{order.orderNumber}</div>
-                      <span className="text-[10px] text-metallic-dark font-normal">
+                      <span className="text-[11px] text-gray-500 font-normal">
                         {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                       </span>
                     </td>
                     <td className="py-4 px-4">
-                      <div className="font-semibold text-white">{order.customerName}</div>
-                      <div className="text-[10px] text-metallic-dark">
+                      <div className="font-semibold text-gray-900">{order.customerName}</div>
+                      <div className="text-[11px] text-gray-500">
                         +91 {order.customerMobile} • {order.shippingAddress.city} ({order.shippingAddress.pincode})
                       </div>
                     </td>
-                    <td className="py-4 px-4 text-metallic-light">
+                    <td className="py-4 px-4 text-gray-600">
                       {order.items.map((i, idx) => (
                         <div key={idx} className="line-clamp-1">
                           {i.quantity}x {i.name} ({i.size})
                         </div>
                       ))}
                     </td>
-                    <td className="py-4 px-4 font-bold text-white">
+                    <td className="py-4 px-4 font-bold text-gray-900">
                       ₹{order.totalAmount.toLocaleString('en-IN')}
                     </td>
                     <td className="py-4 px-4">
                       <select
                         value={order.orderStatus}
                         onChange={(e) => updateOrderStatus(order.orderNumber, e.target.value as OrderStatus)}
-                        className={`text-xs font-mono font-bold uppercase px-2.5 py-1.5 border focus:outline-none ${
+                        className={`text-xs font-semibold rounded px-2.5 py-1.5 border focus:outline-none ${
                           order.orderStatus === 'Delivered'
-                            ? 'bg-emerald-950/80 border-emerald-400 text-emerald-300'
+                            ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                             : order.orderStatus === 'Cancelled'
-                            ? 'bg-red-950/80 border-red-400 text-red-300'
-                            : 'bg-obsidian-950 border-white/20 text-white'
+                            ? 'bg-red-50 border-red-300 text-red-800'
+                            : 'bg-white border-gray-300 text-gray-900'
                         }`}
                       >
                         {orderStatuses.map((st) => (
@@ -342,9 +341,9 @@ export default function AdminDashboardPage() {
                     <td className="py-4 px-4 text-right">
                       <Link
                         href={`/track-order?id=${order.orderNumber}`}
-                        className="px-2.5 py-1 bg-white/10 hover:bg-white hover:text-obsidian text-white text-[11px] uppercase transition-all"
+                        className="px-3 py-1 bg-gray-100 hover:bg-black hover:text-white text-gray-800 text-xs font-medium rounded transition-colors"
                       >
-                        View
+                        Details
                       </Link>
                     </td>
                   </tr>
@@ -359,43 +358,43 @@ export default function AdminDashboardPage() {
       {activeTab === 'products' && (
         <div className="space-y-6">
           <div className="flex justify-between items-center">
-            <h3 className="font-display font-bold uppercase text-base tracking-wider text-white">
-              Atelier Garments & Inventory Stock
+            <h3 className="font-display font-bold text-base text-gray-900">
+              Inventory & Products
             </h3>
             <button
               onClick={() => setIsAddProductOpen(true)}
-              className="px-4 py-2 bg-white text-obsidian font-mono text-xs font-bold uppercase flex items-center space-x-1.5 hover:bg-metallic-light transition-all"
+              className="px-4 py-2 bg-black text-white text-xs font-mono font-bold uppercase rounded-md flex items-center space-x-1.5 hover:bg-gray-800 transition-colors shadow-sm"
             >
               <Plus className="w-4 h-4" />
-              <span>Add New Product</span>
+              <span>Add Product</span>
             </button>
           </div>
 
           {/* Add Product Modal */}
           {isAddProductOpen && (
-            <div className="p-6 bg-obsidian-900 border border-white/20 space-y-4 font-mono text-xs">
-              <h4 className="text-white font-bold uppercase border-b border-white/10 pb-2">
-                Add New Silhouette to KROMA Catalog
+            <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-sm space-y-4 text-xs">
+              <h4 className="text-gray-900 font-bold uppercase border-b border-gray-200 pb-2">
+                Add New Product to Catalog
               </h4>
               <form onSubmit={handleCreateProduct} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-metallic-dark uppercase block mb-1">Product Name *</label>
+                  <label className="text-gray-700 font-semibold block mb-1">Product Title *</label>
                   <input
                     type="text"
                     required
                     value={newProductForm.name}
                     onChange={(e) => setNewProductForm({ ...newProductForm, name: e.target.value })}
-                    placeholder="e.g. Acid-Wash Cybernetic Oversized Tee"
-                    className="w-full bg-obsidian-950 border border-white/20 p-2.5 text-white"
+                    placeholder="e.g. Heavyweight Boxy Graphic Tee"
+                    className="w-full bg-white border border-gray-300 rounded-md p-2.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black"
                   />
                 </div>
 
                 <div>
-                  <label className="text-metallic-dark uppercase block mb-1">Category *</label>
+                  <label className="text-gray-700 font-semibold block mb-1">Category *</label>
                   <select
                     value={newProductForm.category}
                     onChange={(e) => setNewProductForm({ ...newProductForm, category: e.target.value })}
-                    className="w-full bg-obsidian-950 border border-white/20 p-2.5 text-white"
+                    className="w-full bg-white border border-gray-300 rounded-md p-2.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black"
                   >
                     <option value="Oversized T-Shirts">Oversized T-Shirts</option>
                     <option value="Outerwear">Outerwear</option>
@@ -408,80 +407,80 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="text-metallic-dark uppercase block mb-1">Selling Price (₹ INR) *</label>
+                  <label className="text-gray-700 font-semibold block mb-1">Selling Price (₹) *</label>
                   <input
                     type="number"
                     required
                     value={newProductForm.price}
                     onChange={(e) => setNewProductForm({ ...newProductForm, price: Number(e.target.value) })}
-                    className="w-full bg-obsidian-950 border border-white/20 p-2.5 text-white"
+                    className="w-full bg-white border border-gray-300 rounded-md p-2.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black"
                   />
                 </div>
 
                 <div>
-                  <label className="text-metallic-dark uppercase block mb-1">Compare At Price (₹ INR)</label>
+                  <label className="text-gray-700 font-semibold block mb-1">Original Price (₹)</label>
                   <input
                     type="number"
                     value={newProductForm.compareAtPrice}
                     onChange={(e) => setNewProductForm({ ...newProductForm, compareAtPrice: Number(e.target.value) })}
-                    className="w-full bg-obsidian-950 border border-white/20 p-2.5 text-white"
+                    className="w-full bg-white border border-gray-300 rounded-md p-2.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black"
                   />
                 </div>
 
                 <div>
-                  <label className="text-metallic-dark uppercase block mb-1">Stock Quantity *</label>
+                  <label className="text-gray-700 font-semibold block mb-1">Stock Quantity *</label>
                   <input
                     type="number"
                     required
                     value={newProductForm.stockCount}
                     onChange={(e) => setNewProductForm({ ...newProductForm, stockCount: Number(e.target.value) })}
-                    className="w-full bg-obsidian-950 border border-white/20 p-2.5 text-white"
+                    className="w-full bg-white border border-gray-300 rounded-md p-2.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black"
                   />
                 </div>
 
                 <div>
-                  <label className="text-metallic-dark uppercase block mb-1">Gender *</label>
+                  <label className="text-gray-700 font-semibold block mb-1">Gender *</label>
                   <select
                     value={newProductForm.gender}
                     onChange={(e) => setNewProductForm({ ...newProductForm, gender: e.target.value as any })}
-                    className="w-full bg-obsidian-950 border border-white/20 p-2.5 text-white"
+                    className="w-full bg-white border border-gray-300 rounded-md p-2.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black"
                   >
-                    <option value="men">Men's</option>
-                    <option value="women">Women's</option>
+                    <option value="men">Men&apos;s</option>
+                    <option value="women">Women&apos;s</option>
                     <option value="unisex">Unisex</option>
                   </select>
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-metallic-dark uppercase block mb-1">Image URL *</label>
+                  <label className="text-gray-700 font-semibold block mb-1">Image URL *</label>
                   <input
                     type="url"
                     required
                     value={newProductForm.imageUrl}
                     onChange={(e) => setNewProductForm({ ...newProductForm, imageUrl: e.target.value })}
-                    className="w-full bg-obsidian-950 border border-white/20 p-2.5 text-white"
+                    className="w-full bg-white border border-gray-300 rounded-md p-2.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-metallic-dark uppercase block mb-1">Description</label>
+                  <label className="text-gray-700 font-semibold block mb-1">Description</label>
                   <textarea
                     rows={2}
                     value={newProductForm.description}
                     onChange={(e) => setNewProductForm({ ...newProductForm, description: e.target.value })}
-                    placeholder="Enter garment details and architectural construction notes..."
-                    className="w-full bg-obsidian-950 border border-white/20 p-2.5 text-white"
+                    placeholder="Enter garment details, fabric notes, and washing instructions..."
+                    className="w-full bg-white border border-gray-300 rounded-md p-2.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black"
                   />
                 </div>
 
                 <div className="sm:col-span-2 flex gap-2 pt-2">
-                  <button type="submit" className="px-6 py-2.5 bg-white text-obsidian font-bold uppercase">
-                    Publish Product
+                  <button type="submit" className="px-6 py-2.5 bg-black text-white rounded-md font-mono text-xs font-bold uppercase hover:bg-gray-800 transition-colors">
+                    Add Product
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsAddProductOpen(false)}
-                    className="px-5 py-2.5 border border-white/20 text-metallic"
+                    className="px-5 py-2.5 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100 transition-colors"
                   >
                     Cancel
                   </button>
@@ -491,30 +490,30 @@ export default function AdminDashboardPage() {
           )}
 
           {/* Products List Table */}
-          <div className="overflow-x-auto border border-white/10 bg-obsidian-900 font-mono text-xs">
+          <div className="overflow-x-auto border border-gray-200 rounded-lg bg-white shadow-sm text-xs">
             <table className="w-full text-left">
-              <thead className="bg-obsidian-950 text-metallic uppercase tracking-wider border-b border-white/10 text-[11px]">
+              <thead className="bg-gray-50 text-gray-500 uppercase tracking-wider border-b border-gray-200 text-[11px]">
                 <tr>
-                  <th className="py-3 px-4">Silhouette</th>
-                  <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4">Price</th>
-                  <th className="py-3 px-4">Inventory Stock</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Delete</th>
+                  <th className="py-3 px-4 font-semibold">Product</th>
+                  <th className="py-3 px-4 font-semibold">Category</th>
+                  <th className="py-3 px-4 font-semibold">Price</th>
+                  <th className="py-3 px-4 font-semibold">Inventory</th>
+                  <th className="py-3 px-4 font-semibold">Stock Status</th>
+                  <th className="py-3 px-4 text-right font-semibold">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-luxury-white">
+              <tbody className="divide-y divide-gray-100">
                 {products.map((p) => (
-                  <tr key={p.id} className="hover:bg-white/5 transition-colors">
+                  <tr key={p.id} className="hover:bg-gray-50 transition-colors">
                     <td className="py-3 px-4 flex items-center space-x-3">
-                      <img src={p.images[0]} alt={p.name} className="w-9 h-12 object-cover border border-white/10 shrink-0" />
+                      <img src={p.images[0]} alt={p.name} className="w-10 h-12 object-cover rounded border border-gray-200 shrink-0" />
                       <div>
-                        <div className="font-semibold text-white line-clamp-1">{p.name}</div>
-                        <div className="text-[10px] text-metallic-dark">{p.madeIn} • {p.gender.toUpperCase()}</div>
+                        <div className="font-semibold text-gray-900 line-clamp-1">{p.name}</div>
+                        <div className="text-[11px] text-gray-500">{p.madeIn} • {p.gender.toUpperCase()}</div>
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-metallic-light">{p.category}</td>
-                    <td className="py-3 px-4 font-bold text-white">
+                    <td className="py-3 px-4 text-gray-600">{p.category}</td>
+                    <td className="py-3 px-4 font-bold text-gray-900">
                       ₹{p.price.toLocaleString('en-IN')}
                     </td>
                     <td className="py-3 px-4">
@@ -523,14 +522,14 @@ export default function AdminDashboardPage() {
                           type="number"
                           value={p.stockCount}
                           onChange={(e) => updateProduct(p.id, { stockCount: Number(e.target.value) })}
-                          className="w-16 bg-obsidian-950 border border-white/20 p-1 text-center font-bold text-white text-xs"
+                          className="w-16 bg-white border border-gray-300 rounded p-1 text-center font-bold text-gray-900 text-xs focus:ring-1 focus:ring-black"
                         />
-                        <span className="text-[10px] text-metallic-dark">pcs</span>
+                        <span className="text-[11px] text-gray-500">units</span>
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 text-[10px] uppercase font-bold ${
-                        p.stockCount > 15 ? 'text-emerald-400 bg-emerald-950/60' : 'text-red-400 bg-red-950/60'
+                      <span className={`px-2 py-0.5 text-[11px] font-semibold rounded-full ${
+                        p.stockCount > 15 ? 'text-emerald-700 bg-emerald-50' : 'text-red-700 bg-red-50'
                       }`}>
                         {p.stockCount > 15 ? 'In Stock' : 'Low Stock'}
                       </span>
@@ -538,7 +537,7 @@ export default function AdminDashboardPage() {
                     <td className="py-3 px-4 text-right">
                       <button
                         onClick={() => deleteProduct(p.id)}
-                        className="p-1 text-metallic-dark hover:text-red-400 transition-colors"
+                        className="p-1.5 text-gray-400 hover:text-red-600 rounded transition-colors"
                         title="Delete product"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -554,23 +553,23 @@ export default function AdminDashboardPage() {
 
       {/* 5. COUPONS TAB */}
       {activeTab === 'coupons' && (
-        <div className="space-y-6 font-mono text-xs">
-          <h3 className="font-display font-bold uppercase text-base tracking-wider text-white">
-            Active Promotional Discount Codes
+        <div className="space-y-6 text-xs">
+          <h3 className="font-display font-bold text-base text-gray-900">
+            Active Discount Coupons
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {VALID_COUPONS.map((coupon) => (
-              <div key={coupon.code} className="p-5 bg-obsidian-900 border border-white/10 space-y-2">
+              <div key={coupon.code} className="p-5 bg-white border border-gray-200 rounded-lg shadow-sm space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="text-white font-bold text-sm tracking-widest">{coupon.code}</span>
-                  <span className="px-2 py-0.5 bg-emerald-950/60 text-emerald-400 text-[10px] font-bold">
+                  <span className="text-gray-900 font-bold font-mono text-sm tracking-wide">{coupon.code}</span>
+                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold rounded">
                     {coupon.discountPercent}% OFF
                   </span>
                 </div>
-                <p className="text-metallic-light text-[11px]">{coupon.description}</p>
-                <div className="text-[10px] text-metallic-dark pt-1 border-t border-white/5">
-                  Min Purchase: ₹{coupon.minPurchase.toLocaleString('en-IN')}
+                <p className="text-gray-600 text-[11px]">{coupon.description}</p>
+                <div className="text-[11px] text-gray-400 pt-1 border-t border-gray-100 font-mono">
+                  Min Order: ₹{coupon.minPurchase.toLocaleString('en-IN')}
                 </div>
               </div>
             ))}
@@ -580,30 +579,30 @@ export default function AdminDashboardPage() {
 
       {/* 6. ANALYTICS TAB */}
       {activeTab === 'analytics' && (
-        <div className="space-y-6 font-mono text-xs">
-          <h3 className="font-display font-bold uppercase text-base tracking-wider text-white">
-            Sales & Courier Performance Analytics
+        <div className="space-y-6 text-xs">
+          <h3 className="font-display font-bold text-base text-gray-900">
+            Logistics & Delivery Performance
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-obsidian-900 border border-white/10 space-y-3">
-              <span className="text-metallic-dark uppercase text-[10px]">Payment Settlement</span>
-              <div className="text-2xl font-bold text-emerald-400">100% COD</div>
-              <p className="text-metallic-light text-xs">Zero payment gateway commission fees. Direct cash reconciliation with logistics partners.</p>
+            <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-sm space-y-2">
+              <span className="text-gray-500 uppercase text-[10px] font-semibold">Payment Method</span>
+              <div className="text-2xl font-bold text-emerald-600">100% Cash On Delivery</div>
+              <p className="text-gray-600 text-xs">Zero online gateway failure rates or credit card chargebacks. Direct courier cash reconciliation.</p>
             </div>
 
-            <div className="p-6 bg-obsidian-900 border border-white/10 space-y-3">
-              <span className="text-metallic-dark uppercase text-[10px]">Courier Partners</span>
-              <div className="text-xl font-bold text-white">BlueDart & Delhivery</div>
-              <p className="text-metallic-light text-xs">Coverage across 19,000+ Indian PIN codes with average delivery window of 3.8 days.</p>
+            <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-sm space-y-2">
+              <span className="text-gray-500 uppercase text-[10px] font-semibold">Logistics Coverage</span>
+              <div className="text-xl font-bold text-gray-900">BlueDart & Delhivery</div>
+              <p className="text-gray-600 text-xs">Reaching 19,000+ PIN codes across India with average transit time of 3 to 4 business days.</p>
             </div>
 
-            <div className="p-6 bg-obsidian-900 border border-white/10 space-y-3">
-              <span className="text-metallic-dark uppercase text-[10px]">Average Order Value (AOV)</span>
-              <div className="text-2xl font-bold text-white">
+            <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-sm space-y-2">
+              <span className="text-gray-500 uppercase text-[10px] font-semibold">Average Order Value</span>
+              <div className="text-2xl font-bold text-gray-900">
                 ₹{totalOrders > 0 ? Math.round(totalRevenue / totalOrders).toLocaleString('en-IN') : 0}
               </div>
-              <p className="text-metallic-light text-xs">Consistently high cart value driven by luxury outerwear and bundle reservations.</p>
+              <p className="text-gray-600 text-xs">Healthy basket size driven by multiple items per Cash on Delivery order.</p>
             </div>
           </div>
         </div>

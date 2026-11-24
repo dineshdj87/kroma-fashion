@@ -5,190 +5,126 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Search, ShoppingBag, Heart, User, Menu, X, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { BRAND_NAME, COLLECTIONS } from '../data/products';
+import { BRAND_NAME } from '../data/products';
 import { AnnouncementBar } from './AnnouncementBar';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [collectionsHover, setCollectionsHover] = useState(false);
   const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen, user } = useStore();
   const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on page transition
   useEffect(() => {
     setMobileMenuOpen(false);
-    setCollectionsHover(false);
   }, [pathname]);
+
+  const navLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'Men', href: '/collections/men' },
+    { label: 'Women', href: '/collections/women' },
+    { label: 'New In', href: '/collections/new-arrivals' },
+    { label: 'Best Sellers', href: '/collections/best-sellers' },
+    { label: 'Track Order', href: '/track-order' },
+    { label: 'Our Story', href: '/about' },
+  ];
 
   return (
     <>
       {/* Top Announcement Bar */}
       <AnnouncementBar />
 
-      {/* Main Luxury Header */}
+      {/* Main Clean White Header */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-500 ${
-          isScrolled
-            ? 'bg-obsidian-900/95 backdrop-blur-xl border-b border-white/10 shadow-2xl py-3.5'
-            : 'bg-gradient-to-b from-obsidian-900/98 via-obsidian-900/70 to-transparent py-4 sm:py-5'
+        className={`sticky top-0 z-40 transition-all duration-300 bg-white border-b ${
+          isScrolled ? 'border-gray-200 shadow-sm py-3' : 'border-gray-100 py-4 sm:py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           
           {/* Left: Navigation links */}
-          <nav className="hidden lg:flex items-center space-x-7 text-[12px] uppercase tracking-widest font-medium">
-            <Link
-              href="/"
-              className={`transition-colors relative group py-1 ${
-                pathname === '/' ? 'text-white font-semibold' : 'text-luxury-offwhite/80 hover:text-white'
-              }`}
-            >
-              Home
-              <span className={`absolute bottom-0 left-0 h-[1px] bg-metallic transition-all duration-300 ${
-                pathname === '/' ? 'w-full' : 'w-0 group-hover:w-full'
-              }`} />
-            </Link>
-
-            <Link
-              href="/collections/men"
-              className={`transition-colors relative group py-1 ${
-                pathname === '/collections/men' ? 'text-white font-semibold' : 'text-luxury-offwhite/80 hover:text-white'
-              }`}
-            >
-              Men
-              <span className={`absolute bottom-0 left-0 h-[1px] bg-metallic transition-all duration-300 ${
-                pathname === '/collections/men' ? 'w-full' : 'w-0 group-hover:w-full'
-              }`} />
-            </Link>
-
-            <Link
-              href="/collections/women"
-              className={`transition-colors relative group py-1 ${
-                pathname === '/collections/women' ? 'text-white font-semibold' : 'text-luxury-offwhite/80 hover:text-white'
-              }`}
-            >
-              Women
-              <span className={`absolute bottom-0 left-0 h-[1px] bg-metallic transition-all duration-300 ${
-                pathname === '/collections/women' ? 'w-full' : 'w-0 group-hover:w-full'
-              }`} />
-            </Link>
-
-            <Link
-              href="/collections/new-arrivals"
-              className={`transition-colors relative group py-1 ${
-                pathname === '/collections/new-arrivals' ? 'text-white font-semibold' : 'text-luxury-offwhite/80 hover:text-white'
-              }`}
-            >
-              New Arrivals
-              <span className={`absolute bottom-0 left-0 h-[1px] bg-metallic transition-all duration-300 ${
-                pathname === '/collections/new-arrivals' ? 'w-full' : 'w-0 group-hover:w-full'
-              }`} />
-            </Link>
-
-            <Link
-              href="/collections/best-sellers"
-              className={`transition-colors relative group py-1 ${
-                pathname === '/collections/best-sellers' ? 'text-white font-semibold' : 'text-luxury-offwhite/80 hover:text-white'
-              }`}
-            >
-              Best Sellers
-              <span className={`absolute bottom-0 left-0 h-[1px] bg-metallic transition-all duration-300 ${
-                pathname === '/collections/best-sellers' ? 'w-full' : 'w-0 group-hover:w-full'
-              }`} />
-            </Link>
-
-            <Link
-              href="/track-order"
-              className={`transition-colors relative group py-1 ${
-                pathname === '/track-order' ? 'text-white font-semibold' : 'text-luxury-offwhite/80 hover:text-white'
-              }`}
-            >
-              Track Order
-              <span className={`absolute bottom-0 left-0 h-[1px] bg-metallic transition-all duration-300 ${
-                pathname === '/track-order' ? 'w-full' : 'w-0 group-hover:w-full'
-              }`} />
-            </Link>
-
-            <Link
-              href="/about"
-              className={`transition-colors relative group py-1 ${
-                pathname === '/about' ? 'text-white font-semibold' : 'text-luxury-offwhite/80 hover:text-white'
-              }`}
-            >
-              About
-              <span className={`absolute bottom-0 left-0 h-[1px] bg-metallic transition-all duration-300 ${
-                pathname === '/about' ? 'w-full' : 'w-0 group-hover:w-full'
-              }`} />
-            </Link>
+          <nav className="hidden lg:flex items-center space-x-7 text-[13px] uppercase tracking-wider font-medium text-gray-700">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`transition-colors relative py-1 hover:text-black ${
+                  pathname === link.href ? 'text-black font-bold' : ''
+                }`}
+              >
+                {link.label}
+                {pathname === link.href && (
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-black" />
+                )}
+              </Link>
+            ))}
           </nav>
 
-          {/* Center: Luxury Logo Wordmark */}
+          {/* Center: Brand Logo Wordmark */}
           <Link
             href="/"
             className="group flex flex-col items-center justify-center focus:outline-none"
           >
-            <span className="font-display font-extrabold text-2xl md:text-3xl tracking-[0.28em] text-white group-hover:text-chrome transition-all duration-300">
+            <span className="font-display font-black text-2xl md:text-3xl tracking-[0.25em] text-black">
               {BRAND_NAME}
             </span>
-            <span className="text-[8px] font-mono tracking-widest-2xl text-metallic-dark uppercase -mt-0.5 group-hover:text-metallic transition-colors">
-              NEW DELHI • MILAN
+            <span className="text-[9px] font-mono tracking-widest text-gray-500 uppercase -mt-0.5">
+              NEW DELHI • INDIA
             </span>
           </Link>
 
-          {/* Right: Actions (Search, Account, Wishlist, Bag, Mobile Toggle) */}
-          <div className="flex items-center space-x-3.5 sm:space-x-5 text-luxury-offwhite/90">
+          {/* Right: Actions */}
+          <div className="flex items-center space-x-4 sm:space-x-6 text-gray-800">
             
             {/* Search */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="p-1.5 hover:text-white transition-colors hover:scale-105 duration-200"
+              className="p-1 hover:text-black transition-colors"
               aria-label="Search Catalog"
               title="Search"
             >
-              <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+              <Search className="w-5 h-5" />
             </button>
 
             {/* Account */}
             <Link
               href={user ? "/account" : "/account/login"}
-              className="p-1.5 hover:text-white transition-colors hover:scale-105 duration-200 hidden sm:block"
+              className="p-1 hover:text-black transition-colors hidden sm:block"
               aria-label="Customer Account"
               title={user ? `Account (${user.fullName})` : "Sign In"}
             >
-              <User className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+              <User className="w-5 h-5" />
             </Link>
 
             {/* Wishlist */}
             <Link
               href="/wishlist"
-              className="p-1.5 hover:text-white transition-colors hover:scale-105 duration-200 relative hidden sm:block"
+              className="p-1 hover:text-black transition-colors relative hidden sm:block"
               aria-label="Saved Wishlist"
               title="Wishlist"
             >
-              <Heart className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+              <Heart className="w-5 h-5" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-metallic animate-ping" />
+                <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-black animate-ping" />
               )}
             </Link>
 
             {/* Shopping Bag */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="p-1.5 hover:text-white transition-colors hover:scale-105 duration-200 relative flex items-center space-x-1"
+              className="p-1 hover:text-black transition-colors relative flex items-center space-x-1"
               aria-label="Shopping Bag"
-              title="Cart"
+              title="Shopping Bag"
             >
-              <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-              <span className="text-[11px] font-mono text-metallic-light tracking-wider font-semibold">
+              <ShoppingBag className="w-5 h-5" />
+              <span className="text-[11px] font-mono text-black font-bold">
                 [{cartCount}]
               </span>
             </button>
@@ -196,105 +132,105 @@ export const Navbar: React.FC = () => {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-1.5 hover:text-white transition-colors"
+              className="lg:hidden p-1 text-gray-800 hover:text-black transition-colors"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-0 top-[90px] bg-obsidian-950/98 backdrop-blur-2xl z-50 flex flex-col justify-between p-6 sm:p-8 border-t border-white/10 animate-in fade-in duration-300 overflow-y-auto">
-            <div className="space-y-6 pt-2">
-              <p className="text-[10px] tracking-widest-xl text-metallic-dark font-mono uppercase">
-                KROMA DIRECTORY
+          <div className="lg:hidden fixed inset-0 top-[95px] bg-white z-50 flex flex-col justify-between p-6 border-t border-gray-200 animate-in fade-in duration-200 overflow-y-auto">
+            <div className="space-y-4 pt-2">
+              <p className="text-[11px] tracking-wider text-gray-400 font-mono uppercase">
+                Browse KROMA
               </p>
-              <nav className="flex flex-col space-y-4 text-base sm:text-lg font-display tracking-widest uppercase">
+              <nav className="flex flex-col space-y-3 text-lg font-display tracking-wide uppercase">
                 <Link
                   href="/"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Home
                 </Link>
                 <Link
                   href="/collections/men"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Men's Collection
+                  Men's Clothing
                 </Link>
                 <Link
                   href="/collections/women"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Women's Collection
+                  Women's Clothing
                 </Link>
                 <Link
                   href="/collections/new-arrivals"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   New Arrivals
                 </Link>
                 <Link
                   href="/collections/best-sellers"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Best Sellers
                 </Link>
                 <Link
                   href="/cart"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5 flex items-center justify-between"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100 flex items-center justify-between"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <span>Shopping Cart</span>
-                  <span className="font-mono text-xs text-metallic">({cartCount})</span>
+                  <span>Shopping Bag</span>
+                  <span className="font-mono text-xs font-bold bg-black text-white px-2 py-0.5 rounded-full">{cartCount}</span>
                 </Link>
                 <Link
                   href="/wishlist"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5 flex items-center justify-between"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100 flex items-center justify-between"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <span>Wishlist</span>
-                  <span className="font-mono text-xs text-metallic">({wishlist.length})</span>
+                  <span>Saved Items</span>
+                  <span className="font-mono text-xs text-gray-500">({wishlist.length})</span>
                 </Link>
                 <Link
                   href="/track-order"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Track Order
+                  Track My Order
                 </Link>
                 <Link
                   href={user ? "/account" : "/account/login"}
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {user ? `Account (${user.fullName})` : "Login / Register"}
+                  {user ? `My Account (${user.fullName})` : "Login / Sign Up"}
                 </Link>
                 <Link
                   href="/about"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Brand Story
+                  About Us
                 </Link>
                 <Link
                   href="/contact"
-                  className="hover:text-metallic transition-colors py-1 border-b border-white/5"
+                  className="hover:text-black transition-colors py-2 border-b border-gray-100"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Contact Us
+                  Contact Support
                 </Link>
                 {user?.role === 'admin' && (
                   <Link
                     href="/admin"
-                    className="text-emerald-400 font-bold py-1 border-b border-white/5"
+                    className="text-emerald-700 font-bold py-2 border-b border-gray-100"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     Admin Dashboard →
@@ -303,13 +239,13 @@ export const Navbar: React.FC = () => {
               </nav>
             </div>
 
-            <div className="border-t border-white/10 pt-6 space-y-2 font-mono text-[11px] text-metallic-dark">
-              <div className="flex items-center space-x-2 text-white font-semibold">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>CASH ON DELIVERY ACCEPTED</span>
+            <div className="border-t border-gray-200 pt-6 space-y-2 font-mono text-xs text-gray-600">
+              <div className="flex items-center space-x-2 text-gray-900 font-semibold">
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <span>100% Cash On Delivery Accepted</span>
               </div>
-              <p>ASSISTANCE: CONCIERGE@KROMA.IN</p>
-              <p>PAN-INDIA EXPRESS LOGISTICS • 14-DAY RETURN PRIVILEGE</p>
+              <p>Email: concierge@kroma.in</p>
+              <p>Free exchanges within 14 days • Doorstep pickup</p>
             </div>
           </div>
         )}

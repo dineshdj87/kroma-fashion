@@ -10,7 +10,6 @@ export const SearchModal: React.FC = () => {
   const { isSearchOpen, setIsSearchOpen } = useStore();
   const [query, setQuery] = useState('');
 
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsSearchOpen(false);
@@ -35,64 +34,63 @@ export const SearchModal: React.FC = () => {
 
   const suggestedTags = [
     'Oversized T-Shirts',
-    'Hoodies',
-    'Melton Wool Trench',
+    'Heavyweight Hoodies',
     'Tailored Blazers',
-    'Wide-Leg Trousers',
-    'Lug Derby',
-    'Corset Blazer'
+    'Cargo Pants',
+    'Trench Coats',
+    'Derby Shoes'
   ];
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden flex items-start justify-center pt-16 sm:pt-24 px-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-obsidian-950/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
         onClick={() => setIsSearchOpen(false)}
       />
 
-      <div className="relative w-full max-w-2xl bg-obsidian-900 border border-white/20 shadow-2xl p-6 sm:p-8 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl bg-white border border-gray-200 shadow-2xl p-6 sm:p-8 animate-in zoom-in-95 duration-200 text-gray-900">
         
         {/* Search Input Bar */}
-        <div className="flex items-center space-x-3 border-b border-white/20 pb-4">
-          <Search className="w-5 h-5 text-metallic" />
+        <div className="flex items-center space-x-3 border-b border-gray-200 pb-4">
+          <Search className="w-5 h-5 text-gray-400" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search oversized tees, coats, blazers, trousers..."
-            className="flex-1 bg-transparent text-sm sm:text-base font-mono uppercase tracking-wider text-white placeholder:text-metallic-dark focus:outline-none"
+            placeholder="Search oversized tees, blazers, hoodies, pants..."
+            className="flex-1 bg-transparent text-sm sm:text-base font-sans text-gray-900 placeholder:text-gray-400 focus:outline-none"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="text-metallic-dark hover:text-white"
+              className="text-gray-400 hover:text-black"
             >
               <X className="w-4 h-4" />
             </button>
           )}
           <button
             onClick={() => setIsSearchOpen(false)}
-            className="p-1 text-metallic-dark hover:text-white"
+            className="p-1 text-gray-400 hover:text-black"
           >
-            <span className="text-[10px] font-mono border border-white/20 px-2 py-0.5">ESC</span>
+            <span className="text-[10px] font-mono border border-gray-300 px-2 py-0.5">ESC</span>
           </button>
         </div>
 
         {/* Suggested searches */}
         {!query && (
           <div className="pt-6 space-y-3">
-            <span className="text-[10px] font-mono tracking-widest uppercase text-metallic-dark flex items-center space-x-1.5">
-              <Tag className="w-3 h-3" />
-              <span>Trending Silhouettes</span>
+            <span className="text-xs font-mono uppercase text-gray-500 tracking-wider flex items-center space-x-1.5">
+              <Tag className="w-3.5 h-3.5" />
+              <span>Trending Searches</span>
             </span>
             <div className="flex flex-wrap gap-2">
               {suggestedTags.map((tag) => (
                 <button
                   key={tag}
                   onClick={() => setQuery(tag)}
-                  className="px-3 py-1 bg-obsidian-950 border border-white/10 hover:border-white/30 text-xs font-mono text-metallic hover:text-white transition-all"
+                  className="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-xs font-mono text-gray-800 transition-all rounded-sm"
                 >
                   {tag}
                 </button>
@@ -104,21 +102,21 @@ export const SearchModal: React.FC = () => {
         {/* Live Search Results */}
         {query && (
           <div className="pt-6 space-y-4">
-            <div className="flex justify-between items-center text-[10px] font-mono uppercase text-metallic-dark">
-              <span>Results ({results.length})</span>
+            <div className="flex justify-between items-center text-xs font-mono uppercase text-gray-500">
+              <span>Matching Products ({results.length})</span>
               <Link
                 href={`/search?q=${encodeURIComponent(query)}`}
                 onClick={() => setIsSearchOpen(false)}
-                className="hover:text-white flex items-center space-x-1"
+                className="text-black font-semibold hover:underline flex items-center space-x-1"
               >
-                <span>View all results</span>
-                <ArrowRight className="w-3 h-3" />
+                <span>View all</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             {results.length === 0 ? (
-              <p className="text-xs font-mono text-metallic-dark py-6 text-center">
-                No garments found matching "{query}". Try checking category or fabric keywords.
+              <p className="text-xs font-mono text-gray-500 py-6 text-center">
+                No products found matching "{query}". Try checking category or fabric names.
               </p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1">
@@ -127,9 +125,9 @@ export const SearchModal: React.FC = () => {
                     key={product.id}
                     href={`/products/${product.slug}`}
                     onClick={() => setIsSearchOpen(false)}
-                    className="flex space-x-3 p-2 bg-obsidian-950 border border-white/5 hover:border-white/20 transition-all group"
+                    className="flex space-x-3 p-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 transition-all group"
                   >
-                    <div className="w-14 h-18 bg-charcoal shrink-0 overflow-hidden">
+                    <div className="w-14 h-18 bg-gray-200 shrink-0 overflow-hidden">
                       <img
                         src={product.images[0]}
                         alt={product.name}
@@ -137,13 +135,13 @@ export const SearchModal: React.FC = () => {
                       />
                     </div>
                     <div className="flex flex-col justify-center space-y-1">
-                      <span className="text-[10px] font-mono text-metallic-dark uppercase">
+                      <span className="text-[10px] font-mono text-gray-500 uppercase">
                         {product.category}
                       </span>
-                      <h4 className="text-xs font-display font-semibold text-white group-hover:text-chrome transition-colors line-clamp-1">
+                      <h4 className="text-xs font-semibold text-gray-900 group-hover:text-black line-clamp-1">
                         {product.name}
                       </h4>
-                      <span className="text-xs font-mono font-semibold text-white">
+                      <span className="text-xs font-mono font-bold text-gray-950">
                         ₹{product.price.toLocaleString('en-IN')}
                       </span>
                     </div>

@@ -30,7 +30,7 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
   const [onlyInStock, setOnlyInStock] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<string>('popularity');
 
-  // Derive unique categories and colors from products
+  // Derive unique categories and colors
   const categories = useMemo(() => {
     const set = new Set(initialProducts.map((p) => p.category));
     return ['all', ...Array.from(set)];
@@ -52,28 +52,22 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
   const filteredProducts = useMemo(() => {
     return initialProducts
       .filter((product) => {
-        // Category
         if (selectedCategory !== 'all' && product.category !== selectedCategory) {
           return false;
         }
-        // Size
         if (selectedSize !== 'all' && !product.sizes.includes(selectedSize)) {
           return false;
         }
-        // Color
         if (selectedColor !== 'all' && !product.colors.some((c) => c.name === selectedColor)) {
           return false;
         }
-        // Price Range
         if (selectedPriceRange === 'under-3k' && product.price >= 3000) return false;
         if (selectedPriceRange === '3k-7k' && (product.price < 3000 || product.price > 7000)) return false;
         if (selectedPriceRange === 'above-7k' && product.price <= 7000) return false;
 
-        // Discount
         if (selectedDiscount === '20-plus' && (!product.discountPercent || product.discountPercent < 20)) return false;
         if (selectedDiscount === '30-plus' && (!product.discountPercent || product.discountPercent < 30)) return false;
 
-        // Availability
         if (onlyInStock && !product.inStock) return false;
 
         return true;
@@ -82,7 +76,6 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
         if (sortBy === 'price-low') return a.price - b.price;
         if (sortBy === 'price-high') return b.price - a.price;
         if (sortBy === 'new-arrivals') return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
-        // Default: popularity / best sellers
         return (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0);
       });
   }, [
@@ -114,37 +107,30 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white text-gray-900">
       
-      {/* 1. Collection Banner */}
-      <div className="relative overflow-hidden bg-obsidian-900 border border-white/10 p-8 sm:p-14 mb-10">
-        <div className="absolute inset-0 z-0 opacity-25">
-          <img
-            src={collection.editorialImage}
-            alt={collection.title}
-            className="w-full h-full object-cover object-center filter brightness-50"
-          />
-        </div>
-        <div className="relative z-10 max-w-2xl space-y-3">
-          <span className="text-[10px] font-mono tracking-widest-xl uppercase text-metallic font-semibold">
+      {/* 1. Clean Collection Banner */}
+      <div className="relative overflow-hidden bg-gray-100 border border-gray-200 p-8 sm:p-12 mb-10 rounded-sm">
+        <div className="max-w-2xl space-y-3">
+          <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-semibold">
             {collection.subtitle}
           </span>
-          <h1 className="font-display font-black text-3xl sm:text-5xl uppercase text-white tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-5xl uppercase text-gray-950 tracking-tight">
             {collection.title}
           </h1>
-          <p className="text-xs sm:text-sm text-metallic-light font-light leading-relaxed">
+          <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
             {collection.description}
           </p>
-          <div className="pt-2 flex items-center space-x-3 text-xs font-mono text-metallic">
-            <span className="text-white font-bold">{filteredProducts.length} Silhouettes Available</span>
+          <div className="pt-2 flex items-center space-x-3 text-xs font-mono text-gray-700">
+            <span className="font-bold text-black">{filteredProducts.length} Items Available</span>
             <span>•</span>
-            <span className="text-emerald-400">Cash On Delivery Ready</span>
+            <span className="text-emerald-700 font-semibold">Cash On Delivery (COD) Available</span>
           </div>
         </div>
       </div>
 
       {/* 2. Filter & Sort Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-gray-200 mb-6">
         
         {/* Category Pills (Desktop) */}
         <div className="hidden lg:flex flex-wrap items-center gap-2">
@@ -152,13 +138,13 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
             <button
               key={c}
               onClick={() => setSelectedCategory(c)}
-              className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border ${
+              className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-all border rounded-sm ${
                 selectedCategory === c
-                  ? 'border-white bg-white text-obsidian font-bold'
-                  : 'border-white/15 text-metallic-light hover:border-white/40 hover:text-white'
+                  ? 'border-black bg-black text-white font-bold'
+                  : 'border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-400 hover:text-black'
               }`}
             >
-              {c === 'all' ? 'All Silhouettes' : c}
+              {c === 'all' ? 'All Items' : c}
             </button>
           ))}
         </div>
@@ -166,7 +152,7 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
         {/* Mobile Filter Toggle */}
         <button
           onClick={() => setIsMobileFiltersOpen(true)}
-          className="lg:hidden flex items-center space-x-2 px-4 py-2 border border-white/20 text-xs font-mono uppercase text-white bg-obsidian-900"
+          className="lg:hidden flex items-center space-x-2 px-4 py-2 border border-gray-300 text-xs font-mono uppercase text-gray-900 bg-gray-50 rounded-sm"
         >
           <SlidersHorizontal className="w-4 h-4" />
           <span>Filters ({activeFilterCount})</span>
@@ -174,13 +160,13 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
 
         {/* Sort Dropdown */}
         <div className="flex items-center space-x-3 text-xs font-mono">
-          <span className="text-metallic-dark hidden sm:inline uppercase">Sort By:</span>
+          <span className="text-gray-500 hidden sm:inline uppercase">Sort:</span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="bg-obsidian-900 border border-white/20 text-white px-3 py-1.5 text-xs uppercase font-mono focus:outline-none focus:border-white"
+            className="bg-gray-50 border border-gray-300 text-gray-900 px-3 py-1.5 text-xs uppercase font-mono focus:outline-none focus:border-black rounded-sm"
           >
-            <option value="popularity">Popularity / Curated</option>
+            <option value="popularity">Popular / Best Sellers</option>
             <option value="new-arrivals">New Arrivals</option>
             <option value="price-low">Price: Low to High</option>
             <option value="price-high">Price: High to Low</option>
@@ -190,17 +176,17 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
       </div>
 
       {/* 3. Desktop Sub-Filter Row */}
-      <div className="hidden lg:flex flex-wrap items-center gap-4 pb-6 mb-8 text-xs font-mono text-metallic border-b border-white/5">
+      <div className="hidden lg:flex flex-wrap items-center gap-4 pb-5 mb-8 text-xs font-mono text-gray-600 border-b border-gray-100">
         
         {/* Size Filter */}
         <div className="flex items-center space-x-1.5">
-          <span className="text-metallic-dark uppercase text-[11px]">Size:</span>
+          <span className="text-gray-500 uppercase text-[11px]">Size:</span>
           {sizes.map((s) => (
             <button
               key={s}
               onClick={() => setSelectedSize(s)}
-              className={`px-2 py-0.5 border text-[11px] ${
-                selectedSize === s ? 'border-white text-white font-bold bg-white/10' : 'border-white/10 text-metallic hover:text-white'
+              className={`px-2.5 py-1 border text-[11px] rounded-sm ${
+                selectedSize === s ? 'border-black text-black font-bold bg-gray-100' : 'border-gray-200 text-gray-600 hover:text-black'
               }`}
             >
               {s}
@@ -209,19 +195,19 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
         </div>
 
         {/* Price Filter */}
-        <div className="flex items-center space-x-1.5 pl-4 border-l border-white/10">
-          <span className="text-metallic-dark uppercase text-[11px]">Price:</span>
+        <div className="flex items-center space-x-1.5 pl-4 border-l border-gray-200">
+          <span className="text-gray-500 uppercase text-[11px]">Price:</span>
           {[
             { label: 'All', value: 'all' },
-            { label: 'Under ₹3K', value: 'under-3k' },
-            { label: '₹3K–₹7K', value: '3k-7k' },
-            { label: 'Above ₹7K', value: 'above-7k' },
+            { label: 'Under ₹3,000', value: 'under-3k' },
+            { label: '₹3,000 – ₹7,000', value: '3k-7k' },
+            { label: 'Above ₹7,000', value: 'above-7k' },
           ].map((p) => (
             <button
               key={p.value}
               onClick={() => setSelectedPriceRange(p.value)}
-              className={`px-2 py-0.5 border text-[11px] ${
-                selectedPriceRange === p.value ? 'border-white text-white font-bold bg-white/10' : 'border-white/10 text-metallic hover:text-white'
+              className={`px-2.5 py-1 border text-[11px] rounded-sm ${
+                selectedPriceRange === p.value ? 'border-black text-black font-bold bg-gray-100' : 'border-gray-200 text-gray-600 hover:text-black'
               }`}
             >
               {p.label}
@@ -230,15 +216,15 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
         </div>
 
         {/* In-Stock Toggle */}
-        <div className="flex items-center space-x-2 pl-4 border-l border-white/10">
+        <div className="flex items-center space-x-2 pl-4 border-l border-gray-200">
           <label className="flex items-center space-x-2 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={onlyInStock}
               onChange={(e) => setOnlyInStock(e.target.checked)}
-              className="accent-white"
+              className="accent-black"
             />
-            <span className="text-[11px] text-white">In-Stock Only</span>
+            <span className="text-[11px] text-gray-900 font-medium">In-Stock Only</span>
           </label>
         </div>
 
@@ -246,7 +232,7 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
         {activeFilterCount > 0 && (
           <button
             onClick={clearAllFilters}
-            className="text-red-400 hover:text-red-300 text-[11px] underline ml-auto"
+            className="text-red-600 hover:text-red-700 text-[11px] underline ml-auto font-medium"
           >
             Clear All Filters ({activeFilterCount})
           </button>
@@ -255,16 +241,16 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
 
       {/* 4. Product Grid: Desktop (4 cols), Tablet (3 cols), Mobile (2 cols) */}
       {filteredProducts.length === 0 ? (
-        <div className="py-24 text-center space-y-4 border border-white/10 bg-obsidian-900/50">
-          <p className="font-display text-lg text-white uppercase tracking-wider">
-            No Silhouettes Match Your Filter Criteria
+        <div className="py-20 text-center space-y-4 border border-gray-200 bg-gray-50 rounded-sm">
+          <p className="font-display text-base text-gray-900 uppercase tracking-wide">
+            No products match the selected filters
           </p>
-          <p className="text-xs text-metallic-dark">
-            Try resetting your price, size or category filters to explore the catalog.
+          <p className="text-xs text-gray-500">
+            Try resetting your price, size or category filters.
           </p>
           <button
             onClick={clearAllFilters}
-            className="px-6 py-2.5 bg-white text-obsidian font-mono text-xs font-bold uppercase tracking-widest hover:bg-metallic-light transition-all"
+            className="px-6 py-2.5 bg-black text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-gray-800 transition-all rounded-sm"
           >
             Reset Filters
           </button>
@@ -285,23 +271,23 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
       {isMobileFiltersOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div
-            className="fixed inset-0 bg-obsidian-950/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
             onClick={() => setIsMobileFiltersOpen(false)}
           />
-          <div className="relative w-full max-w-xs bg-obsidian-900 border-l border-white/10 p-6 flex flex-col justify-between h-full overflow-y-auto">
+          <div className="relative w-full max-w-xs bg-white border-l border-gray-200 p-6 flex flex-col justify-between h-full overflow-y-auto text-gray-900">
             <div className="space-y-6">
-              <div className="flex justify-between items-center border-b border-white/10 pb-4">
-                <h3 className="font-display font-bold uppercase text-sm tracking-wider text-white">
-                  Filter Catalog
+              <div className="flex justify-between items-center border-b border-gray-200 pb-4">
+                <h3 className="font-display font-bold uppercase text-sm tracking-wider text-gray-900">
+                  Filter Products
                 </h3>
                 <button onClick={() => setIsMobileFiltersOpen(false)}>
-                  <X className="w-5 h-5 text-metallic" />
+                  <X className="w-5 h-5 text-gray-500" />
                 </button>
               </div>
 
               {/* Category */}
               <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase text-metallic-dark block tracking-wider">
+                <span className="text-xs font-mono uppercase text-gray-500 block tracking-wider">
                   Category
                 </span>
                 <div className="flex flex-col space-y-1">
@@ -309,11 +295,11 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
                     <button
                       key={c}
                       onClick={() => setSelectedCategory(c)}
-                      className={`text-left text-xs font-mono py-1 px-2 ${
-                        selectedCategory === c ? 'bg-white text-obsidian font-bold' : 'text-metallic hover:text-white'
+                      className={`text-left text-xs font-mono py-1.5 px-2 rounded-sm ${
+                        selectedCategory === c ? 'bg-black text-white font-bold' : 'text-gray-700 hover:bg-gray-100'
                       }`}
                     >
-                      {c === 'all' ? 'All Silhouettes' : c}
+                      {c === 'all' ? 'All Items' : c}
                     </button>
                   ))}
                 </div>
@@ -321,7 +307,7 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
 
               {/* Size */}
               <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase text-metallic-dark block tracking-wider">
+                <span className="text-xs font-mono uppercase text-gray-500 block tracking-wider">
                   Size
                 </span>
                 <div className="grid grid-cols-4 gap-1.5 font-mono text-xs">
@@ -329,8 +315,8 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
                     <button
                       key={s}
                       onClick={() => setSelectedSize(s)}
-                      className={`py-1.5 border text-center ${
-                        selectedSize === s ? 'border-white bg-white text-obsidian font-bold' : 'border-white/10 text-metallic'
+                      className={`py-1.5 border text-center rounded-sm ${
+                        selectedSize === s ? 'border-black bg-black text-white font-bold' : 'border-gray-200 text-gray-700'
                       }`}
                     >
                       {s}
@@ -341,8 +327,8 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
 
               {/* Price */}
               <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase text-metallic-dark block tracking-wider">
-                  Price Band
+                <span className="text-xs font-mono uppercase text-gray-500 block tracking-wider">
+                  Price
                 </span>
                 <div className="flex flex-col space-y-1">
                   {[
@@ -354,8 +340,8 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
                     <button
                       key={p.value}
                       onClick={() => setSelectedPriceRange(p.value)}
-                      className={`text-left text-xs font-mono py-1 px-2 ${
-                        selectedPriceRange === p.value ? 'bg-white text-obsidian font-bold' : 'text-metallic'
+                      className={`text-left text-xs font-mono py-1.5 px-2 rounded-sm ${
+                        selectedPriceRange === p.value ? 'bg-black text-white font-bold' : 'text-gray-700 hover:bg-gray-100'
                       }`}
                     >
                       {p.label}
@@ -365,7 +351,7 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
               </div>
 
               {/* In stock */}
-              <label className="flex items-center space-x-2 text-xs font-mono text-white cursor-pointer pt-2">
+              <label className="flex items-center space-x-2 text-xs font-mono text-gray-900 cursor-pointer pt-2">
                 <input
                   type="checkbox"
                   checked={onlyInStock}
@@ -375,17 +361,17 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
               </label>
             </div>
 
-            <div className="pt-6 border-t border-white/10 space-y-2">
+            <div className="pt-6 border-t border-gray-200 space-y-2">
               <button
                 onClick={() => setIsMobileFiltersOpen(false)}
-                className="w-full py-3 bg-white text-obsidian font-mono text-xs font-bold uppercase tracking-wider"
+                className="w-full py-3 bg-black text-white font-mono text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm"
               >
                 Apply Filters ({filteredProducts.length} Results)
               </button>
               {activeFilterCount > 0 && (
                 <button
                   onClick={clearAllFilters}
-                  className="w-full py-2 border border-white/20 text-metallic text-xs font-mono uppercase"
+                  className="w-full py-2 border border-gray-300 text-gray-700 text-xs font-mono uppercase rounded-sm"
                 >
                   Clear All
                 </button>

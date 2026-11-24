@@ -8,17 +8,16 @@ import {
   Truck,
   Sparkles,
   Star,
-  Quote,
   Camera,
   CheckCircle2,
   ChevronRight,
-  Tag
+  Clock,
+  RotateCcw
 } from 'lucide-react';
 import {
   PRODUCTS,
   EDITORIAL_LOOKS,
   BRAND_NAME,
-  BRAND_STORY,
   CUSTOMER_TESTIMONIALS,
   INSTAGRAM_GALLERY
 } from '@/data/products';
@@ -50,156 +49,158 @@ export default function HomePage() {
       title: "Oversized Tees",
       image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop",
       href: "/collections/men?category=Oversized+T-Shirts",
-      count: "280 GSM Cotton"
+      tagline: "280 GSM Heavyweight Cotton"
     },
     {
-      title: "Architectural Outerwear",
+      title: "Jackets & Outerwear",
       image: "https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop",
       href: "/collections/men?category=Outerwear",
-      count: "780 GSM Melton Wool"
+      tagline: "Melton Wool & Bombers"
     },
     {
-      title: "Bespoke Tailoring",
+      title: "Tailored Blazers",
       image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop",
       href: "/collections/men?category=Tailoring",
-      count: "Geometric Lapels"
+      tagline: "Sharp Geometric Cut"
     },
     {
-      title: "Women's Silhouettes",
+      title: "Women's Collection",
       image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop",
       href: "/collections/women",
-      count: "Corset Blazers & Silk"
+      tagline: "Corset Blazers & Fluid Silk"
     },
     {
-      title: "Cargo & Trousers",
+      title: "Cargos & Trousers",
       image: "https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=800&auto=format&fit=crop",
       href: "/collections/men?category=Cargo+%26+Pants",
-      count: "Inverted Knife Pleats"
+      tagline: "Pleated Wide-Leg Fits"
     },
     {
-      title: "Titanium Footwear",
+      title: "Footwear & Derbies",
       image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?q=80&w=800&auto=format&fit=crop",
       href: "/collections/best-sellers",
-      count: "Vibram Lug Rand"
+      tagline: "Vibram Lug Rand"
     }
   ];
 
   return (
-    <div className="relative">
+    <div className="bg-white text-gray-900">
       
-      {/* 1. CINEMATIC HERO SECTION */}
-      <section className="relative min-h-[90vh] lg:min-h-[94vh] flex items-center justify-center overflow-hidden border-b border-white/10">
-        {/* Atmospheric Background */}
+      {/* 1. CLEAN MODERN HERO BANNER */}
+      <section className="relative min-h-[85vh] lg:min-h-[88vh] flex items-center justify-center overflow-hidden bg-gray-100 border-b border-gray-200">
+        
+        {/* Editorial Campaign Background */}
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=2000&auto=format&fit=crop"
-            alt="KROMA Luxury Atelier Campaign"
-            className="w-full h-full object-cover object-center filter brightness-45 contrast-125 scale-100"
+            alt="KROMA Indian Fashion Campaign"
+            className="w-full h-full object-cover object-center filter brightness-90 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-900/40 to-obsidian-950/80" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-obsidian-950/40 to-obsidian-950" />
+          {/* Subtle light gradient scrim */}
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent sm:bg-gradient-to-r sm:from-white/95 sm:via-white/70 sm:to-transparent" />
         </div>
 
         {/* Foreground Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center flex flex-col items-center justify-center">
-          
-          {/* Metadata pill */}
-          <div className="mb-6 inline-flex items-center space-x-2.5 sm:space-x-3 px-4 py-1.5 border border-white/20 bg-obsidian-900/75 backdrop-blur-md text-[10px] sm:text-[11px] font-mono tracking-widest uppercase text-metallic">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-            <span className="text-white font-semibold">SPRING / SUMMER 2026 ATELIER</span>
-            <span className="text-white/20">|</span>
-            <span className="text-emerald-400">100% CASH ON DELIVERY</span>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-center">
+          <div className="max-w-2xl space-y-6">
+            
+            {/* Tagline Pill */}
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-black text-white text-[11px] font-mono tracking-wider uppercase rounded-full">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span>Spring / Summer 2026 Collection</span>
+            </div>
+
+            {/* Main Headline */}
+            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-gray-950 uppercase">
+              Wear What Sets <br />
+              <span className="text-black underline decoration-gray-300 underline-offset-8">You Apart.</span>
+            </h1>
+
+            <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal max-w-xl">
+              Heavyweight 280 GSM cotton tees, relaxed drop-shoulder hoodies, and sharp tailored blazers engineered for real Indian streets. Handcrafted in limited batches with 100% Cash on Delivery across all PIN codes.
+            </p>
+
+            {/* Action CTAs */}
+            <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
+              <Link
+                href="/collections/men"
+                className="w-full sm:w-auto px-8 py-4 bg-black text-white text-xs font-mono font-bold tracking-wider uppercase hover:bg-gray-800 transition-all flex items-center justify-center space-x-2 rounded-sm shadow-md"
+              >
+                <span>Shop Men's Clothing</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                href="/collections/women"
+                className="w-full sm:w-auto px-8 py-4 border-2 border-black text-black text-xs font-mono font-bold tracking-wider uppercase hover:bg-black hover:text-white transition-all flex items-center justify-center space-x-2 rounded-sm bg-white/80"
+              >
+                <span>Shop Women's Clothing</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {/* Quality Badges */}
+            <div className="pt-6 border-t border-gray-300/80 grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs text-gray-800">
+              <div>
+                <strong className="block text-black text-sm">280 GSM</strong>
+                <span className="text-gray-600 text-[11px]">Organic Combed Cotton</span>
+              </div>
+              <div>
+                <strong className="block text-black text-sm">COD AVAILABLE</strong>
+                <span className="text-gray-600 text-[11px]">Pay At Doorstep</span>
+              </div>
+              <div>
+                <strong className="block text-black text-sm">FREE DELIVERY</strong>
+                <span className="text-gray-600 text-[11px]">Orders Above ₹1,999</span>
+              </div>
+              <div>
+                <strong className="block text-black text-sm">14 DAYS</strong>
+                <span className="text-gray-600 text-[11px]">Doorstep Exchanges</span>
+              </div>
+            </div>
+
           </div>
-
-          {/* Monumental Headline */}
-          <h1 className="font-display font-black text-4xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.92] text-white uppercase max-w-5xl">
-            BUILT TO BE <br />
-            <span className="text-chrome">UNFORGETTABLE.</span>
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-xs sm:text-sm md:text-base font-sans text-metallic-light tracking-wide leading-relaxed font-light">
-            Engineered silhouettes at the frontier of modern Indian streetwear and architectural luxury. Heavyweight 700 GSM loopback French terry, bonded virgin Melton wool, and surgical titanium hardware.
-          </p>
-
-          {/* Dual Action CTAs: Shop Men & Shop Women */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 w-full sm:w-auto">
-            <Link
-              href="/collections/men"
-              className="w-full sm:w-auto px-10 py-4 bg-white text-obsidian text-xs font-mono font-bold tracking-widest-xl uppercase hover:bg-metallic-light transition-all duration-300 shadow-2xl flex items-center justify-center space-x-3 group"
-            >
-              <span>SHOP MEN</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-
-            <Link
-              href="/collections/women"
-              className="w-full sm:w-auto px-10 py-4 border border-white/40 text-white text-xs font-mono font-bold tracking-widest-xl uppercase hover:bg-white/10 hover:border-white transition-all backdrop-blur-sm flex items-center justify-center space-x-3 group"
-            >
-              <span>SHOP WOMEN</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Highlights ribbon */}
-          <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-12 font-mono text-[11px] text-metallic-light">
-            <div>
-              <span className="text-white font-bold block text-sm">780 GSM</span>
-              <span className="text-metallic-dark uppercase text-[10px]">Melton Outerwear</span>
-            </div>
-            <div>
-              <span className="text-white font-bold block text-sm">280 GSM</span>
-              <span className="text-metallic-dark uppercase text-[10px]">Combed Cotton Tees</span>
-            </div>
-            <div>
-              <span className="text-white font-bold block text-sm">PAN-INDIA</span>
-              <span className="text-metallic-dark uppercase text-[10px]">Doorstep COD</span>
-            </div>
-            <div>
-              <span className="text-white font-bold block text-sm">14-DAY</span>
-              <span className="text-metallic-dark uppercase text-[10px]">Easy Size Exchange</span>
-            </div>
-          </div>
-
         </div>
+
       </section>
 
-      {/* 2. CONTINUOUS MOVING BRAND MARQUEE */}
-      <section className="bg-obsidian-950 py-3.5 border-b border-white/10 overflow-hidden select-none">
-        <div className="flex whitespace-nowrap animate-marquee text-xs font-mono tracking-widest-xl uppercase text-metallic-dark">
+      {/* 2. BRAND PROMISE MARQUEE */}
+      <section className="bg-gray-100 py-3.5 border-b border-gray-200 overflow-hidden select-none">
+        <div className="flex whitespace-nowrap animate-marquee text-xs font-mono tracking-wider uppercase text-gray-700">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="flex items-center space-x-8 mx-4">
-              <span className="text-white font-bold">100% CASH ON DELIVERY</span>
-              <span className="text-white/20">///</span>
-              <span>DESIGNED WITH INTENT</span>
-              <span className="text-white/20">///</span>
-              <span className="text-white">BONDED VIRGIN MELTON WOOL</span>
-              <span className="text-white/20">///</span>
-              <span>SURGICAL RHODIUM HARDWARE</span>
-              <span className="text-white/20">///</span>
-              <span className="text-metallic-light">NEW DELHI • MILAN • TOKYO</span>
-              <span className="text-white/20">///</span>
+            <div key={i} className="flex items-center space-x-8 mx-6">
+              <span className="text-black font-bold">100% CASH ON DELIVERY</span>
+              <span className="text-gray-400">•</span>
+              <span>HEAVYWEIGHT 280 GSM TEES</span>
+              <span className="text-gray-400">•</span>
+              <span className="text-black font-bold">MADE IN INDIA</span>
+              <span className="text-gray-400">•</span>
+              <span>14-DAY DOORSTEP EXCHANGE</span>
+              <span className="text-gray-400">•</span>
+              <span>PROMPT EXPRESS DISPATCH</span>
+              <span className="text-gray-400">•</span>
             </div>
           ))}
         </div>
       </section>
 
       {/* 3. SHOP BY CATEGORY TILES */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-4 border-b border-white/10">
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-gray-200">
           <div>
-            <span className="text-[10px] font-mono tracking-widest-xl uppercase text-metallic font-semibold">
-              EXPLORE OUR SILHOUETTES
+            <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-semibold">
+              Curated Wardrobe
             </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-black uppercase text-white tracking-tight mt-1">
-              SHOP BY <span className="text-chrome">CATEGORY</span>
+            <h2 className="font-display font-black text-2xl sm:text-4xl uppercase text-gray-950 tracking-tight mt-1">
+              Shop by Category
             </h2>
           </div>
           <Link
             href="/search"
-            className="mt-3 sm:mt-0 text-xs font-mono uppercase tracking-widest text-metallic hover:text-white transition-colors flex items-center space-x-1"
+            className="mt-2 sm:mt-0 text-xs font-mono uppercase tracking-wider text-black font-bold hover:underline flex items-center space-x-1"
           >
             <span>View All Categories</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -208,20 +209,20 @@ export default function HomePage() {
             <Link
               key={i}
               href={cat.href}
-              className="group relative aspect-[3/4] overflow-hidden bg-obsidian-900 border border-white/10 hover:border-white/40 transition-all flex flex-col justify-end p-4"
+              className="group relative aspect-[3/4] overflow-hidden bg-gray-100 border border-gray-200 hover:border-black transition-all flex flex-col justify-end p-4 rounded-sm shadow-xs"
             >
               <img
                 src={cat.image}
                 alt={cat.title}
-                className="absolute inset-0 w-full h-full object-cover object-top filter brightness-75 group-hover:scale-105 transition-transform duration-700"
+                className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
               
-              <div className="relative z-10 space-y-1">
-                <span className="text-[9px] font-mono text-metallic uppercase tracking-wider block">
-                  {cat.count}
+              <div className="relative z-10 space-y-0.5 text-white">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-gray-300 block">
+                  {cat.tagline}
                 </span>
-                <h3 className="font-display font-bold text-xs uppercase text-white group-hover:text-chrome transition-colors">
+                <h3 className="font-display font-bold text-xs uppercase tracking-wide">
                   {cat.title}
                 </h3>
               </div>
@@ -230,59 +231,58 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. PROMOTIONAL COD & FESTIVE HERO BANNER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="luxury-glass p-8 sm:p-12 border border-white/15 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-emerald-950/60 border border-emerald-400/40 text-[10px] font-mono uppercase text-emerald-400">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>ZERO ONLINE PAYMENT ANXIETY</span>
+      {/* 4. PROMOTIONAL CASH ON DELIVERY BANNER */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div className="bg-gray-50 p-8 sm:p-12 border border-gray-200 rounded-sm flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xs">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-emerald-100 text-emerald-800 text-[11px] font-mono font-bold uppercase rounded-full">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+              <span>Zero Risk Shopping</span>
             </div>
-            <h2 className="font-display font-black text-2xl sm:text-4xl uppercase text-white tracking-tight">
-              GENUINE CASH ON DELIVERY <br />
-              <span className="text-chrome">ACROSS ALL 19,000+ INDIAN PIN CODES</span>
+            <h2 className="font-display font-black text-2xl sm:text-3xl uppercase text-gray-900 tracking-tight">
+              Pay When It Reaches Your Door.
             </h2>
-            <p className="text-xs sm:text-sm text-metallic-light leading-relaxed">
-              Experience the pinnacle of luxury fashion with complete confidence. Inspect your package at your doorstep and pay your courier in cash. No cards, no UPI friction, no advance debit.
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
+              No online card hassles, no UPI failures, and no upfront payments. Inspect your package when our delivery partner hands it over, and pay in cash. Simple, transparent, and trusted across 19,000+ Indian PIN codes.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
             <Link
               href="/collections/men"
-              className="w-full sm:w-auto px-8 py-4 bg-white text-obsidian text-xs font-mono font-bold tracking-widest-xl uppercase hover:bg-metallic-light transition-all text-center"
+              className="w-full sm:w-auto px-8 py-3.5 bg-black text-white text-xs font-mono font-bold tracking-wider uppercase hover:bg-gray-800 transition-all text-center rounded-sm"
             >
-              EXPLORE MEN
+              Shop Men
             </Link>
             <Link
               href="/collections/women"
-              className="w-full sm:w-auto px-8 py-4 border border-white/30 text-white text-xs font-mono font-bold tracking-widest-xl uppercase hover:bg-white/10 transition-all text-center"
+              className="w-full sm:w-auto px-8 py-3.5 border border-gray-300 bg-white text-gray-900 text-xs font-mono font-bold tracking-wider uppercase hover:border-black transition-all text-center rounded-sm"
             >
-              EXPLORE WOMEN
+              Shop Women
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 5. TRENDING SIGNATURE SILHOUETTES */}
-      <section className="py-20 bg-obsidian-900 border-y border-white/10">
+      {/* 5. TRENDING PRODUCTS */}
+      <section className="py-16 sm:py-20 bg-gray-50 border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 pb-6 border-b border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-4 border-b border-gray-200">
             <div>
-              <span className="text-[10px] font-mono tracking-widest-xl uppercase text-metallic font-semibold">
-                CURATED ATELIER SELECTION
+              <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-semibold">
+                Customer Favorites
               </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-black tracking-tight uppercase text-white mt-1">
-                TRENDING <span className="text-chrome">SILHOUETTES</span>
+              <h2 className="font-display font-black text-2xl sm:text-4xl uppercase text-gray-950 tracking-tight mt-1">
+                Trending Right Now
               </h2>
             </div>
             <Link
               href="/collections/best-sellers"
-              className="mt-4 sm:mt-0 text-xs font-mono uppercase tracking-widest text-metallic hover:text-white transition-colors flex items-center space-x-1"
+              className="mt-2 sm:mt-0 text-xs font-mono uppercase tracking-wider text-black font-bold hover:underline flex items-center space-x-1"
             >
-              <span>Explore All Archive Icons</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <span>Explore All Best Sellers</span>
+              <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -300,62 +300,67 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. EDITORIAL MANIFESTO / BRAND STORY SPLIT */}
-      <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 6. BRAND STORY & CRAFT */}
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          <div className="lg:col-span-5 space-y-6">
-            <span className="text-[10px] font-mono tracking-widest-xl uppercase text-metallic font-semibold">
-              01 // THE KROMA MANIFESTO
+          <div className="lg:col-span-6 space-y-5">
+            <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-semibold">
+              The KROMA Story
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-black tracking-tight uppercase text-white leading-tight">
-              ARCHITECTURAL <br />
-              <span className="text-chrome">DEFIANCE.</span>
+            <h2 className="font-display font-black text-3xl sm:text-5xl uppercase text-gray-950 leading-tight">
+              Honest Textiles. <br />
+              <span className="text-black underline decoration-gray-300">Uncompromising Fit.</span>
             </h2>
-            <p className="text-xs sm:text-sm text-metallic-light leading-relaxed font-light">
-              We reject fleeting, disposable fast-fashion trends in favor of monumental garments that redefine posture and silhouette. Each coat, blazer, tee, and trouser begins not as a sketch, but as an architectural volume engineered to protect and command.
+            <p className="text-sm text-gray-700 leading-relaxed font-light">
+              We started KROMA in New Delhi because we were tired of thin, flimsy t-shirts that lose their shape after three washes and off-the-rack suits that feel stiff.
             </p>
-            <div className="pt-4 border-t border-white/10 grid grid-cols-2 gap-4 font-mono text-xs">
+            <p className="text-sm text-gray-700 leading-relaxed font-light">
+              We work directly with Indian knitters in Tiruppur and tailoring masters in New Delhi to create garments with substance—using custom 280 GSM combed cottons, 780 GSM virgin wools, and solid metal hardware. No shortcuts, no plastic rands, and no fast-fashion waste.
+            </p>
+
+            <div className="pt-4 border-t border-gray-200 grid grid-cols-2 gap-4 font-mono text-xs">
               <div>
-                <span className="text-white font-bold block text-lg">780 GSM</span>
-                <span className="text-metallic-dark text-[10px] uppercase">Bonded Wool Density</span>
+                <span className="text-black font-bold block text-lg">780 GSM</span>
+                <span className="text-gray-500 text-[11px] uppercase">Heavy Melton Wool</span>
               </div>
               <div>
-                <span className="text-white font-bold block text-lg">100% RHODIUM</span>
-                <span className="text-metallic-dark text-[10px] uppercase">Cast Hardware Rand</span>
+                <span className="text-black font-bold block text-lg">280 GSM</span>
+                <span className="text-gray-500 text-[11px] uppercase">Carded Combed Cotton</span>
               </div>
             </div>
+
             <div className="pt-2">
               <Link
                 href="/about"
-                className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-white border-b border-white pb-1 hover:text-metallic hover:border-metallic transition-all"
+                className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-black font-bold border-b-2 border-black pb-1 hover:text-gray-600 hover:border-gray-600 transition-all"
               >
-                <span>Read Full Atelier Story</span>
+                <span>Read More About Our Process</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="relative aspect-[3/4] overflow-hidden bg-charcoal border border-white/10 group">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 border border-gray-200 rounded-sm">
               <img
                 src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop"
-                alt="Editorial Campaign Look 01"
-                className="w-full h-full object-cover object-top filter brightness-90 group-hover:scale-105 transition-transform duration-700"
+                alt="KROMA Model"
+                className="w-full h-full object-cover object-top"
               />
-              <div className="absolute bottom-3 left-3 bg-obsidian-950/80 px-2.5 py-1 text-[9px] font-mono tracking-widest uppercase border border-white/10 text-white">
-                NEW DELHI FLAGSHIP ATELIER
+              <div className="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1 text-[10px] font-mono tracking-wider uppercase border border-gray-200 text-gray-900 shadow-sm">
+                New Delhi Atelier
               </div>
             </div>
 
-            <div className="relative aspect-[3/4] overflow-hidden bg-charcoal border border-white/10 group sm:translate-y-8">
+            <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 border border-gray-200 rounded-sm sm:translate-y-6">
               <img
                 src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=1000&auto=format&fit=crop"
-                alt="Editorial Campaign Look 02"
-                className="w-full h-full object-cover object-top filter brightness-90 group-hover:scale-105 transition-transform duration-700"
+                alt="KROMA Heavy Melton Trench"
+                className="w-full h-full object-cover object-top"
               />
-              <div className="absolute bottom-3 left-3 bg-obsidian-950/80 px-2.5 py-1 text-[9px] font-mono tracking-widest uppercase border border-white/10 text-white">
-                BONDED MELTON TRENCH // 780 GSM
+              <div className="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1 text-[10px] font-mono tracking-wider uppercase border border-gray-200 text-gray-900 shadow-sm">
+                Melton Trench Coat
               </div>
             </div>
           </div>
@@ -363,22 +368,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. NEW ARRIVALS SHOWCASE */}
-      <section className="py-20 bg-obsidian-900 border-t border-white/10">
+      {/* 7. NEW ARRIVALS */}
+      <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-4 border-b border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-4 border-b border-gray-200">
             <div>
-              <span className="text-[10px] font-mono tracking-widest-xl uppercase text-metallic font-semibold">
-                JUST UNVEILED
+              <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-semibold">
+                Just Landed
               </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-black tracking-tight uppercase text-white mt-1">
-                NEW <span className="text-chrome">ARRIVALS</span>
+              <h2 className="font-display font-black text-2xl sm:text-4xl uppercase text-gray-950 tracking-tight mt-1">
+                New Arrivals
               </h2>
             </div>
             <Link
               href="/collections/new-arrivals"
-              className="text-xs font-mono uppercase tracking-widest text-metallic hover:text-white transition-colors"
+              className="mt-2 sm:mt-0 text-xs font-mono uppercase tracking-wider text-black font-bold hover:underline"
             >
               Browse All Releases →
             </Link>
@@ -397,137 +402,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. SEASONAL LOOKBOOK SLIDES */}
-      <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-14 pb-6 border-b border-white/10">
-          <span className="text-[10px] font-mono tracking-widest-xl uppercase text-metallic font-semibold">
-            STYLING DOSSIER
+      {/* 8. REAL CUSTOMER REVIEWS (INDIAN PATRONS) */}
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-xl mx-auto mb-14 space-y-2">
+          <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-semibold">
+            Real Feedback
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-black tracking-tight uppercase text-white mt-1">
-            SEASONAL <span className="text-chrome">LOOKBOOK</span>
+          <h2 className="font-display font-black text-2xl sm:text-4xl uppercase text-gray-950">
+            Customer Reviews
           </h2>
+          <p className="text-xs sm:text-sm text-gray-600">
+            What real buyers across Delhi, Mumbai, Bangalore, and Jaipur have to say.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {EDITORIAL_LOOKS.map((look, i) => (
-            <div key={i} className="group bg-obsidian-900 border border-white/10 overflow-hidden flex flex-col justify-between">
-              <div className="relative aspect-[3/4] overflow-hidden bg-charcoal">
-                <img
-                  src={look.image}
-                  alt={look.title}
-                  className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute top-3 left-3 bg-obsidian-950/80 px-2 py-1 text-[9px] font-mono tracking-widest uppercase border border-white/15 text-white">
-                  {look.lookNumber}
-                </div>
-              </div>
-
-              <div className="p-6 space-y-4">
-                <div>
-                  <h3 className="font-display font-bold text-lg text-white group-hover:text-chrome transition-colors">
-                    {look.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-metallic-light leading-relaxed">
-                    {look.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-white/10 space-y-1">
-                  <span className="text-[9px] font-mono tracking-widest uppercase text-metallic-dark block">
-                    Featured Elements:
-                  </span>
-                  {look.pieces.map((piece, pIdx) => (
-                    <div key={pIdx} className="text-xs font-mono text-white flex items-center space-x-1.5">
-                      <span className="w-1 h-1 bg-metallic rounded-full" />
-                      <span>{piece}</span>
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {CUSTOMER_TESTIMONIALS.map((t) => (
+            <div
+              key={t.id}
+              className="bg-white p-6 sm:p-7 border border-gray-200 shadow-xs flex flex-col justify-between space-y-4 rounded-sm"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center space-x-1 text-amber-500">
+                  {[...Array(t.rating)].map((_, r) => (
+                    <Star key={r} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
+                <h4 className="font-display font-bold text-base text-gray-950">
+                  "{t.title}"
+                </h4>
+                <p className="text-xs text-gray-600 leading-relaxed font-sans">
+                  {t.quote}
+                </p>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
-      {/* 9. REAL CUSTOMER REVIEWS (INDIAN PATRONS) */}
-      <section className="py-20 bg-obsidian-900 border-y border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
-            <span className="text-[10px] font-mono tracking-widest-xl uppercase text-metallic font-semibold">
-              VERIFIED CLIENT DOSSIER
-            </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-black uppercase text-white">
-              WHAT OUR PATRONS <span className="text-chrome">SAY</span>
-            </h2>
-            <p className="text-xs text-metallic-light">
-              Authentic feedback from verified fashion collectors across New Delhi, Mumbai, Bengaluru, and beyond.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CUSTOMER_TESTIMONIALS.map((t) => (
-              <div
-                key={t.id}
-                className="bg-obsidian-950 p-6 sm:p-8 border border-white/10 flex flex-col justify-between space-y-4 relative"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-1 text-amber-400">
-                    {[...Array(t.rating)].map((_, r) => (
-                      <Star key={r} className="w-3.5 h-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <h4 className="font-display font-bold text-sm text-white">
-                    "{t.title}"
-                  </h4>
-                  <p className="text-xs text-metallic-light leading-relaxed font-sans">
-                    {t.quote}
-                  </p>
+              <div className="pt-3 border-t border-gray-100 flex items-center justify-between font-mono text-xs">
+                <div>
+                  <span className="text-gray-950 font-bold block">{t.author}</span>
+                  <span className="text-gray-500 text-[11px]">{t.city}, India</span>
                 </div>
-
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between font-mono text-[11px]">
-                  <div>
-                    <span className="text-white font-semibold block">{t.author}</span>
-                    <span className="text-metallic-dark">{t.city}, India</span>
-                  </div>
-                  <span className="inline-flex items-center space-x-1 text-emerald-400 text-[10px]">
-                    <CheckCircle2 className="w-3 h-3" />
-                    <span>COD Verified</span>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 10. INSTAGRAM & COMMUNITY GALLERY */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 space-y-2">
-          <div className="inline-flex items-center space-x-2 text-[10px] font-mono text-metallic uppercase tracking-widest">
-            <Camera className="w-3.5 h-3.5" />
-            <span>@KROMA.OFFICIAL ON INSTAGRAM</span>
-          </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-black uppercase text-white">
-            WORN BY THE <span className="text-chrome">AVANT-GARDE</span>
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {INSTAGRAM_GALLERY.map((post) => (
-            <div
-              key={post.id}
-              className="group relative aspect-square overflow-hidden bg-charcoal border border-white/10"
-            >
-              <img
-                src={post.image}
-                alt="KROMA patron styling"
-                className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-obsidian-950/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3 text-center">
-                <span className="text-[10px] font-mono text-white tracking-wider">
-                  {post.tag}
+                <span className="inline-flex items-center space-x-1 text-emerald-700 text-[11px] font-semibold">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Verified Purchase</span>
                 </span>
               </div>
             </div>
@@ -535,51 +451,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. NEWSLETTER VIP ATELIER REGISTER */}
-      <section className="py-24 max-w-4xl mx-auto px-4 text-center">
-        <div className="luxury-glass p-8 sm:p-14 border border-white/20 relative overflow-hidden">
-          <div className="relative z-10 space-y-5">
-            <span className="text-[10px] font-mono tracking-widest-2xl uppercase text-metallic font-semibold">
-              PRIVATE REGISTRATION
-            </span>
-            <h2 className="font-display font-black text-2xl sm:text-4xl text-white tracking-tight uppercase">
-              JOIN THE <span className="text-chrome">KROMA ATELIER</span>
+      {/* 9. INSTAGRAM & COMMUNITY GALLERY */}
+      <section className="py-16 bg-gray-50 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 space-y-1">
+            <div className="inline-flex items-center space-x-1.5 text-xs font-mono text-gray-600 uppercase tracking-wider">
+              <Camera className="w-3.5 h-3.5 text-black" />
+              <span>@KROMA.OFFICIAL ON INSTAGRAM</span>
+            </div>
+            <h2 className="font-display font-bold text-xl sm:text-2xl uppercase text-gray-950">
+              Styled by the Community
             </h2>
-            <p className="text-xs sm:text-sm text-metallic-light max-w-lg mx-auto leading-relaxed">
-              Receive confidential drop schedules, invitation-only private previews, and exclusive Cash On Delivery privileges.
-            </p>
+          </div>
 
-            {newsletterSubmitted ? (
-              <div className="p-4 bg-emerald-950/50 border border-emerald-400/40 text-emerald-300 font-mono text-xs tracking-wider uppercase">
-                ✓ Confidential registration accepted. Welcome to the KROMA dossier.
-              </div>
-            ) : (
-              <form onSubmit={handleNewsletter} className="max-w-md mx-auto flex flex-col sm:flex-row gap-2 pt-2">
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="ENTER YOUR EMAIL"
-                  className="flex-1 bg-obsidian-950 border border-white/20 px-4 py-3 text-xs font-mono tracking-widest uppercase placeholder:text-metallic-dark text-white focus:outline-none focus:border-white"
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {INSTAGRAM_GALLERY.map((post) => (
+              <div
+                key={post.id}
+                className="group relative aspect-square overflow-hidden bg-gray-200 border border-gray-200 rounded-sm"
+              >
+                <img
+                  src={post.image}
+                  alt="Customer styling"
+                  className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 />
-                <button
-                  type="submit"
-                  className="px-6 py-3 bg-white text-obsidian text-xs font-mono font-bold tracking-widest uppercase hover:bg-metallic-light transition-all"
-                >
-                  REQUEST ACCESS
-                </button>
-              </form>
-            )}
-
-            <p className="text-[10px] font-mono text-metallic-dark">
-              NO SPAM. STRICT PRIVACY PROTOCOL ENFORCED. CANCEL ANYTIME.
-            </p>
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-3 text-center">
+                  <span className="text-[11px] font-mono text-white tracking-wider">
+                    {post.tag}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Global Modals for Quick View & Size Guide */}
+      {/* 10. NEWSLETTER REGISTER */}
+      <section className="py-20 max-w-3xl mx-auto px-4 text-center">
+        <div className="bg-white p-8 sm:p-12 border border-gray-200 rounded-sm shadow-xs space-y-4">
+          <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-semibold">
+            Stay in the Loop
+          </span>
+          <h2 className="font-display font-black text-2xl sm:text-3xl text-gray-950 uppercase">
+            Get 10% Off Your First Order
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
+            Subscribe for early drop alerts, restock updates, and exclusive discount codes directly to your inbox.
+          </p>
+
+          {newsletterSubmitted ? (
+            <div className="p-4 bg-emerald-50 border border-emerald-300 text-emerald-800 font-mono text-xs tracking-wide">
+              ✓ Thank you for subscribing! Use coupon code <strong>KROMA10</strong> at checkout for 10% off.
+            </div>
+          ) : (
+            <form onSubmit={handleNewsletter} className="max-w-md mx-auto flex flex-col sm:flex-row gap-2 pt-2">
+              <input
+                type="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="flex-1 bg-white border border-gray-300 px-4 py-3 text-xs font-mono text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-black rounded-sm"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 bg-black text-white text-xs font-mono font-bold tracking-wider uppercase hover:bg-gray-800 transition-all rounded-sm"
+              >
+                Subscribe
+              </button>
+            </form>
+          )}
+
+          <p className="text-[11px] font-mono text-gray-400">
+            No spam, ever. Unsubscribe anytime in one click.
+          </p>
+        </div>
+      </section>
+
+      {/* Global Modals */}
       <QuickViewModal
         product={selectedQuickViewProduct}
         onClose={() => setSelectedQuickViewProduct(null)}
