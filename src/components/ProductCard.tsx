@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Heart, ShoppingBag, Eye } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { Product } from '../data/types';
 import { useStore } from '../context/StoreContext';
 
@@ -11,109 +11,83 @@ interface ProductCardProps {
   onQuickView?: (product: Product) => void;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const [isHovered, setIsHovered] = useState(false);
-  const { toggleWishlist, isInWishlist, addToCart } = useStore();
+  const { toggleWishlist, isInWishlist } = useStore();
   const wishlisted = isInWishlist(product.id);
 
   const displayImage = isHovered && product.images[1] ? product.images[1] : product.images[0];
 
-  const handleQuickAdd = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addToCart(product, 'L', product.colors[0]?.name || 'Classic Black', 1);
-  };
-
-  // Determine badge text
-  const badgeText = product.isNew
-    ? 'NEW DROP'
-    : product.isBestSeller
-    ? 'BEST SELLER'
-    : product.discountPercent && product.discountPercent > 30
-    ? 'SELLING FAST'
-    : null;
-
   return (
     <div
-      className="group relative flex flex-col bg-white border border-gray-200 transition-all duration-200 hover:shadow-md hover:border-gray-300"
+      className="bg-white border border-gray-200/90 flex flex-col relative transition-shadow hover:shadow-sm"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <Link href={`/products/${product.slug}`} className="block relative">
-        {/* Product Image (3:4 portrait format) */}
-        <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-50">
+        {/* Product Image Frame (Kwabey 3:4 studio portrait) */}
+        <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#fbfbfb]">
           <img
             src={displayImage}
             alt={product.name}
-            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover object-top transition-transform duration-300"
             loading="lazy"
           />
 
-          {/* Top-Left Kwabey Urgency Pill Badge */}
-          {badgeText && (
-            <div className="absolute top-2 left-2 z-10 pointer-events-none">
-              <span className="bg-[#2e2e2e] text-white text-[9px] font-extrabold px-2 py-0.5 tracking-wider uppercase rounded-sm shadow-sm">
-                {badgeText}
-              </span>
-            </div>
-          )}
-
-          {/* Top-Right Floating Wishlist Icon */}
+          {/* Top-Right Floating Circular Heart Button (Kwabey signature) */}
           <button
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
               toggleWishlist(product.id);
             }}
-            aria-label="Wishlist"
-            className={`absolute top-2 right-2 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+            aria-label="Save to Wishlist"
+            className={`absolute top-2 right-2 z-10 w-7 h-7 rounded-full flex items-center justify-center transition-all ${
               wishlisted
-                ? 'bg-black text-white shadow-md'
-                : 'bg-white/80 text-[#2e2e2e] hover:bg-white hover:text-red-500 shadow-sm'
+                ? 'bg-black text-white shadow'
+                : 'bg-white/90 text-gray-700 hover:bg-white hover:text-red-500 shadow-sm border border-gray-200'
             }`}
           >
-            <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
-          </button>
-
-          {/* Quick Add To Bag Hover Pill */}
-          <button
-            onClick={handleQuickAdd}
-            className="absolute bottom-2 left-2 right-2 py-2 bg-[#018849] hover:bg-[#016f3c] text-white text-xs font-bold uppercase tracking-wider rounded transition-opacity duration-200 opacity-0 group-hover:opacity-100 flex items-center justify-center space-x-1.5 shadow-md"
-          >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            <span>Quick Add (L)</span>
+            <Heart className={`w-3.5 h-3.5 ${wishlisted ? 'fill-current' : ''}`} />
           </button>
         </div>
 
-        {/* Product Info Block */}
-        <div className="p-2.5 sm:p-3 flex flex-col justify-between flex-1 space-y-1">
-          {/* Category Tag */}
-          <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
-            {product.category}
+        {/* Product Info (Exact Kwabey step_61.png typography) */}
+        <div className="p-2 sm:p-2.5 flex flex-col space-y-0.5">
+          {/* Brand Name */}
+          <span className="text-[11px] sm:text-xs font-bold text-black uppercase tracking-wide">
+            KROMA
           </span>
 
-          {/* Product Title */}
-          <h3 className="text-xs sm:text-[13px] font-medium text-[#2e2e2e] line-clamp-1 group-hover:text-black transition-colors">
+          {/* Product Title (1 line truncate) */}
+          <h3 className="text-[11px] text-[#444444] font-medium truncate">
             {product.name}
           </h3>
 
-          {/* Pricing Row (Kwabey signature layout: Bold Selling Price, Strikethrough MRP, Green Discount %) */}
-          <div className="flex items-center flex-wrap pt-0.5">
-            <span className="text-xs sm:text-sm font-bold text-[#000000]">
-              ₹{product.price.toLocaleString('en-IN')}
+          {/* Price Row (Selling Price, Strikethrough MRP, Red -XX% OFF box) */}
+          <div className="flex items-center pt-0.5">
+            <span className="text-xs sm:text-[13px] font-bold text-black">
+              ₹ {product.price.toLocaleString('en-IN')}
             </span>
 
             {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <span className="text-[11px] text-[#888888] line-through ml-1.5">
-                ₹{product.compareAtPrice.toLocaleString('en-IN')}
+              <span className="text-[10px] sm:text-[11px] text-[#e02020] line-through ml-1.5 font-medium">
+                ₹ {product.compareAtPrice.toLocaleString('en-IN')}
               </span>
             )}
 
             {product.discountPercent && product.discountPercent > 0 && (
-              <span className="text-[11px] font-bold text-[#018849] ml-1.5">
+              <span className="bg-[#e02020] text-white text-[9px] font-extrabold px-1.5 py-0.5 ml-auto uppercase shrink-0">
                 -{product.discountPercent}% OFF
               </span>
             )}
+          </div>
+
+          {/* Bottom Fabric Pill (e.g. 100% Cotton box) */}
+          <div className="pt-1">
+            <span className="border border-gray-400 text-black text-[9px] font-medium px-1.5 py-0.5 inline-block">
+              {product.composition.includes('Cotton') ? '100% Cotton' : 'Rich Cotton'}
+            </span>
           </div>
         </div>
       </Link>

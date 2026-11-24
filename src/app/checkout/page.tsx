@@ -572,13 +572,13 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 bg-black text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-gray-800 transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50 rounded-sm"
+                className="w-full py-4 bg-[#018849] hover:bg-[#016f3c] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50 rounded"
               >
                 {isSubmitting ? (
                   <span>PLACING ORDER...</span>
                 ) : (
                   <>
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-white" />
                     <span>CONFIRM CASH ON DELIVERY ORDER</span>
                   </>
                 )}

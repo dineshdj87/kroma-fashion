@@ -107,26 +107,16 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white text-gray-900">
+    <div className="bg-white text-gray-900 pb-10">
       
-      {/* 1. Clean Collection Banner */}
-      <div className="relative overflow-hidden bg-gray-100 border border-gray-200 p-8 sm:p-12 mb-10 rounded-sm">
-        <div className="max-w-2xl space-y-3">
-          <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-semibold">
-            {collection.subtitle}
-          </span>
-          <h1 className="font-display font-black text-3xl sm:text-5xl uppercase text-gray-950 tracking-tight">
-            {collection.title}
-          </h1>
-          <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-            {collection.description}
-          </p>
-          <div className="pt-2 flex items-center space-x-3 text-xs font-mono text-gray-700">
-            <span className="font-bold text-black">{filteredProducts.length} Items Available</span>
-            <span>•</span>
-            <span className="text-emerald-700 font-semibold">Cash On Delivery (COD) Available</span>
-          </div>
-        </div>
+      {/* 1. Kwabey Centered Category Header (step_61.png) */}
+      <div className="py-3 px-3 text-center border-b border-gray-100 bg-[#fbfbfb]">
+        <h1 className="text-sm font-extrabold uppercase tracking-wide text-black">
+          {collection.title}
+        </h1>
+        <p className="text-[10px] text-gray-500 font-medium mt-0.5">
+          {filteredProducts.length} Items • 100% Cash On Delivery Available
+        </p>
       </div>
 
       {/* 2. Filter & Sort Bar */}
@@ -239,10 +229,10 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
         )}
       </div>
 
-      {/* 4. Product Grid: Desktop (4 cols), Tablet (3 cols), Mobile (2 cols) */}
+      {/* 4. Product Grid: Kwabey 2-Column Grid */}
       {filteredProducts.length === 0 ? (
         <div className="py-20 text-center space-y-4 border border-gray-200 bg-gray-50 rounded-sm">
-          <p className="font-display text-base text-gray-900 uppercase tracking-wide">
+          <p className="font-bold text-sm text-gray-900 uppercase tracking-wide">
             No products match the selected filters
           </p>
           <p className="text-xs text-gray-500">
@@ -250,13 +240,13 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
           </p>
           <button
             onClick={clearAllFilters}
-            className="px-6 py-2.5 bg-black text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-gray-800 transition-all rounded-sm"
+            className="px-6 py-2.5 bg-black text-white text-xs font-bold uppercase rounded-sm"
           >
             Reset Filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 gap-2">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
