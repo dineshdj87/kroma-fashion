@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Heart, Plus, Eye } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { Product } from '../data/types';
 import { useStore } from '../context/StoreContext';
 
@@ -18,23 +20,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
 
   return (
     <div
-      className="group relative flex flex-col transition-all duration-500"
+      className="group relative flex flex-col transition-all duration-500 bg-obsidian-900/60 border border-white/5 hover:border-white/25"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Product Image Frame */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-obsidian-800 border border-white/10 group-hover:border-white/30 transition-colors duration-500">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-obsidian-950">
         
         {/* Badges */}
-        <div className="absolute top-3 left-3 z-10 flex flex-col space-y-1.5">
+        <div className="absolute top-3 left-3 z-10 flex flex-col space-y-1.5 pointer-events-none">
           {product.isNew && (
-            <span className="bg-obsidian-900/90 text-[9px] font-mono tracking-widest text-white px-2 py-1 uppercase border border-white/20 backdrop-blur-sm">
-              EDITION 01
+            <span className="bg-obsidian-900/90 text-[9px] font-mono tracking-widest text-white px-2 py-0.5 uppercase border border-white/20 backdrop-blur-sm">
+              NEW RELEASE
+            </span>
+          )}
+          {product.discountPercent && product.discountPercent > 0 && (
+            <span className="bg-emerald-500/90 text-[9px] font-mono tracking-widest text-obsidian font-bold px-2 py-0.5 uppercase backdrop-blur-sm">
+              {product.discountPercent}% OFF
             </span>
           )}
           {product.isBestSeller && (
             <span className="bg-metallic-dark/80 text-[9px] font-mono tracking-widest text-obsidian px-2 py-0.5 uppercase font-bold backdrop-blur-sm">
-              ATELIER ARCHIVE
+              BESTSELLER
             </span>
           )}
         </div>
@@ -49,7 +56,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           className={`absolute top-3 right-3 z-10 p-2.5 rounded-full backdrop-blur-md transition-all duration-300 ${
             wishlisted
               ? 'bg-white text-obsidian scale-105'
-              : 'bg-obsidian-950/60 text-white/70 hover:text-white hover:bg-obsidian-900'
+              : 'bg-obsidian-950/70 text-white/70 hover:text-white hover:bg-obsidian-900'
           }`}
           aria-label="Save to private wishlist"
         >
@@ -57,7 +64,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         </button>
 
         {/* Main Image with Zoom Transition */}
-        <Link to={`/product/${product.slug}`} className="block w-full h-full">
+        <Link href={`/products/${product.slug}`} className="block w-full h-full">
           <img
             src={displayImage}
             alt={product.name}
@@ -67,23 +74,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         </Link>
 
         {/* Quick Actions Drawer Overlay */}
-        <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-obsidian-950/95 via-obsidian-950/70 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-350 ease-out flex items-center justify-between space-x-2">
+        <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-obsidian-950/95 via-obsidian-950/75 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out flex items-center justify-between space-x-2">
           <button
             onClick={() => {
-              // Quick add default size
               addToCart(product, product.sizes[0], product.colors[0]?.name || 'Standard');
             }}
             className="flex-1 py-2.5 bg-white text-obsidian text-[10px] font-mono font-bold tracking-widest uppercase hover:bg-metallic-light transition-all flex items-center justify-center space-x-1"
           >
             <Plus className="w-3 h-3" />
-            <span>QUICK RESERVE</span>
+            <span>ADD TO BAG ({product.sizes[0]})</span>
           </button>
 
           {onQuickView && (
             <button
               onClick={() => onQuickView(product)}
               className="p-2.5 bg-obsidian-800 text-white border border-white/20 hover:border-white transition-colors"
-              title="Quick inspect"
+              title="Quick inspect silhouette"
             >
               <Eye className="w-3.5 h-3.5" />
             </button>
@@ -92,7 +98,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
       </div>
 
       {/* Meta and Details */}
-      <div className="pt-4 pb-2 space-y-1.5 flex flex-col flex-1 justify-between">
+      <div className="p-4 space-y-2 flex flex-col flex-1 justify-between">
         <div>
           <div className="flex items-center justify-between text-[10px] font-mono uppercase text-metallic-dark tracking-widest">
             <span>{product.category}</span>
@@ -100,7 +106,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           </div>
 
           <Link
-            to={`/product/${product.slug}`}
+            href={`/products/${product.slug}`}
             className="block text-xs font-display font-semibold tracking-wider text-luxury-white hover:text-chrome transition-colors line-clamp-1 mt-1"
           >
             {product.name}
@@ -108,9 +114,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         </div>
 
         {/* Price & Swatches */}
-        <div className="flex items-center justify-between pt-1">
+        <div className="flex items-center justify-between pt-1 border-t border-white/5">
           <div className="flex items-center space-x-2 font-mono text-xs">
-            <span className="text-white font-medium">
+            <span className="text-white font-semibold">
               ₹{product.price.toLocaleString('en-IN')}
             </span>
             {product.compareAtPrice && (

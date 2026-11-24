@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { X, Check } from 'lucide-react';
+import { X, Ruler, CheckCircle } from 'lucide-react';
 
 interface SizeGuideModalProps {
   isOpen: boolean;
@@ -9,105 +11,95 @@ interface SizeGuideModalProps {
 export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
+  const sizeTable = [
+    { size: 'XS', chest: '36"', length: '27.5"', shoulder: '18"', waist: '28-30"' },
+    { size: 'S', chest: '38"', length: '28.5"', shoulder: '19"', waist: '30-32"' },
+    { size: 'M', chest: '40"', length: '29.5"', shoulder: '20"', waist: '32-34"' },
+    { size: 'L', chest: '42"', length: '30.5"', shoulder: '21"', waist: '34-36"' },
+    { size: 'XL', chest: '44"', length: '31.5"', shoulder: '22"', waist: '36-38"' },
+    { size: 'XXL', chest: '46"', length: '32.5"', shoulder: '23"', waist: '38-40"' },
+  ];
+
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="fixed inset-0 bg-black/85 backdrop-blur-md" onClick={onClose} />
-      <div className="min-h-screen px-4 flex items-center justify-center py-12">
-        <div className="relative bg-obsidian-900 border border-white/20 max-w-2xl w-full text-luxury-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
-          
-          <div className="flex justify-between items-center border-b border-white/10 pb-4">
-            <div>
-              <h3 className="font-display text-lg tracking-widest uppercase text-white">
-                Architectural Fit Matrix
-              </h3>
-              <p className="text-[10px] font-mono text-metallic-dark uppercase">
-                Precision metric specifications & atelier ease allowances
-              </p>
-            </div>
-            <button onClick={onClose} className="p-2 text-metallic hover:text-white">
-              <X className="w-5 h-5" />
-            </button>
+    <div className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-4">
+      {/* Backdrop */}
+      <div
+        className="fixed inset-0 bg-obsidian-950/85 backdrop-blur-md transition-opacity"
+        onClick={onClose}
+      />
+
+      <div className="relative w-full max-w-2xl bg-obsidian-900 border border-white/20 shadow-2xl p-6 sm:p-8 animate-in zoom-in-95 duration-200">
+        
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+          <div className="flex items-center space-x-2">
+            <Ruler className="w-5 h-5 text-metallic" />
+            <h3 className="font-display font-bold uppercase text-base tracking-widest text-white">
+              Architectural Sizing Matrix
+            </h3>
           </div>
-
-          <div className="mt-6 space-y-6">
-            <p className="text-xs text-metallic-light leading-relaxed">
-              Our silhouettes are cut with structured architectural drape. Outerwear is engineered to layer comfortably over heavy knitwear, while tailoring features an intentional sharp drop shoulder.
-            </p>
-
-            {/* Matrix Table */}
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs border border-white/10">
-                <thead className="bg-white/5 text-metallic uppercase text-[10px]">
-                  <tr>
-                    <th className="p-3 border-b border-white/10">Size (EU / US)</th>
-                    <th className="p-3 border-b border-white/10">Chest (CM)</th>
-                    <th className="p-3 border-b border-white/10">Shoulder (CM)</th>
-                    <th className="p-3 border-b border-white/10">Waist (CM)</th>
-                    <th className="p-3 border-b border-white/10">Sleeve (CM)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5 text-white/90">
-                  <tr>
-                    <td className="p-3 font-bold text-white">46 (S)</td>
-                    <td className="p-3">92 - 96</td>
-                    <td className="p-3">47.5</td>
-                    <td className="p-3">78 - 82</td>
-                    <td className="p-3">65.0</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 font-bold text-white">48 (M)</td>
-                    <td className="p-3">98 - 102</td>
-                    <td className="p-3">49.0</td>
-                    <td className="p-3">84 - 88</td>
-                    <td className="p-3">66.5</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 font-bold text-white">50 (L)</td>
-                    <td className="p-3">104 - 108</td>
-                    <td className="p-3">50.5</td>
-                    <td className="p-3">90 - 94</td>
-                    <td className="p-3">68.0</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 font-bold text-white">52 (XL)</td>
-                    <td className="p-3">110 - 114</td>
-                    <td className="p-3">52.0</td>
-                    <td className="p-3">96 - 100</td>
-                    <td className="p-3">69.5</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            {/* Measurement Tips */}
-            <div className="bg-obsidian-950 p-4 border border-white/10 space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-metallic font-bold">
-                Bespoke Fit Advisory:
-              </span>
-              <ul className="text-[11px] text-metallic-dark space-y-1">
-                <li className="flex items-center space-x-2">
-                  <Check className="w-3 h-3 text-metallic shrink-0" />
-                  <span>Outerwear features 6-8cm of structured breathing room for seasonal layering.</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <Check className="w-3 h-3 text-metallic shrink-0" />
-                  <span>Trousers include internal chrome cuff snaps to transition from puddle wide-leg to tapered.</span>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-
-          <div className="mt-6 pt-4 border-t border-white/10 flex justify-end">
-            <button
-              onClick={onClose}
-              className="px-6 py-2.5 bg-white text-obsidian font-mono text-xs uppercase tracking-widest font-bold hover:bg-metallic-light transition-all"
-            >
-              Confirm Dimensions
-            </button>
-          </div>
-
+          <button
+            onClick={onClose}
+            className="p-1 text-metallic-dark hover:text-white transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
+
+        {/* Content */}
+        <div className="py-6 space-y-6">
+          <p className="text-xs text-metallic-light font-sans leading-relaxed">
+            KROMA garments are cut with intentional architectural posture, featuring dropped shoulders and relaxed body volumes. For a classic tailored fit, select your true size. For exaggerated oversized streetwear draping, consider one size up.
+          </p>
+
+          {/* Table */}
+          <div className="overflow-x-auto border border-white/10">
+            <table className="w-full text-left font-mono text-xs">
+              <thead className="bg-obsidian-950 text-metallic uppercase tracking-wider border-b border-white/10">
+                <tr>
+                  <th className="py-3 px-4">Size</th>
+                  <th className="py-3 px-4">Chest</th>
+                  <th className="py-3 px-4">Shoulder</th>
+                  <th className="py-3 px-4">Garment Length</th>
+                  <th className="py-3 px-4">Waist</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5 text-luxury-white">
+                {sizeTable.map((row) => (
+                  <tr key={row.size} className="hover:bg-white/5 transition-colors">
+                    <td className="py-3 px-4 font-bold text-white">{row.size}</td>
+                    <td className="py-3 px-4 text-metallic-light">{row.chest}</td>
+                    <td className="py-3 px-4 text-metallic-light">{row.shoulder}</td>
+                    <td className="py-3 px-4 text-metallic-light">{row.length}</td>
+                    <td className="py-3 px-4 text-metallic-light">{row.waist}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono text-metallic-dark bg-obsidian-950 p-4 border border-white/5">
+            <div className="flex items-start space-x-2">
+              <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <span>Free doorstep size exchange supported on all Cash on Delivery orders.</span>
+            </div>
+            <div className="flex items-start space-x-2">
+              <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <span>Measurements in inches. Garments are preshrunk with silicone enzyme baths.</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="pt-2 text-right">
+          <button
+            onClick={onClose}
+            className="px-6 py-2.5 bg-white text-obsidian font-mono text-xs uppercase font-bold tracking-widest hover:bg-metallic-light transition-all"
+          >
+            Close Matrix
+          </button>
+        </div>
+
       </div>
     </div>
   );
