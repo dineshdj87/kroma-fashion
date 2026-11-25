@@ -2,22 +2,28 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useStore } from '../context/StoreContext';
 
 export const AnnouncementBar: React.FC = () => {
-  const marqueeText = "⚡ BLACK FRIDAY SALE IS NOW LIVE • 100% CASH ON DELIVERY (COD) AVAILABLE PAN-INDIA • FREE SHIPPING ON ORDERS OVER ₹1,999 • USE CODE KROMA10 FOR 10% OFF • 14-DAY DOORSTEP EXCHANGES ⚡";
+  const { tickerMessages } = useStore();
+  const activeMessages = tickerMessages.filter((m) => m.isActive);
+
+  const fallbackText = "⚡ BLACK FRIDAY SALE IS LIVE! BUY ANY 3 OVERSIZED TEES @ ₹999 • USE CODE KROMA10 • 100% CASH ON DELIVERY PAN-INDIA • 14-DAY DOORSTEP EXCHANGES ⚡";
+
+  const messageString = activeMessages.length > 0
+    ? activeMessages.map((m) => m.text).join('   •   ')
+    : fallbackText;
 
   return (
-    <div className="bg-[#ffd100] text-black text-[11px] font-semibold py-1.5 overflow-hidden border-b border-[#e6bc00] select-none">
-      <Link href="/collections/men" className="block hover:underline">
-        <div className="flex overflow-hidden whitespace-nowrap">
-          <div className="animate-ticker flex items-center space-x-12 tracking-wide font-medium">
-            <span>{marqueeText}</span>
-            <span>{marqueeText}</span>
-            <span>{marqueeText}</span>
-            <span>{marqueeText}</span>
-          </div>
+    <div className="bg-[#FFD900] text-black text-[11px] sm:text-xs font-bold py-1.5 overflow-hidden border-b border-[#E6C400] select-none sticky top-0 z-50">
+      <div className="flex overflow-hidden whitespace-nowrap">
+        <div className="animate-ticker flex items-center space-x-12 tracking-wide font-bold">
+          <span>{messageString}</span>
+          <span>{messageString}</span>
+          <span>{messageString}</span>
+          <span>{messageString}</span>
         </div>
-      </Link>
+      </div>
     </div>
   );
 };

@@ -14,11 +14,13 @@ export interface ProductReview {
   comment: string;
   verified: boolean;
   city?: string;
+  isApproved?: boolean;
 }
 
 export interface Product {
   id: string;
   slug: string;
+  sku?: string;
   name: string;
   gender: Gender;
   category: string;
@@ -31,6 +33,8 @@ export interface Product {
   details: string[];
   composition: string;
   fabricCare?: string[];
+  fabric?: string;
+  fit?: string;
   madeIn: string;
   images: string[];
   colors: ProductColor[];
@@ -56,6 +60,27 @@ export interface CollectionMeta {
   gender?: Gender;
 }
 
+export interface Campaign {
+  id: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  ctaText: string;
+  categorySlug: string;
+  imageUrl: string;
+  desktopImageUrl?: string;
+  sortOrder: number;
+  isActive: boolean;
+  badge?: string;
+}
+
+export interface TickerMessage {
+  id: string;
+  text: string;
+  linkUrl?: string;
+  isActive: boolean;
+}
+
 export interface CartItem {
   id: string; // unique item id based on product.id + size + color
   product: Product;
@@ -74,6 +99,7 @@ export interface CustomerAddress {
   city: string;
   state: string;
   pincode: string;
+  landmark?: string;
   isDefault?: boolean;
 }
 
@@ -81,11 +107,17 @@ export type OrderStatus =
   | 'Pending'
   | 'Confirmed'
   | 'Processing'
+  | 'Packed'
   | 'Shipped'
   | 'Out for Delivery'
   | 'Delivered'
   | 'Cancelled'
   | 'Returned';
+
+export type PaymentStatus =
+  | 'Payment Pending'
+  | 'Collected'
+  | 'Collection Failed';
 
 export interface OrderItem {
   productId: string;
@@ -111,6 +143,7 @@ export interface Order {
     city: string;
     state: string;
     pincode: string;
+    landmark?: string;
   };
   items: OrderItem[];
   subtotal: number;
@@ -119,7 +152,7 @@ export interface Order {
   deliveryFee: number;
   totalAmount: number;
   paymentMethod: 'CASH_ON_DELIVERY';
-  paymentStatus: 'PENDING_COD' | 'PAID_ON_DELIVERY';
+  paymentStatus: PaymentStatus;
   orderStatus: OrderStatus;
   trackingNumber: string;
   expectedDelivery: string;
@@ -127,10 +160,15 @@ export interface Order {
 }
 
 export interface Coupon {
+  id?: string;
   code: string;
   discountPercent: number;
   minPurchase: number;
   description: string;
+  maxDiscount?: number;
+  expiryDate?: string;
+  usageLimit?: number;
+  isActive?: boolean;
 }
 
 export interface UserProfile {

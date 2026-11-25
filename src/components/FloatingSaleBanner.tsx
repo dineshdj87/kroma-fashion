@@ -4,11 +4,11 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 export const FloatingSaleBanner: React.FC = () => {
-  // Live Countdown Timer (e.g. 6 hrs 24 mins 45 secs)
+  // Live Countdown Timer
   const [timeLeft, setTimeLeft] = useState({
-    hours: 6,
-    minutes: 24,
-    seconds: 45
+    hours: 5,
+    minutes: 42,
+    seconds: 19
   });
 
   useEffect(() => {
@@ -28,24 +28,25 @@ export const FloatingSaleBanner: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-[480px] bg-[#fff67a] border-t border-[#ffd100] px-3 py-1.5 flex items-center justify-between shadow-lg select-none">
+    <div className="fixed bottom-0 sm:bottom-4 left-0 sm:left-1/2 sm:-translate-x-1/2 z-30 w-full sm:max-w-lg bg-[#FFD900] border-t sm:border border-[#E6C400] px-3.5 py-2 flex items-center justify-between shadow-xl sm:rounded-sm select-none">
       <Link href="/collections/best-sellers" className="flex-1 flex flex-col pr-2">
-        <span className="text-[11px] font-bold text-black leading-tight truncate">
-          BUY ANY 4 Regular T Shirts @ Rs.999 (GRAB04)
+        <span className="text-xs font-black text-black leading-tight truncate uppercase tracking-tight">
+          BUY ANY 3 OVERSIZED TEES @ ₹999 (GRAB04)
         </span>
-        <div className="flex items-center space-x-1 text-[11px] font-bold text-black mt-0.5">
-          <span>ENDS IN :</span>
-          <span className="text-[#018849] font-extrabold">{timeLeft.hours} hrs</span>
-          <span className="text-[#018849] font-extrabold">{timeLeft.minutes} mins</span>
-          <span className="text-[#018849] font-extrabold">{timeLeft.seconds} secs</span>
+        <div className="flex items-center space-x-1 text-[11px] font-extrabold text-black mt-0.5">
+          <span className="text-gray-800">ENDS IN:</span>
+          <span className="text-black bg-white/70 px-1 py-0.2 rounded-xs font-mono">{String(timeLeft.hours).padStart(2, '0')}h</span>
+          <span className="text-black bg-white/70 px-1 py-0.2 rounded-xs font-mono">{String(timeLeft.minutes).padStart(2, '0')}m</span>
+          <span className="text-black bg-white/70 px-1 py-0.2 rounded-xs font-mono">{String(timeLeft.seconds).padStart(2, '0')}s</span>
+          <span className="text-xs text-[#018849] font-black pl-1">• COD AVAILABLE</span>
         </div>
       </Link>
 
       <Link
         href="/collections/best-sellers"
-        className="bg-black text-white px-2.5 py-1 text-[9px] font-extrabold tracking-wider uppercase text-center leading-tight rounded-sm shrink-0 hover:bg-gray-800 transition-colors"
+        className="bg-black text-white px-3 py-1.5 text-[10px] font-black tracking-wider uppercase text-center leading-tight rounded-xs shrink-0 hover:bg-gray-800 transition-colors shadow-sm"
       >
-        BLACK<br />FRIDAY<br />SALE
+        CLAIM<br />OFFER →
       </Link>
     </div>
   );

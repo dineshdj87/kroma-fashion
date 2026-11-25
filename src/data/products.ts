@@ -1,713 +1,754 @@
-import { Product, CollectionMeta, Coupon } from './types';
+import { Product, CollectionMeta, Coupon, Campaign, TickerMessage } from './types';
 
 export const BRAND_NAME = "KROMA";
-export const BRAND_SUBTITLE = "HAUTE COUTURE & ARCHITECTURAL STREETWEAR";
-export const BRAND_LOCATION = "NEW DELHI • MILAN • TOKYO";
+export const BRAND_TAGLINE = "Dress Like You Mean It.";
+export const BRAND_PHILOSOPHY = "Look expensive. Spend sensibly. Live dramatically.";
+
+export const BRAND_STORY = {
+  manifesto: "KROMA was founded on a simple principle: Look expensive. Spend sensibly. Live dramatically. We engineer 260 to 380 GSM bio-washed Indian combed cotton streetwear drops with dropped shoulders and architectural collars that hold their posture wash after wash.",
+  philosophy: BRAND_PHILOSOPHY,
+  tagline: BRAND_TAGLINE,
+  pillars: [
+    {
+      title: "Look Expensive",
+      body: "Heavyweight 260–380 GSM combed cotton with high-density ribbed collars that refuse to bacon in Indian humidity."
+    },
+    {
+      title: "Spend Sensibly",
+      body: "Zero luxury markups. Honest everyday Indian streetwear pricing (₹699–₹1,599) with 100% Cash on Delivery."
+    },
+    {
+      title: "Live Dramatically",
+      body: "Oversized architectural drop shoulders, sharp graphics, and main-character energy for everyday wear."
+    }
+  ]
+};
+
+export const TICKER_MESSAGES: TickerMessage[] = [
+  { id: 'tm-1', text: '⚡ BLACK FRIDAY SALE IS LIVE! BUY ANY 3 OVERSIZED TEES @ ₹999 • USE CODE KROMA10 ⚡', linkUrl: '/collections/men', isActive: true },
+  { id: 'tm-2', text: '🔥 YOUR WARDROBE CALLED. IT NEEDS ATTENTION. • 100% CASH ON DELIVERY PAN-INDIA 🔥', linkUrl: '/collections/new-arrivals', isActive: true },
+  { id: 'tm-3', text: '✨ GOOD OUTFITS. BETTER PRICES. FREE EXPRESS SHIPPING ON ALL ORDERS ABOVE ₹999 ✨', linkUrl: '/collections/best-sellers', isActive: true },
+  { id: 'tm-4', text: '⚡ YOUR NEXT FAVOURITE FIT IS HERE. 14-DAY DOORSTEP EXCHANGES WITH ZERO HASSLE ⚡', linkUrl: '/collections/women', isActive: true },
+];
+
+export const CAMPAIGNS: Campaign[] = [
+  {
+    id: 'camp-1',
+    title: 'EXPLORE BOXY FULL SLEEVES',
+    subtitle: 'Your everyday fit just got an upgrade.',
+    description: 'Dropped shoulders, clean architectural cuffs and 260 GSM combed cotton that hangs just right.',
+    ctaText: 'SHOP NOW',
+    categorySlug: 'boxy-full-sleeves',
+    imageUrl: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop',
+    desktopImageUrl: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1920&auto=format&fit=crop',
+    sortOrder: 1,
+    isActive: true,
+    badge: 'NEW DROP'
+  },
+  {
+    id: 'camp-2',
+    title: 'OVERSIZED GRAPHIC TEES',
+    subtitle: "WE KNOW YOU DON'T NEED ANOTHER T-SHIRT. BUT HERE WE ARE.",
+    description: 'High-density screen prints, anti-pilling bio-wash and heavy ribbed collars that refuse to bacon.',
+    ctaText: 'SHOP GRAPHIC TEES',
+    categorySlug: 'graphic-tees',
+    imageUrl: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1200&auto=format&fit=crop',
+    desktopImageUrl: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1920&auto=format&fit=crop',
+    sortOrder: 2,
+    isActive: true,
+    badge: 'BEST SELLER'
+  },
+  {
+    id: 'camp-3',
+    title: 'STREETWEAR COLLECTION',
+    subtitle: 'LOOK GOOD. SPEND LESS. REPEAT.',
+    description: 'Unapologetic urban aesthetics designed for Indian weather. Heavy drape with airy breathability.',
+    ctaText: 'EXPLORE STREETWEAR',
+    categorySlug: 'streetwear',
+    imageUrl: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop',
+    desktopImageUrl: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1920&auto=format&fit=crop',
+    sortOrder: 3,
+    isActive: true,
+    badge: 'LIMITED EDITION'
+  },
+  {
+    id: 'camp-4',
+    title: 'CASUAL BOX SHIRTS',
+    subtitle: "FOR THE BOYS WHO SAY 'ANYTHING IS FINE' BUT REJECT EVERY OUTFIT.",
+    description: 'Cuban collars, lightweight textured cotton, and silhouettes that make you look like you planned your outfit.',
+    ctaText: 'SHOP SHIRTS',
+    categorySlug: 'shirts',
+    imageUrl: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=1200&auto=format&fit=crop',
+    desktopImageUrl: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=1920&auto=format&fit=crop',
+    sortOrder: 4,
+    isActive: true,
+  },
+  {
+    id: 'camp-5',
+    title: 'HOODIES & SWEATSHIRTS',
+    subtitle: 'COLD WEATHER IS JUST AN EXCUSE TO BUY ANOTHER HOODIE.',
+    description: '380 GSM loopback French terry. Double-layered hood that stays upright without looking ridiculous.',
+    ctaText: 'SHOP HOODIES',
+    categorySlug: 'hoodies',
+    imageUrl: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop',
+    desktopImageUrl: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1920&auto=format&fit=crop',
+    sortOrder: 5,
+    isActive: true,
+    badge: 'WINTER STAPLE'
+  },
+  {
+    id: 'camp-6',
+    title: "WOMEN'S TOPS & BABY TEES",
+    subtitle: 'YOUR OUTFIT DESERVES ITS OWN APPRECIATION POST.',
+    description: 'Ribbed micro-modal baby tees, asymmetric cutouts, and structured crops with serious main-character energy.',
+    ctaText: 'SHOP TOPS',
+    categorySlug: 'tops',
+    imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop',
+    desktopImageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1920&auto=format&fit=crop',
+    sortOrder: 6,
+    isActive: true,
+    badge: 'TRENDING'
+  },
+  {
+    id: 'camp-7',
+    title: 'CHILL-FIT CASUAL DRESSES',
+    subtitle: 'ONE PIECE. ZERO DRAMA. UNMATCHED AURA.',
+    description: 'Effortless jersey midi dresses and boxy shirt dresses you can put on in 30 seconds and look instantly tailored.',
+    ctaText: 'SHOP DRESSES',
+    categorySlug: 'dresses',
+    imageUrl: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1200&auto=format&fit=crop',
+    desktopImageUrl: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1920&auto=format&fit=crop',
+    sortOrder: 7,
+    isActive: true,
+  },
+  {
+    id: 'camp-8',
+    title: 'CARGO JOGGERS & UTILITY PANTS',
+    subtitle: 'PANTS SO COMFORTABLE YOU WILL FORGET JEANS EXIST.',
+    description: '6 functional cargo pockets for keys, AirPods, and questionable late-night decisions.',
+    ctaText: 'SHOP JOGGERS',
+    categorySlug: 'joggers',
+    imageUrl: 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=1200&auto=format&fit=crop',
+    desktopImageUrl: 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=1920&auto=format&fit=crop',
+    sortOrder: 8,
+    isActive: true,
+  }
+];
 
 export const COLLECTIONS: CollectionMeta[] = [
   {
     id: 'col-men',
     slug: 'men',
-    title: "MEN'S COLLECTION",
-    subtitle: 'MODERN INDIAN STREETWEAR & BESPOKE TAILORING',
-    tagline: 'SCULPTURAL DROP-SHOULDERS, OVERSIZED TEES & TECHNICAL CARGOS',
+    title: "MEN'S STREETWEAR",
+    subtitle: 'BOXY TEES, HEAVYWEIGHT HOODIES & UTILITY CARGOS',
+    tagline: 'FOR THE BOYS WHO SAY ANYTHING IS FINE BUT REJECT EVERY OUTFIT.',
     editorialImage: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1600&auto=format&fit=crop',
-    description: 'Engineered for presence. Double-breasted Melton wool overcoats, razor-sharp geometric blazers, heavyweight loopback French terry, and relaxed modular utility pants.',
+    description: 'Heavyweight drops engineered for Indian streets. 240+ GSM cotton, dropped shoulders, relaxed streetwear cuts, and Cash on Delivery pan-India.',
     gender: 'men'
   },
   {
     id: 'col-women',
     slug: 'women',
-    title: "WOMEN'S COLLECTION",
-    subtitle: 'ARCHITECTURAL DRAPERY & AVANT-GARDE SILHOUETTES',
-    tagline: 'STRUCTURED CORSET BLAZERS, FLUID PALAZZOS & HIGH-GLOSS SILK',
+    title: "WOMEN'S CASUAL & STREET",
+    subtitle: 'BABY TEES, OVERSIZED DROPS & EFFORTLESS SILHOUETTES',
+    tagline: 'YOUR OUTFIT DESERVES ITS OWN APPRECIATION POST.',
     editorialImage: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1600&auto=format&fit=crop',
-    description: 'An audacious statement in modern Indian minimalism. Exaggerated lapels, fluid cupro silhouettes, structured waistlines, and cold-treated metallic finishes.',
+    description: 'Comfortable, stylish, and built for real life. From ribbed cotton baby tees to oversized boyfriend shirts and easy slip dresses.',
     gender: 'women'
   },
   {
     id: 'col-new-arrivals',
     slug: 'new-arrivals',
-    title: 'NEW ARRIVALS // 2026',
-    subtitle: 'SPRING / SUMMER ATELIER CAPSULE',
-    tagline: 'RECENTLY UNVEILED EXPERIMENTAL SILHOUETTES',
+    title: 'FRESH OUT OF THE BOX',
+    subtitle: 'THE NEWEST DROPS BEFORE EVERYONE ELSE GRABS THEM',
+    tagline: 'YOUR WARDROBE CALLED. IT NEEDS ATTENTION.',
     editorialImage: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop',
-    description: 'The latest drops straight from the KROMA studio. Strictly limited batches with numbered allocations and bespoke craftsmanship.'
+    description: 'Hot off the screen printing tables. Limited batch releases made from 100% bio-washed Indian cotton.',
   },
   {
     id: 'col-best-sellers',
     slug: 'best-sellers',
-    title: 'ATELIER BEST SELLERS',
-    subtitle: 'PERMANENT ARCHIVE ICONS',
-    tagline: 'THE MOST COVETED DESIGNS IN MODERN INDIAN FASHION',
+    title: 'THE ONES EVERYONE WANTS',
+    subtitle: 'CROWD FAVORITES & PERMANENT ARCHIVE ICONS',
+    tagline: 'ONE MORE OUTFIT NEVER HURT ANYONE.',
     editorialImage: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1600&auto=format&fit=crop',
-    description: 'Signature silhouettes that defined the KROMA aesthetic: oversized French terry hoodies, titanium-welted derbies, and pleat-front architectural trousers.'
+    description: 'The pieces that sell out in 48 hours every single restock. Rated 4.8+ by over 50,000 verified shoppers.',
   }
 ];
 
 export const VALID_COUPONS: Coupon[] = [
-  { code: 'KROMA10', discountPercent: 10, minPurchase: 999, description: '10% off on all orders above ₹999' },
-  { code: 'FIRST15', discountPercent: 15, minPurchase: 1499, description: '15% off on your first order above ₹1,499' },
-  { code: 'FESTIVE20', discountPercent: 20, minPurchase: 2999, description: '20% off on festive collections above ₹2,999' },
-  { code: 'CODFAST', discountPercent: 5, minPurchase: 0, description: 'Extra 5% off on verified Cash On Delivery orders' },
+  { code: 'KROMA10', discountPercent: 10, minPurchase: 799, description: '10% off on your entire cart' },
+  { code: 'FIRSTFIT', discountPercent: 15, minPurchase: 1199, description: '15% off on your first order above ₹1,199' },
+  { code: 'GRAB04', discountPercent: 20, minPurchase: 1999, description: '20% off on mega streetwear combos' },
+  { code: 'CODFAST', discountPercent: 5, minPurchase: 0, description: 'Instant 5% discount on Cash On Delivery orders' },
 ];
 
 export const PRODUCTS: Product[] = [
-  // 1. Men's Monolith Heavy Wool Trench
+  // 1. Boxy Full Sleeve Heavyweight Tee - Washed Charcoal
   {
-    id: 'kroma-m-01',
-    slug: 'monolith-heavy-wool-trench',
-    name: 'Monolith Heavy Melton Wool Trench',
+    id: 'kroma-bfs-01',
+    slug: 'boxy-full-sleeve-charcoal',
+    sku: 'KRM-BFS-CHR-01',
+    name: 'Boxy Full Sleeve Heavyweight Tee',
     gender: 'men',
-    category: 'Outerwear',
-    categorySlug: 'outerwear',
+    category: 'Boxy Full Sleeves',
+    categorySlug: 'boxy-full-sleeves',
     collection: 'men',
-    price: 12999,
-    compareAtPrice: 17999,
-    discountPercent: 28,
-    description: 'Double-breasted architectural trench coat sculpted from 780 GSM bonded virgin Melton wool. Designed with custom brushed surgical titanium buttons and a detachable magnetized throat latch for dramatic posture.',
+    price: 899,
+    compareAtPrice: 1999,
+    discountPercent: 55,
+    description: "Another T-shirt? Absolutely. Mind your business. Sculpted with exaggerated drop shoulders and wide ribbed cuffs, this 260 GSM combed cotton full sleeve tee holds its boxy silhouette without feeling like a cardboard box.",
     details: [
-      'Sculptural drop-shoulder silhouette with structured horsehair canvas interlining',
-      'Hand-cast surgical steel closures with laser-etched KROMA serial notation',
-      'Windproof technical micro-membrane lining engineered for Indian winters & global travel',
-      'Interior harness strap system for hands-free shoulder carry',
-      'Deep dual storm flap construction with concealed magnetic edge closures'
+      '260 GSM super combed 100% Indian cotton',
+      'Architectural drop shoulder fit with relaxed boxy chest',
+      'Heavy-duty 1.25 inch ribbed neck band that retains shape',
+      'Bio-washed and silicon softened for zero shrinkage',
+      'Double-needle stitching at hem and cuffs'
     ],
-    composition: '100% Virgin Melton Wool (Outer), 100% Cupro Bemberg (Lining)',
-    fabricCare: ['Dry clean only at specialized leather/wool ateliers', 'Store on broad contoured cedar hanger', 'Do not steam directly on metallic closures'],
-    madeIn: 'Milan & New Delhi',
+    composition: '100% Super Combed Cotton (260 GSM)',
+    fabric: 'Heavyweight Single Jersey Cotton',
+    fit: 'Boxy Relaxed Drop-Shoulder',
+    fabricCare: ['Machine wash cold with like colors', 'Tumble dry low or line dry in shade', 'Do not iron directly over prints'],
+    madeIn: 'Tirupur & New Delhi',
     images: [
-      'https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop'
     ],
     colors: [
-      { name: 'Obsidian Black', hex: '#08090B', imageIndex: 0 },
-      { name: 'Cast Steel Grey', hex: '#2B2D33', imageIndex: 1 }
+      { name: 'Washed Charcoal', hex: '#2B2B2B' },
+      { name: 'Pitch Black', hex: '#111111' },
+      { name: 'Vintage Olive', hex: '#4B5320' }
     ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     isNew: true,
     isBestSeller: true,
     inStock: true,
-    stockCount: 18,
+    stockCount: 65,
     featured: true,
     rating: 4.9,
-    reviewsCount: 38,
-    reviews: [
-      {
-        id: 'rev-01',
-        author: 'Arjun Mehta',
-        city: 'Mumbai',
-        rating: 5,
-        date: '12 Nov 2026',
-        comment: 'The weight of the 780 GSM wool is monumental. You instantly feel the tailoring precision. Delivery was prompt via COD.',
-        verified: true
-      },
-      {
-        id: 'rev-02',
-        author: 'Kabir Singhania',
-        city: 'New Delhi',
-        rating: 5,
-        date: '04 Nov 2026',
-        comment: 'Kwabey-level ease of ordering combined with haute couture luxury. The titanium buckles are genuine metal, not plastic painted chrome.',
-        verified: true
-      }
-    ]
+    reviewsCount: 142,
   },
 
-  // 2. Men's Chroma Asymmetric Tailored Blazer
+  // 2. Cyber Tokyo 280 GSM Oversized Graphic Tee
   {
-    id: 'kroma-m-02',
-    slug: 'chroma-asymmetric-tailored-blazer',
-    name: 'Chroma Asymmetric Geometric Blazer',
+    id: 'kroma-gt-01',
+    slug: 'cyber-tokyo-oversized-graphic-tee',
+    sku: 'KRM-GT-TOK-02',
+    name: 'Cyber Tokyo 280 GSM Graphic Tee',
     gender: 'men',
-    category: 'Tailoring',
-    categorySlug: 'tailoring',
+    category: 'Graphic T-Shirts',
+    categorySlug: 'graphic-tees',
     collection: 'men',
-    price: 8499,
-    compareAtPrice: 11999,
-    discountPercent: 29,
-    description: 'An avant-garde masterwork in sharp geometric tailoring. Features an exaggerated razor-edge peak lapel transitioning diagonally across the torso into a concealed magnetic hardware fastening.',
+    price: 799,
+    compareAtPrice: 1799,
+    discountPercent: 56,
+    description: "We know you don't need another t-shirt, but here we are. Features an ultra-dense Japanese neo-street graphic printed with water-based discharge inks so your chest doesn't sweat like a greenhouse in Mumbai humidity.",
     details: [
-      'Precision razor-edge lapel with hidden chrome hardware clasp',
-      'High-twist British fresco wool with anti-crease memory weave',
-      'Raccagni polished gunmetal internal pocket zips',
-      'Unstructured floating chest piece with horsehair reinforcement',
-      'Asymmetric dual-vent rear paneling'
+      '280 GSM heavyweight French cotton jersey',
+      'Breathable water-based discharge screen print (soft feel)',
+      'Oversized street silhouette with extra room in the sleeves',
+      'Pre-shrunk fabric to maintain post-wash measurements',
+      'Reinforced neck tape for extended longevity'
     ],
-    composition: '100% Super 150s Worsted Wool, Mother-of-Pearl interior buttons',
-    fabricCare: ['Specialist dry clean only', 'Cool iron with press cloth', 'Do not tumble dry'],
-    madeIn: 'New Delhi Atelier',
+    composition: '100% Combed Rich Cotton (280 GSM)',
+    fabric: 'Heavyweight French Cotton Jersey',
+    fit: 'Oversized Streetwear Fit',
+    fabricCare: ['Cold machine wash inside out', 'Do not bleach', 'Warm iron on reverse side'],
+    madeIn: 'New Delhi Studio',
     images: [
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1200&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop'
     ],
     colors: [
-      { name: 'Pure Obsidian', hex: '#0A0A0C' },
-      { name: 'Graphite Shadow', hex: '#1C1D22' }
+      { name: 'Acid Washed Black', hex: '#1C1C1E' },
+      { name: 'Raw Off-White', hex: '#F5F5F0' }
     ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     isNew: true,
-    isBestSeller: false,
+    isBestSeller: true,
     inStock: true,
-    stockCount: 14,
+    stockCount: 88,
     featured: true,
     rating: 4.8,
-    reviewsCount: 22
+    reviewsCount: 218,
   },
 
-  // 3. Men's Heavyweight 700GSM Void Hoodie
+  // 3. Acid Wash Heavyweight French Terry Hoodie
   {
-    id: 'kroma-m-03',
-    slug: 'heavyweight-700gsm-void-hoodie',
-    name: 'Heavyweight 700 GSM Void Hoodie',
-    gender: 'men',
+    id: 'kroma-hd-01',
+    slug: 'acid-wash-french-terry-hoodie',
+    sku: 'KRM-HD-ACD-03',
+    name: 'Acid Wash French Terry Hoodie',
+    gender: 'unisex',
     category: 'Hoodies',
     categorySlug: 'hoodies',
-    collection: 'best-sellers',
-    price: 3499,
-    compareAtPrice: 4999,
-    discountPercent: 30,
-    description: 'Custom-developed 700 GSM loopback French terry cotton. Engineered with a double-layered structured hood with zero drawstrings for pure minimalist geometry and seamless chest darts.',
+    collection: 'men',
+    price: 1599,
+    compareAtPrice: 3499,
+    discountPercent: 54,
+    description: "Cold weather is just an excuse to buy another hoodie. Crafted from 380 GSM unbrushed loopback French terry, this hoodie has an actual structured hood that stays upright instead of flopping like a wet towel.",
     details: [
-      'Overbuilt 700 GSM combed organic cotton with garment-dyed cold wash',
-      'Geometric darting across the shoulder seams for ergonomic drop',
-      'High-density tonal silicone micro-emboss on nape of neck',
-      'Blind-stitched hems with hidden kangaroo pocket welt entries',
-      'Preshrunk with carbon-finish softening treatment'
+      '380 GSM heavyweight unbrushed loopback cotton',
+      'Double-ply hood construction with tonal drawstrings',
+      'Spacious kangaroo pocket with bar-tack reinforcement',
+      'Heavy 2x2 ribbing at hem and cuffs',
+      'Individually enzyme acid-washed for a distinct vintage patina'
     ],
-    composition: '100% GOTS Certified Organic Combed Cotton',
-    fabricCare: ['Machine wash cold inside out', 'Flat air dry away from direct sunlight', 'Do not bleach'],
-    madeIn: 'Tiruppur & New Delhi',
+    composition: '100% Cotton Loopback French Terry (380 GSM)',
+    fabric: 'Heavy Loopback French Terry',
+    fit: 'Relaxed Drop-Shoulder Oversized',
+    fabricCare: ['Wash cold inside out', 'Flat dry in shade to retain shape', 'Steam iron if needed'],
+    madeIn: 'Ludhiana Ateliers',
     images: [
       'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=1200&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=1200&auto=format&fit=crop'
     ],
     colors: [
-      { name: 'Pitch Obsidian', hex: '#08090B' },
-      { name: 'Smoked Titanium', hex: '#3E4148' },
-      { name: 'Bone Chalk', hex: '#D6D4CD' }
+      { name: 'Mineral Grey', hex: '#4A4E51' },
+      { name: 'Midnight Black', hex: '#121212' },
+      { name: 'Oatmeal Heather', hex: '#D7D2C8' }
     ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    isNew: false,
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    isNew: true,
     isBestSeller: true,
     inStock: true,
     stockCount: 42,
     featured: true,
-    rating: 5.0,
-    reviewsCount: 64,
-    reviews: [
-      {
-        id: 'rev-03',
-        author: 'Rohan Verma',
-        city: 'Bengaluru',
-        rating: 5,
-        date: '18 Nov 2026',
-        comment: 'Best oversized hoodie in India, hands down. The hood actually stands up without collapsing. Paid on delivery with cash seamlessly.',
-        verified: true
-      }
-    ]
+    rating: 4.9,
+    reviewsCount: 310,
   },
 
-  // 4. Men's Architectural Pleated Wide Trouser
+  // 4. Cuban Collar Textured Resort Shirt
   {
-    id: 'kroma-m-04',
-    slug: 'architectural-pleated-wide-trouser',
-    name: 'Architectural Pleated Wide-Leg Trouser',
+    id: 'kroma-sh-01',
+    slug: 'cuban-collar-textured-resort-shirt',
+    sku: 'KRM-SH-CBN-04',
+    name: 'Cuban Collar Textured Resort Shirt',
     gender: 'men',
-    category: 'Cargo & Pants',
-    categorySlug: 'cargo-pants',
+    category: 'Casual Shirts',
+    categorySlug: 'shirts',
     collection: 'men',
-    price: 3299,
-    compareAtPrice: 4799,
-    discountPercent: 31,
-    description: 'Exaggerated silhouette trousers cut with deep double reverse pleats that fall into a fluid, wide-leg hem with adjustable chrome cinch tabs at the bottom cuffs for versatile styling.',
+    price: 1199,
+    compareAtPrice: 2499,
+    discountPercent: 52,
+    description: "For the boys who say 'anything is fine' but reject every outfit in their closet. Cut with an open camp collar and airy textured waffle weave that looks tailored even when you just rolled out of bed.",
     details: [
-      'Deep double inverted pleats for dynamic kinetic drape while in motion',
-      'Side waist adjusters featuring custom CNC milled solid aluminum buckles',
-      'Extended waistband with concealed hook-and-bar closure',
-      'Cuff hem internal snaps allowing transition from wide leg to tapered silhouette',
-      'Slanted welt pockets with reinforced bar tacking'
+      'Textured waffle-weave breathable slub cotton',
+      'Retro cuban notched camp collar',
+      'Straight hem with subtle side vents for untucked drape',
+      'Natural coconut shell buttons',
+      'Relaxed chest fit with easy arm movement'
     ],
-    composition: '84% Wool, 14% Mohair, 2% Elastane',
-    fabricCare: ['Gentle dry clean or cold hand wash', 'Iron on low temperature'],
-    madeIn: 'Jaipur & New Delhi',
+    composition: '100% Breathable Slub Cotton',
+    fabric: 'Textured Slub Waffle Weave',
+    fit: 'Relaxed Camp Fit',
+    fabricCare: ['Gentle cycle cold wash', 'Hang dry on hanger', 'Light iron or steam'],
+    madeIn: 'Jaipur & Delhi',
     images: [
-      'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=1200&auto=format&fit=crop'
     ],
     colors: [
-      { name: 'Deep Obsidian', hex: '#0B0C0E' },
-      { name: 'Ash Grey', hex: '#4B4D54' }
+      { name: 'Earthy Sand', hex: '#D2B48C' },
+      { name: 'Sage Green', hex: '#8A9A86' },
+      { name: 'Ink Navy', hex: '#1A2433' }
     ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    sizes: ['M', 'L', 'XL', 'XXL'],
     isNew: false,
     isBestSeller: true,
     inStock: true,
-    stockCount: 29,
+    stockCount: 38,
     featured: true,
     rating: 4.7,
-    reviewsCount: 31
+    reviewsCount: 89,
   },
 
-  // 5. Men's Liquid Silver Reversible Bomber
+  // 5. Women's Asymmetric Ribbed Baby Tee
   {
-    id: 'kroma-m-05',
-    slug: 'liquid-silver-reversible-bomber',
-    name: 'Liquid Silver Reversible Technical Bomber',
-    gender: 'men',
-    category: 'Outerwear',
-    categorySlug: 'outerwear',
-    collection: 'new-arrivals',
-    price: 7999,
-    compareAtPrice: 10999,
-    discountPercent: 27,
-    description: 'Engineered from Japanese cold-treated reflective aerospace nylon reversing to heavy sand-washed silk charmeuse. Catches light with an ethereal liquid mercury radiance.',
+    id: 'kroma-w-01',
+    slug: 'asymmetric-ribbed-baby-tee',
+    sku: 'KRM-WT-RIB-05',
+    name: 'Asymmetric Ribbed Baby Tee',
+    gender: 'women',
+    category: 'Tops',
+    categorySlug: 'tops',
+    collection: 'women',
+    price: 649,
+    compareAtPrice: 1399,
+    discountPercent: 54,
+    description: "Your outfit deserves its own appreciation post. Made from ultra-soft micro-ribbed modal with an edgy asymmetric hemline that pairs effortlessly with baggy cargos or high-waisted denim.",
     details: [
-      'Dual-faced fully reversible design with heavy rib knit collar and hem',
-      'Cold-treated reflective exterior fabric repellent to rain and oil',
-      'Reverse body in 32mm ultra-heavy matte silk charmeuse',
-      'Oversized RiRi M8 two-way silver zipper with chrome pull tag',
-      'Concealed internal zip compartments for device storage'
+      '95% Modal Cotton, 5% Spandex for supportive 4-way stretch',
+      'Contoured asymmetric diagonal cropped hem',
+      'High crew neckline that stays crisp all day',
+      'Ultra-soft touch with zero itchiness or chafing',
+      'Breathable, moisture-wicking and shape-retaining'
     ],
-    composition: '100% Technical Polyamide (Side A) / 100% Mulberry Silk (Side B)',
-    fabricCare: ['Spot clean with damp cloth', 'Professional dry clean only'],
-    madeIn: 'Tokyo & New Delhi',
+    composition: '95% Modal Cotton, 5% Elastane',
+    fabric: 'Micro-Ribbed Stretch Modal',
+    fit: 'Fitted Body-Hugging Crop',
+    fabricCare: ['Machine wash cold in laundry bag', 'Dry flat in shade', 'Low iron if needed'],
+    madeIn: 'Bengaluru Studio',
     images: [
-      'https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200&auto=format&fit=crop'
     ],
     colors: [
-      { name: 'Liquid Chromium', hex: '#C4C8D0' },
-      { name: 'Void Black', hex: '#08090B' }
+      { name: 'Buttercream White', hex: '#FAF3E0' },
+      { name: 'Charcoal Black', hex: '#1E1E1E' },
+      { name: 'Dusty Rose', hex: '#C08081' }
     ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    isNew: true,
-    isBestSeller: true,
-    inStock: true,
-    stockCount: 16,
-    featured: true,
-    rating: 4.9,
-    reviewsCount: 19
-  },
-
-  // 6. Men's Raw Oversized Graphic Heavy Tee
-  {
-    id: 'kroma-m-06',
-    slug: 'monolith-oversized-graphic-tee',
-    name: 'Monolith 280 GSM Oversized Streetwear Tee',
-    gender: 'men',
-    category: 'Oversized T-Shirts',
-    categorySlug: 'oversized-tees',
-    collection: 'men',
-    price: 1499,
-    compareAtPrice: 2499,
-    discountPercent: 40,
-    description: 'Heavyweight 280 GSM combed cotton tee featuring dropped shoulders, a tight 1.25-inch ribbed collar that never sags, and an architectural high-density silicone typographical print.',
-    details: [
-      '280 GSM pre-shrunk carded organic Indian cotton',
-      'High-rib neckline that maintains structural shape wash after wash',
-      'Boxy drop-shoulder streetwear silhouette',
-      'Anti-pilling enzyme wash treatment',
-      'Laser-cut raw finished split hem'
-    ],
-    composition: '100% Super Combed Organic Cotton',
-    fabricCare: ['Machine wash cold', 'Iron inside out', 'Do not tumble dry'],
-    madeIn: 'Ludhiana & New Delhi',
-    images: [
-      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop'
-    ],
-    colors: [
-      { name: 'Onyx Black', hex: '#0D0E11' },
-      { name: 'Vintage Chalk', hex: '#E2E0D8' },
-      { name: 'Smoked Sage', hex: '#525B56' }
-    ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
     isNew: true,
     isBestSeller: true,
     inStock: true,
     stockCount: 75,
     featured: true,
     rating: 4.9,
-    reviewsCount: 88,
-    reviews: [
-      {
-        id: 'rev-04',
-        author: 'Devendra Nair',
-        city: 'Kochi',
-        rating: 5,
-        date: '20 Nov 2026',
-        comment: 'Comparable to luxury international streetwear brands like Fear of God and Balenciaga, but tailored for Indian build and climate. Exceptional value at ₹1499.',
-        verified: true
-      }
-    ]
+    reviewsCount: 164,
   },
 
-  // 7. Women's Sculpted Asymmetric Corset Blazer
-  {
-    id: 'kroma-w-01',
-    slug: 'sculpted-asymmetric-corset-blazer',
-    name: 'Sculpted Asymmetric Corset Blazer',
-    gender: 'women',
-    category: 'Tailoring',
-    categorySlug: 'tailoring',
-    collection: 'women',
-    price: 6999,
-    compareAtPrice: 9999,
-    discountPercent: 30,
-    description: 'A striking fusion of structured corset boning and sharp tailoring. Features internal waist-cinching architectural cords, an angled cutaway hemline, and hand-cast rhodium eyelets.',
-    details: [
-      'Reinforced flexible boning panels for waist definition without constriction',
-      'Angled cutaway hemline designed to accentuate high-waisted trousers',
-      'Padded architectural shoulders with subtle pagoda rise',
-      'Silk satin lapel contrast with concealed front hook-and-eye array',
-      'Fully lined in breathable cupro'
-    ],
-    composition: '70% Wool, 28% Silk, 2% Elastane',
-    fabricCare: ['Dry clean only by luxury tailoring specialists', 'Store hanging with shoulder guards'],
-    madeIn: 'Milan & New Delhi',
-    images: [
-      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop'
-    ],
-    colors: [
-      { name: 'Obsidian Black', hex: '#08090B' },
-      { name: 'Platinum Silver', hex: '#D1D5DB' }
-    ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    isNew: true,
-    isBestSeller: true,
-    inStock: true,
-    stockCount: 15,
-    featured: true,
-    rating: 5.0,
-    reviewsCount: 27,
-    reviews: [
-      {
-        id: 'rev-05',
-        author: 'Pooja Chhabra',
-        city: 'Chandigarh',
-        rating: 5,
-        date: '15 Nov 2026',
-        comment: 'The fit on this blazer is pure couture. Stretches slightly where needed and creates an incredible silhouette. Very satisfied with COD payment.',
-        verified: true
-      }
-    ]
-  },
-
-  // 8. Women's Liquid Silk Wide Palazzo Trousers
+  // 6. Women's Oversized Boyfriend Graphic Tee
   {
     id: 'kroma-w-02',
-    slug: 'liquid-silk-wide-palazzo-trousers',
-    name: 'Liquid Silk Fluid Palazzo Trousers',
+    slug: 'oversized-boyfriend-graphic-tee',
+    sku: 'KRM-WT-BF-06',
+    name: 'Oversized Boyfriend Graphic Tee',
     gender: 'women',
-    category: 'Cargo & Pants',
-    categorySlug: 'cargo-pants',
+    category: 'Oversized T-Shirts',
+    categorySlug: 'oversized-tees',
     collection: 'women',
-    price: 3899,
-    compareAtPrice: 5299,
-    discountPercent: 26,
-    description: 'Cut from ultra-heavy 30mm sand-washed silk with a fluid drape that cascades gracefully with every step. Features a high-rise waist with tailored architectural tuck pleats.',
+    price: 799,
+    compareAtPrice: 1799,
+    discountPercent: 56,
+    description: "Stolen from him, but perfected for you. Cut extra wide with generous dropped shoulders and vintage cracked puff typography. Pair with bike shorts or mini skirts and consider yourself styled.",
     details: [
-      'High-rise waist with clean waistband and invisible side zip closure',
-      'Deep cascading knife pleats running down the center front of each leg',
-      'Side slash pockets seamlessly integrated into vertical side seams',
-      'Generous 34-inch leg sweep for maximum motion drama',
-      'Anti-static breathable cupro lining'
+      '240 GSM bio-washed heavy cotton',
+      'Cracked vintage puff typography detailing',
+      'Loose boyfriend drape that drops past the hips',
+      'Ribbed collar and side slits for fluid movement',
+      'Pre-shrunk to survive everyday laundry'
     ],
-    composition: '92% Sandwashed Mulberry Silk, 8% Lycra',
-    fabricCare: ['Gentle hand wash in cold water with silk detergent or dry clean', 'Iron on silk setting while slightly damp'],
-    madeIn: 'Bengaluru & New Delhi',
+    composition: '100% Bio-Washed Combed Cotton',
+    fabric: '240 GSM Premium Jersey',
+    fit: 'Exaggerated Boyfriend Oversized',
+    fabricCare: ['Wash cold inside out', 'Do not tumble dry', 'Iron inside out'],
+    madeIn: 'Tirupur & Delhi',
     images: [
-      'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1200&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop'
     ],
     colors: [
-      { name: 'Pure Obsidian', hex: '#0B0C0E' },
-      { name: 'Champagne Titanium', hex: '#C2BFB6' }
+      { name: 'Washed Charcoal', hex: '#333333' },
+      { name: 'Vanilla Cream', hex: '#FDFBF7' },
+      { name: 'Forest Green', hex: '#2D4436' }
     ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    isNew: false,
+    isBestSeller: true,
+    inStock: true,
+    stockCount: 52,
+    featured: true,
+    rating: 4.8,
+    reviewsCount: 198,
+  },
+
+  // 7. Women's Chill-Fit Ribbed Midi Dress
+  {
+    id: 'kroma-w-03',
+    slug: 'chill-fit-ribbed-midi-dress',
+    sku: 'KRM-WD-RMD-07',
+    name: 'Chill-Fit Ribbed Midi Dress',
+    gender: 'women',
+    category: 'Dresses',
+    categorySlug: 'dresses',
+    collection: 'women',
+    price: 999,
+    compareAtPrice: 2299,
+    discountPercent: 57,
+    description: "One piece. Zero drama. Unmatched aura. Slip it on in 10 seconds, throw on chunky sneakers, and look put together for the next 10 hours without suffocating yourself in tight fabric.",
+    details: [
+      'Heavy ribbed stretch cotton that does not sheer out',
+      'Side thigh slit for effortless stride and ventilation',
+      'Flattering scoop neckline with reinforced binding',
+      'Midi length hitting right below the calf',
+      'Breathable all-day wear engineered for Indian climate'
+    ],
+    composition: '95% Combed Cotton, 5% Lycra',
+    fabric: 'Heavy Rib Knit',
+    fit: 'Body Skimming Midi with Side Slit',
+    fabricCare: ['Machine wash gentle cycle', 'Do not wring', 'Line dry in shade'],
+    madeIn: 'New Delhi Studio',
+    images: [
+      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop'
+    ],
+    colors: [
+      { name: 'Espresso Brown', hex: '#3B2F2F' },
+      { name: 'Classic Black', hex: '#111111' },
+      { name: 'Olive Drab', hex: '#556B2F' }
+    ],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
     isNew: true,
     isBestSeller: false,
     inStock: true,
-    stockCount: 20,
+    stockCount: 34,
     featured: true,
-    rating: 4.8,
-    reviewsCount: 16
+    rating: 4.7,
+    reviewsCount: 76,
   },
 
-  // 9. Women's Structured Origami Minimal Trench
+  // 8. Modular 6-Pocket Street Cargo Joggers
   {
-    id: 'kroma-w-03',
-    slug: 'structured-origami-minimal-trench',
-    name: 'Structured Origami Minimal Trench Coat',
-    gender: 'women',
-    category: 'Outerwear',
-    categorySlug: 'outerwear',
-    collection: 'women',
-    price: 9999,
-    compareAtPrice: 14999,
-    discountPercent: 33,
-    description: 'Architectural outerwear featuring dramatic origami fold lapels and a storm shield. Sculpted from waterproof bonded Italian cotton gabardine with a removable magnetic belt.',
+    id: 'kroma-jg-01',
+    slug: 'modular-6-pocket-cargo-joggers',
+    sku: 'KRM-JG-CRG-08',
+    name: 'Modular 6-Pocket Cargo Joggers',
+    gender: 'unisex',
+    category: 'Joggers',
+    categorySlug: 'joggers',
+    collection: 'men',
+    price: 1399,
+    compareAtPrice: 2999,
+    discountPercent: 53,
+    description: "Pants so comfortable you will forget jeans ever existed. 6 oversized functional pockets designed to hold your phone, keys, wallet, and questionable late-night fast-food cravings without sagging down.",
     details: [
-      'Dramatic sculptural fold lapel that can be styled flat or high-fastened',
-      'Water-repellent 450 GSM bonded cotton gabardine',
-      'Solid CNC-milled aluminum belt buckle with laser serialization',
-      'Deep welt storm pockets with magnetic closure flaps',
-      'Signature metallic contrast topstitching'
+      'Durable stretch-cotton twill with pre-wash enzyme treatment',
+      'Elasticated waistband with heavy-duty tubular drawcord',
+      'Deep dual cargo accordion bellows pockets with snap flaps',
+      'Tapered ankle cuffs with custom toggle cord adjusters',
+      'Reinforced crotch gusset prevents seam blowouts'
     ],
-    composition: '100% Water-Resistant Bonded Cotton Gabardine',
-    fabricCare: ['Professional clean only', 'Wipe clean with soft damp cloth for surface marks'],
-    madeIn: 'Milan & New Delhi',
+    composition: '98% Cotton Twill, 2% Elastane',
+    fabric: 'Heavy Stretch Cotton Twill',
+    fit: 'Tapered Utility Cargo Fit',
+    fabricCare: ['Wash with like dark colors', 'Do not bleach', 'Warm iron if needed'],
+    madeIn: 'Surat & Delhi',
+    images: [
+      'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1200&auto=format&fit=crop'
+    ],
+    colors: [
+      { name: 'Tactical Black', hex: '#1A1A1A' },
+      { name: 'Field Olive', hex: '#3D4537' },
+      { name: 'Desert Khaki', hex: '#C3B091' }
+    ],
+    sizes: ['S (28-30)', 'M (32)', 'L (34)', 'XL (36)', 'XXL (38)'],
+    isNew: true,
+    isBestSeller: true,
+    inStock: true,
+    stockCount: 48,
+    featured: true,
+    rating: 4.9,
+    reviewsCount: 284,
+  },
+
+  // 9. Boxy Full Sleeve Heavyweight Tee - Vintage Sage
+  {
+    id: 'kroma-bfs-02',
+    slug: 'boxy-full-sleeve-vintage-sage',
+    sku: 'KRM-BFS-SGE-09',
+    name: 'Boxy Full Sleeve Tee - Vintage Sage',
+    gender: 'men',
+    category: 'Boxy Full Sleeves',
+    categorySlug: 'boxy-full-sleeves',
+    collection: 'men',
+    price: 899,
+    compareAtPrice: 1999,
+    discountPercent: 55,
+    description: "Your everyday fit just got an upgrade. Heavy 260 GSM single jersey in a muted earthy sage tone that pairs seamlessly with black cargo pants or washed blue denim.",
+    details: [
+      '260 GSM super combed 100% Indian cotton',
+      'Architectural drop shoulder fit with relaxed boxy chest',
+      'Heavy-duty ribbed neck band that retains shape wash after wash',
+      'Double-stitched hems for heavy everyday wear'
+    ],
+    composition: '100% Super Combed Cotton (260 GSM)',
+    fabric: 'Heavyweight Single Jersey',
+    fit: 'Boxy Relaxed Drop-Shoulder',
+    fabricCare: ['Machine wash cold', 'Tumble dry low', 'Iron medium'],
+    madeIn: 'Tirupur Studio',
+    images: [
+      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop'
+    ],
+    colors: [
+      { name: 'Vintage Sage', hex: '#879F84' },
+      { name: 'Pitch Black', hex: '#111111' }
+    ],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    isNew: false,
+    isBestSeller: true,
+    inStock: true,
+    stockCount: 50,
+    featured: true,
+    rating: 4.8,
+    reviewsCount: 112,
+  },
+
+  // 10. Heavy Crewneck Streetwear Sweatshirt
+  {
+    id: 'kroma-sw-01',
+    slug: 'heavy-crewneck-streetwear-sweatshirt',
+    sku: 'KRM-SW-CRW-10',
+    name: 'Heavy Crewneck Streetwear Sweatshirt',
+    gender: 'unisex',
+    category: 'Sweatshirts',
+    categorySlug: 'sweatshirts',
+    collection: 'men',
+    price: 1399,
+    compareAtPrice: 2799,
+    discountPercent: 50,
+    description: "No hood? No problem. Heavyweight 350 GSM fleece with a clean ribbed crew collar and dropped shoulders. Looks intentionally dressed-up while feeling like loungewear.",
+    details: [
+      '350 GSM soft-brushed organic cotton fleece',
+      'Reinforced V-notch insert at collar for vintage athletic aesthetic',
+      'Dense 2x2 elastane rib at collar, cuffs and waist',
+      'Anti-static and anti-pilling treatment'
+    ],
+    composition: '100% Organic Cotton Fleece',
+    fabric: 'Heavyweight Brushed Cotton Fleece',
+    fit: 'Relaxed Drop-Shoulder',
+    fabricCare: ['Wash inside out cold', 'Do not tumble dry', 'Warm iron'],
+    madeIn: 'Ludhiana Ateliers',
+    images: [
+      'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop'
+    ],
+    colors: [
+      { name: 'Heather Grey', hex: '#9E9E9E' },
+      { name: 'Washed Black', hex: '#212121' },
+      { name: 'Deep Burgundy', hex: '#581845' }
+    ],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    isNew: true,
+    isBestSeller: false,
+    inStock: true,
+    stockCount: 40,
+    featured: false,
+    rating: 4.8,
+    reviewsCount: 95,
+  },
+
+  // 11. Women's Square Neck Ribbed Long Sleeve Top
+  {
+    id: 'kroma-wt-02',
+    slug: 'square-neck-ribbed-long-sleeve',
+    sku: 'KRM-WT-SQN-11',
+    name: 'Square Neck Ribbed Long Sleeve Top',
+    gender: 'women',
+    category: 'Tops',
+    categorySlug: 'tops',
+    collection: 'women',
+    price: 699,
+    compareAtPrice: 1499,
+    discountPercent: 53,
+    description: "Sharp collarbones, sculpted silhouette, maximum compliments. Flattering wide square neckline in a rich stretchy cotton rib that tucks neatly into wide-leg trousers.",
+    details: [
+      'Wide architectural square cut neckline',
+      'Long slim sleeves hitting cleanly at the wrist',
+      'Stretchy 2x2 rib cotton that holds you comfortably',
+      'Double-lined chest panel for 100% opacity'
+    ],
+    composition: '92% Cotton, 8% Spandex',
+    fabric: 'Double-Layered Ribbed Cotton',
+    fit: 'Slim Fitted Silhouette',
+    fabricCare: ['Machine wash cold', 'Lay flat to dry', 'Steam iron'],
+    madeIn: 'Bengaluru Studio',
     images: [
       'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop'
     ],
     colors: [
-      { name: 'Deep Obsidian', hex: '#08090B' },
-      { name: 'Sand Stone', hex: '#C7BBAA' }
+      { name: 'Espresso', hex: '#362B28' },
+      { name: 'Off-White', hex: '#F8F6F0' },
+      { name: 'Obsidian Black', hex: '#111111' }
     ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    sizes: ['XS', 'S', 'M', 'L'],
     isNew: false,
     isBestSeller: true,
     inStock: true,
-    stockCount: 11,
-    featured: true,
+    stockCount: 60,
+    featured: false,
     rating: 4.9,
-    reviewsCount: 25
+    reviewsCount: 138,
   },
 
-  // 10. Unisex Monolith Platform Lug Derby
+  // 12. Acid Black Minimalist Graphic Street Tee
   {
-    id: 'kroma-u-01',
-    slug: 'monolith-platform-lug-derby',
-    name: 'Titanium-Welted Monolith Lug Derby',
-    gender: 'unisex',
-    category: 'Footwear',
-    categorySlug: 'footwear',
-    collection: 'best-sellers',
-    price: 6499,
-    compareAtPrice: 8999,
-    discountPercent: 28,
-    description: 'An aggressive reimagining of the classic postman derby. Handcrafted using full-grain vegetable-tanned calfskin and an ultra-lightweight sculptural Vibram lug sole with an exposed metal welt rand.',
+    id: 'kroma-gt-02',
+    slug: 'acid-black-minimalist-graphic-tee',
+    sku: 'KRM-GT-MNL-12',
+    name: 'Acid Black Minimalist Graphic Tee',
+    gender: 'men',
+    category: 'Graphic T-Shirts',
+    categorySlug: 'graphic-tees',
+    collection: 'men',
+    price: 799,
+    compareAtPrice: 1799,
+    discountPercent: 56,
+    description: "Subtle on the front, dramatic on the back. Heavyweight 260 GSM tee with high-density micro typography on the chest and an architectural poster graphic across the shoulders.",
     details: [
-      'Full-grain Italian Tuscan calf leather conditioned with natural plant oils',
-      'Goodyear welted construction reinforced with custom titanium wire rand',
-      'Lightweight Vibram Vi-Lite lug sole with shock-absorbing foam core',
-      'Calfskin-lined interior with orthotic arch memory foam footbed',
-      'Waxed cotton round laces with solid sterling silver aglets'
+      '260 GSM 100% combed cotton jersey',
+      'High-density screen print resistant to cracking and peeling',
+      'Relaxed boxy street cut with drop shoulder seams',
+      'Pre-shrunk and bio-softened for an immediate worn-in feel'
     ],
-    composition: '100% Full Grain Tuscan Calfskin, Vibram Rubber Sole',
-    fabricCare: ['Condition leather quarterly with neutral beeswax balm', 'Use cedar shoe trees between wears'],
-    madeIn: 'Florence & Agra Atelier',
+    composition: '100% Combed Indian Cotton (260 GSM)',
+    fabric: 'Heavy Combed Jersey',
+    fit: 'Boxy Drop Shoulder',
+    fabricCare: ['Cold machine wash', 'Do not iron on prints', 'Line dry in shade'],
+    madeIn: 'Tirupur & Delhi',
     images: [
-      'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=1200&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1200&auto=format&fit=crop'
     ],
     colors: [
-      { name: 'High-Gloss Obsidian', hex: '#050608' },
-      { name: 'Matte Charcoal', hex: '#1D1E22' }
+      { name: 'Acid Washed Black', hex: '#1F1F1F' },
+      { name: 'Muted Concrete', hex: '#8C8C8C' }
     ],
-    sizes: ['EU 38', 'EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
-    isNew: true,
-    isBestSeller: true,
-    inStock: true,
-    stockCount: 22,
-    featured: true,
-    rating: 4.9,
-    reviewsCount: 41
-  },
-
-  // 11. Unisex Cybernetic Rhodium Crossbody Bag
-  {
-    id: 'kroma-u-02',
-    slug: 'cybernetic-rhodium-crossbody-bag',
-    name: 'Cybernetic Harness Crossbody Bag',
-    gender: 'unisex',
-    category: 'Accessories',
-    categorySlug: 'accessories',
-    collection: 'new-arrivals',
-    price: 2999,
-    compareAtPrice: 4499,
-    discountPercent: 33,
-    description: 'Sculpted modular leather crossbody engineered with dual detachable utility pouches and a heavyweight curb link rhodium-plated brass shoulder chain with Fidlock magnetic safety fasteners.',
-    details: [
-      'Full-grain French box calf leather with scratch-resistant temper',
-      'Custom solid brass hardware electroplated in hypoallergenic rhodium',
-      'Dual detachable modular compartments via magnetic quick-release buckle',
-      'Fidlock V-Buckle magnetic safety fastener for instant detachment',
-      'Engraved atelier registration serial plate on interior pocket'
-    ],
-    composition: '100% French Box Calfskin, Rhodium Plated Solid Brass',
-    fabricCare: ['Store in provided protective micro-fiber dust pouch', 'Avoid prolonged contact with perfumes and alcohol solutions'],
-    madeIn: 'Paris & Kanpur Atelier',
-    images: [
-      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=1200&auto=format&fit=crop'
-    ],
-    colors: [
-      { name: 'Obsidian & Rhodium', hex: '#0B0C0E' },
-      { name: 'Polished Silver', hex: '#C7CBD1' }
-    ],
-    sizes: ['One Size'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     isNew: true,
     isBestSeller: false,
     inStock: true,
-    stockCount: 30,
-    featured: true,
-    rating: 4.7,
-    reviewsCount: 18
-  },
-
-  // 12. Women's Minimalist Deconstructed Cutout Knit
-  {
-    id: 'kroma-w-04',
-    slug: 'deconstructed-cutout-merino-knit',
-    name: 'Deconstructed Cutout Merino Crew Knit',
-    gender: 'women',
-    category: 'Hoodies',
-    categorySlug: 'hoodies',
-    collection: 'new-arrivals',
-    price: 3699,
-    compareAtPrice: 4999,
-    discountPercent: 26,
-    description: 'Spun from extra-fine 19.5-micron Australian merino wool. Distinct subtle laddering, exposed exterior seams, and deliberate geometric collar cutouts provide an intentional brutalist aesthetic.',
-    details: [
-      'Intarsia knit technique with multi-gauge tension zones',
-      'Exposed overlocked outer seams in silver bonded thread',
-      'Extended sleeves with thumb opening integrated into cuff',
-      'Naturally thermoregulating and odor-resistant virgin fiber',
-      'Rolled raw hem that curls organically with wear'
-    ],
-    composition: '100% Extra-Fine Merino Wool',
-    fabricCare: ['Hand wash cold with wool wash only', 'Dry flat on towel, never hang'],
-    madeIn: 'Biella & Ludhiana',
-    images: [
-      'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1200&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?q=80&w=1200&auto=format&fit=crop'
-    ],
-    colors: [
-      { name: 'Obsidian Black', hex: '#0B0C0E' },
-      { name: 'Chalk Bone', hex: '#D6D4CD' }
-    ],
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    isNew: true,
-    isBestSeller: false,
-    inStock: true,
-    stockCount: 19,
+    stockCount: 70,
     featured: false,
     rating: 4.8,
-    reviewsCount: 14
+    reviewsCount: 104,
   }
 ];
 
-export const EDITORIAL_LOOKS = [
-  {
-    lookNumber: 'LOOK 01 // ARCHETYPE',
-    title: 'THE COLD MONOLITH',
-    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1400&auto=format&fit=crop',
-    description: 'Drop-shoulder heavy wool outerwear matched with sculptural pleated trousers and solid titanium hardware.',
-    pieces: ['Monolith Heavy Melton Wool Trench', 'Architectural Pleated Wide-Leg Trouser']
-  },
-  {
-    lookNumber: 'LOOK 02 // CHROMATICS',
-    title: 'MERCURY FLUIDITY',
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1400&auto=format&fit=crop',
-    description: 'Reflective aerospace nylon layered against matte cupro for an interplay of light absorption and radiance.',
-    pieces: ['Liquid Silver Reversible Technical Bomber', 'Deconstructed Cutout Merino Crew Knit']
-  },
-  {
-    lookNumber: 'LOOK 03 // BESPOKE',
-    title: 'ASYMMETRIC POWER',
-    image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1400&auto=format&fit=crop',
-    description: 'Avant-garde tailoring crafted for the contemporary metropolis. Defiant lines and unyielding presence.',
-    pieces: ['Chroma Asymmetric Geometric Blazer', 'Titanium-Welted Monolith Lug Derby']
-  }
-];
-
-export const BRAND_STORY = {
-  manifesto: "KROMA was founded at the intersection of modern Indian streetwear and architectural luxury. Inspired by the unapologetic energy of contemporary Indian youth culture and the disciplined geometry of brutalist architecture, we reject temporary ephemeral trends in favor of permanent silhouettes that command attention. Every garment is constructed with high-density textiles, surgical hardware, and precision tailoring.",
-  pillars: [
-    {
-      title: "STRUCTURAL INTEGRITY",
-      body: "We construct garments using high-density textiles—from 780 GSM Melton wools and 280 GSM combed cottons to aerospace-grade reflective membranes that outlive seasonal cycles."
-    },
-    {
-      title: "RHODIUM & SURGICAL HARDWARE",
-      body: "Every buckle, zipper, button, and throat latch is custom CNC-milled or hand-cast from surgical stainless steel and hypoallergenic rhodium."
-    },
-    {
-      title: "CASH ON DELIVERY EXCELLENCE",
-      body: "We believe luxury fashion should be accessible with complete trust across all Indian PIN codes. Experience transparent, secure Cash On Delivery with zero upfront payment friction."
-    }
-  ]
-};
-
-// Realistic customer reviews for homepage
 export const CUSTOMER_TESTIMONIALS = [
   {
-    id: 't-1',
-    author: 'Raghav Singhania',
-    city: 'New Delhi',
-    rating: 5,
-    title: 'Unbelievable fabric density',
-    quote: 'The 700 GSM hoodie is the best piece in my wardrobe. The weight and silhouette match international luxury brands costing 5x more. Cash on delivery was quick and hassle-free.',
-    date: '16 Nov 2026',
-    verified: true,
-  },
-  {
-    id: 't-2',
-    author: 'Aanya Sen',
+    id: 'rev-01',
+    author: 'Rohan Mehra',
     city: 'Mumbai',
+    quote: 'The collar actually stayed stiff after 4 washes. Usually t-shirts turn into bacon rinds in Mumbai humidity. KROMA is legit.',
     rating: 5,
-    title: 'Couture-level tailoring at home',
-    quote: 'The Corset Blazer made heads turn at the gallery opening. True to size, exquisite lining, and the packaging was pure luxury.',
-    date: '10 Nov 2026',
-    verified: true,
+    verified: true
   },
   {
-    id: 't-3',
-    author: 'Vikramaditya Iyer',
+    id: 'rev-02',
+    author: 'Ananya Deshmukh',
     city: 'Bengaluru',
+    quote: 'Ordered the Boxy Full Sleeve on Cash on Delivery. BlueDart arrived in 3 days, paid cash at the door. The 260 GSM fabric feels genuinely expensive.',
     rating: 5,
-    title: 'The perfect Indian streetwear brand',
-    quote: 'Kwabey gave us great graphic tees, but KROMA elevated the game into true architectural high-fashion streetwear. The delivery to Indiranagar took only 3 days.',
-    date: '02 Nov 2026',
-    verified: true,
-  }
-];
-
-// Instagram / Editorial gallery images
-export const INSTAGRAM_GALLERY = [
-  {
-    id: 'ig-1',
-    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop',
-    tag: '@kroma.official #KromaSilhouette'
+    verified: true
   },
   {
-    id: 'ig-2',
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop',
-    tag: '@kroma.official #AtelierMonolith'
+    id: 'rev-03',
+    author: 'Kabir Singhania',
+    city: 'New Delhi',
+    quote: 'The hoodie hood actually stays upright and does not sag. 380 GSM loopback cotton is crazy for under ₹1,600. My sister tried to steal it immediately.',
+    rating: 5,
+    verified: true
   },
   {
-    id: 'ig-3',
-    image: 'https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop',
-    tag: '@kroma.official #ObsidianGenesis'
-  },
-  {
-    id: 'ig-4',
-    image: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=800&auto=format&fit=crop',
-    tag: '@kroma.official #BespokeTailoring'
-  },
-  {
-    id: 'ig-5',
-    image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800&auto=format&fit=crop',
-    tag: '@kroma.official #LiquidMonolith'
-  },
-  {
-    id: 'ig-6',
-    image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop',
-    tag: '@kroma.official #NewDelhiStreetwear'
+    id: 'rev-04',
+    author: 'Tanvi Iyer',
+    city: 'Hyderabad',
+    quote: 'The asymmetric baby tee fits like a glove. 10/10 cut, softest modal fabric. KROMA has officially taken over my college rotation.',
+    rating: 5,
+    verified: true
   }
 ];

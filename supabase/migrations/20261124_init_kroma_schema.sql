@@ -1,13 +1,13 @@
 -- ==============================================================================
--- KROMA FASHION E-COMMERCE - COMPLETE SUPABASE POSTGRESQL SCHEMA
--- Description: Complete 14-table schema with RLS, triggers, indexes and seed data.
--- Supports Cash On Delivery (COD) only checkout, inventory decrement, customer dashboard and admin roles.
+-- KROMA FASHION E-COMMERCE - PRODUCTION SUPABASE POSTGRESQL SCHEMA
+-- Description: Complete production schema with all 16 tables, RLS policies, triggers,
+-- indexes, storage bucket policies, Cash On Delivery (COD) workflow, and seed data.
 -- ==============================================================================
 
 -- 1. EXTENSIONS
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
--- 2. ENUMS & DOMAINS
+-- 2. ENUMS
 DO $$ BEGIN
     CREATE TYPE user_role AS ENUM ('customer', 'admin');
 EXCEPTION
@@ -19,6 +19,7 @@ DO $$ BEGIN
         'Pending',
         'Confirmed',
         'Processing',
+        'Packed',
         'Shipped',
         'Out for Delivery',
         'Delivered',
@@ -29,12 +30,22 @@ EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
 
+DO $$ BEGIN
+    CREATE TYPE cod_payment_status_type AS ENUM (
+        'Payment Pending',
+        'Collected',
+        'Collection Failed'
+    );
+EXCEPTION
+    WHEN duplicate_object THEN null;
+END $$;
+
 -- 3. PROFILES TABLE (Linked with Supabase Auth)
 CREATE TABLE IF NOT EXISTS public.profiles (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     email TEXT NOT NULL,
     full_name TEXT,
-    mobile TEXT,
+    phone TEXT,
     role user_role DEFAULT 'customer',
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -47,156 +58,67 @@ CREATE TABLE IF NOT EXISTS public.categories (
     slug TEXT UNIQUE NOT NULL,
     description TEXT,
     image_url TEXT,
+    parent_id UUID REFERENCES public.categories(id) ON DELETE SET NULL,
+    is_active BOOLEAN DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 -- 5. PRODUCTS TABLE
 CREATE TABLE IF NOT EXISTS public.products (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    slug TEXT UNIQUE NOT NULL,
     name TEXT NOT NULL,
-    category_id UUID REFERENCES public.categories(id) ON DELETE SET NULL,
-    gender TEXT CHECK (gender IN ('men', 'women', 'unisex')) DEFAULT 'unisex',
+    slug TEXT UNIQUE NOT NULL,
+    sku TEXT UNIQUE,
     description TEXT,
-    composition TEXT,
-    made_in TEXT DEFAULT 'India',
+    category_id UUID REFERENCES public.categories(id) ON DELETE SET NULL,
     original_price NUMERIC(10,2) NOT NULL,
     selling_price NUMERIC(10,2) NOT NULL,
-    discount_percent INTEGER DEFAULT 0,
-    is_new BOOLEAN DEFAULT false,
-    is_bestseller BOOLEAN DEFAULT false,
-    in_stock BOOLEAN DEFAULT true,
-    featured BOOLEAN DEFAULT false,
-    details JSONB DEFAULT '[]'::jsonb,
+    fabric TEXT,
+    fit TEXT,
+    gender TEXT CHECK (gender IN ('men', 'women', 'unisex')) DEFAULT 'unisex',
+    is_featured BOOLEAN DEFAULT false,
+    is_active BOOLEAN DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 6. PRODUCT VARIANTS TABLE
-CREATE TABLE IF NOT EXISTS public.product_variants (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    product_id UUID REFERENCES public.products(id) ON DELETE CASCADE,
-    size TEXT NOT NULL,
-    color TEXT NOT NULL,
-    color_hex TEXT DEFAULT '#000000',
-    sku TEXT UNIQUE,
-    price NUMERIC(10,2),
-    stock INTEGER DEFAULT 25 CHECK (stock >= 0),
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 7. PRODUCT IMAGES TABLE
+-- 6. PRODUCT IMAGES TABLE
 CREATE TABLE IF NOT EXISTS public.product_images (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     product_id UUID REFERENCES public.products(id) ON DELETE CASCADE,
     image_url TEXT NOT NULL,
-    is_primary BOOLEAN DEFAULT false,
-    sort_order INTEGER DEFAULT 0,
-    created_at TIMESTAMPTZ DEFAULT NOW()
+    display_order INTEGER DEFAULT 0
 );
 
--- 8. INVENTORY TABLE
-CREATE TABLE IF NOT EXISTS public.inventory (
+-- 7. PRODUCT VARIANTS TABLE
+CREATE TABLE IF NOT EXISTS public.product_variants (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    variant_id UUID REFERENCES public.product_variants(id) ON DELETE CASCADE,
+    product_id UUID REFERENCES public.products(id) ON DELETE CASCADE,
+    size TEXT NOT NULL,
+    colour TEXT NOT NULL,
+    sku TEXT UNIQUE,
     stock_quantity INTEGER NOT NULL DEFAULT 50 CHECK (stock_quantity >= 0),
-    low_stock_threshold INTEGER DEFAULT 5,
-    updated_at TIMESTAMPTZ DEFAULT NOW()
+    is_active BOOLEAN DEFAULT true
 );
 
--- 9. ADDRESSES TABLE
-CREATE TABLE IF NOT EXISTS public.addresses (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
-    full_name TEXT NOT NULL,
-    mobile TEXT NOT NULL,
-    house_number TEXT NOT NULL,
-    street TEXT NOT NULL,
-    city TEXT NOT NULL,
-    state TEXT NOT NULL,
-    pincode TEXT NOT NULL,
-    is_default BOOLEAN DEFAULT false,
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 10. CARTS TABLE
+-- 8. CARTS TABLE
 CREATE TABLE IF NOT EXISTS public.carts (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
-    session_id TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 11. CART ITEMS TABLE
+-- 9. CART ITEMS TABLE
 CREATE TABLE IF NOT EXISTS public.cart_items (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     cart_id UUID REFERENCES public.carts(id) ON DELETE CASCADE,
     product_id UUID REFERENCES public.products(id) ON DELETE CASCADE,
     variant_id UUID REFERENCES public.product_variants(id) ON DELETE SET NULL,
-    size TEXT NOT NULL,
-    color TEXT NOT NULL,
-    quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
-    unit_price NUMERIC(10,2) NOT NULL,
-    created_at TIMESTAMPTZ DEFAULT NOW()
+    quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0)
 );
 
--- 12. ORDERS TABLE (Cash on Delivery ONLY)
-CREATE TABLE IF NOT EXISTS public.orders (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    order_number TEXT UNIQUE NOT NULL,
-    user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-    customer_name TEXT NOT NULL,
-    customer_email TEXT NOT NULL,
-    customer_mobile TEXT NOT NULL,
-    shipping_house_no TEXT NOT NULL,
-    shipping_street TEXT NOT NULL,
-    shipping_city TEXT NOT NULL,
-    shipping_state TEXT NOT NULL,
-    shipping_pincode TEXT NOT NULL,
-    subtotal NUMERIC(10,2) NOT NULL CHECK (subtotal >= 0),
-    discount_amount NUMERIC(10,2) DEFAULT 0 CHECK (discount_amount >= 0),
-    delivery_fee NUMERIC(10,2) DEFAULT 0 CHECK (delivery_fee >= 0),
-    total_amount NUMERIC(10,2) NOT NULL CHECK (total_amount >= 0),
-    coupon_code TEXT,
-    payment_method TEXT DEFAULT 'CASH_ON_DELIVERY',
-    payment_status TEXT DEFAULT 'PENDING_COD',
-    order_status order_status_type DEFAULT 'Pending',
-    tracking_number TEXT,
-    notes TEXT,
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 13. ORDER ITEMS TABLE
-CREATE TABLE IF NOT EXISTS public.order_items (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    order_id UUID REFERENCES public.orders(id) ON DELETE CASCADE,
-    product_id UUID REFERENCES public.products(id) ON DELETE SET NULL,
-    product_name TEXT NOT NULL,
-    product_image TEXT,
-    size TEXT NOT NULL,
-    color TEXT NOT NULL,
-    unit_price NUMERIC(10,2) NOT NULL,
-    quantity INTEGER NOT NULL CHECK (quantity > 0),
-    total_price NUMERIC(10,2) NOT NULL,
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 14. COUPONS TABLE
-CREATE TABLE IF NOT EXISTS public.coupons (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    code TEXT UNIQUE NOT NULL,
-    discount_percent INTEGER NOT NULL CHECK (discount_percent > 0 AND discount_percent <= 100),
-    min_purchase NUMERIC(10,2) DEFAULT 0,
-    max_discount NUMERIC(10,2),
-    valid_from TIMESTAMPTZ DEFAULT NOW(),
-    valid_to TIMESTAMPTZ,
-    is_active BOOLEAN DEFAULT true,
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 15. WISHLISTS TABLE
+-- 10. WISHLISTS TABLE
 CREATE TABLE IF NOT EXISTS public.wishlists (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -205,30 +127,129 @@ CREATE TABLE IF NOT EXISTS public.wishlists (
     UNIQUE(user_id, product_id)
 );
 
--- 16. REVIEWS TABLE
+-- 11. ADDRESSES TABLE
+CREATE TABLE IF NOT EXISTS public.addresses (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+    full_name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    address TEXT NOT NULL,
+    landmark TEXT,
+    city TEXT NOT NULL,
+    state TEXT NOT NULL,
+    pincode TEXT NOT NULL,
+    is_default BOOLEAN DEFAULT false
+);
+
+-- 12. ORDERS TABLE (100% Cash On Delivery)
+CREATE TABLE IF NOT EXISTS public.orders (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    order_number TEXT UNIQUE NOT NULL,
+    user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+    customer_name TEXT NOT NULL,
+    customer_email TEXT NOT NULL,
+    customer_phone TEXT NOT NULL,
+    shipping_address JSONB NOT NULL,
+    subtotal NUMERIC(10,2) NOT NULL CHECK (subtotal >= 0),
+    discount NUMERIC(10,2) DEFAULT 0 CHECK (discount >= 0),
+    shipping_charge NUMERIC(10,2) DEFAULT 0 CHECK (shipping_charge >= 0),
+    total_amount NUMERIC(10,2) NOT NULL CHECK (total_amount >= 0),
+    payment_method TEXT DEFAULT 'CASH_ON_DELIVERY',
+    payment_status cod_payment_status_type DEFAULT 'Payment Pending',
+    order_status order_status_type DEFAULT 'Confirmed',
+    notes TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 13. ORDER ITEMS TABLE
+CREATE TABLE IF NOT EXISTS public.order_items (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    order_id UUID REFERENCES public.orders(id) ON DELETE CASCADE,
+    product_id UUID REFERENCES public.products(id) ON DELETE SET NULL,
+    product_name TEXT NOT NULL,
+    sku TEXT,
+    selected_size TEXT NOT NULL,
+    selected_colour TEXT NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    unit_price NUMERIC(10,2) NOT NULL,
+    total_price NUMERIC(10,2) NOT NULL
+);
+
+-- 14. COUPONS TABLE
+CREATE TABLE IF NOT EXISTS public.coupons (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    code TEXT UNIQUE NOT NULL,
+    discount_type TEXT CHECK (discount_type IN ('percentage', 'flat')) DEFAULT 'percentage',
+    discount_value NUMERIC(10,2) NOT NULL CHECK (discount_value > 0),
+    minimum_order_value NUMERIC(10,2) DEFAULT 0,
+    expiry_date TIMESTAMPTZ,
+    usage_limit INTEGER,
+    is_active BOOLEAN DEFAULT true
+);
+
+-- 15. REVIEWS TABLE
 CREATE TABLE IF NOT EXISTS public.reviews (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    product_id UUID REFERENCES public.products(id) ON DELETE CASCADE,
     user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-    reviewer_name TEXT NOT NULL,
+    product_id UUID REFERENCES public.products(id) ON DELETE CASCADE,
+    order_id UUID REFERENCES public.orders(id) ON DELETE SET NULL,
     rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
-    comment TEXT NOT NULL,
-    review_image TEXT,
-    is_verified BOOLEAN DEFAULT true,
+    review_text TEXT NOT NULL,
+    is_approved BOOLEAN DEFAULT true,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 16. NEWSLETTER SUBSCRIBERS TABLE
+CREATE TABLE IF NOT EXISTS public.newsletter_subscribers (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    email TEXT UNIQUE NOT NULL,
+    subscribed_at TIMESTAMPTZ DEFAULT NOW(),
+    is_active BOOLEAN DEFAULT true
+);
+
+-- 17. SITE SETTINGS TABLE
+CREATE TABLE IF NOT EXISTS public.site_settings (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    setting_key TEXT UNIQUE NOT NULL,
+    setting_value JSONB NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 18. CAMPAIGNS TABLE (Homepage Fashion Banners)
+CREATE TABLE IF NOT EXISTS public.campaigns (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    title TEXT NOT NULL,
+    subtitle TEXT,
+    description TEXT,
+    cta_text TEXT DEFAULT 'SHOP NOW',
+    category_slug TEXT NOT NULL,
+    image_url TEXT NOT NULL,
+    desktop_image_url TEXT,
+    display_order INTEGER DEFAULT 1,
+    is_active BOOLEAN DEFAULT true,
+    badge TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 19. TICKER MESSAGES TABLE
+CREATE TABLE IF NOT EXISTS public.ticker_messages (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    message_text TEXT NOT NULL,
+    link_url TEXT DEFAULT '/collections/men',
+    is_active BOOLEAN DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 -- ==============================================================================
--- INDEXES FOR MAXIMUM QUERY PERFORMANCE
+-- INDEXES FOR MAXIMUM QUERY EFFICIENCY
 -- ==============================================================================
 CREATE INDEX IF NOT EXISTS idx_products_category ON public.products(category_id);
-CREATE INDEX IF NOT EXISTS idx_products_gender ON public.products(gender);
 CREATE INDEX IF NOT EXISTS idx_products_slug ON public.products(slug);
+CREATE INDEX IF NOT EXISTS idx_products_gender ON public.products(gender);
 CREATE INDEX IF NOT EXISTS idx_orders_user ON public.orders(user_id);
-CREATE INDEX IF NOT EXISTS idx_orders_order_number ON public.orders(order_number);
+CREATE INDEX IF NOT EXISTS idx_orders_number ON public.orders(order_number);
 CREATE INDEX IF NOT EXISTS idx_orders_status ON public.orders(order_status);
-CREATE INDEX IF NOT EXISTS idx_cart_items_cart ON public.cart_items(cart_id);
-CREATE INDEX IF NOT EXISTS idx_wishlists_user ON public.wishlists(user_id);
+CREATE INDEX IF NOT EXISTS idx_campaigns_order ON public.campaigns(display_order);
 
 -- ==============================================================================
 -- ROW LEVEL SECURITY (RLS) POLICIES
@@ -236,46 +257,45 @@ CREATE INDEX IF NOT EXISTS idx_wishlists_user ON public.wishlists(user_id);
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.product_variants ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.product_images ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.inventory ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.addresses ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.product_variants ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.carts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.cart_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.wishlists ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.addresses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.order_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.coupons ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.wishlists ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.reviews ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.newsletter_subscribers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.campaigns ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ticker_messages ENABLE ROW LEVEL SECURITY;
 
--- Public Read for Catalog Data
-CREATE POLICY "Public can view categories" ON public.categories FOR SELECT USING (true);
-CREATE POLICY "Public can view products" ON public.products FOR SELECT USING (true);
-CREATE POLICY "Public can view product variants" ON public.product_variants FOR SELECT USING (true);
+-- Public Read Policies
+CREATE POLICY "Public can view active categories" ON public.categories FOR SELECT USING (is_active = true);
+CREATE POLICY "Public can view active products" ON public.products FOR SELECT USING (is_active = true);
 CREATE POLICY "Public can view product images" ON public.product_images FOR SELECT USING (true);
+CREATE POLICY "Public can view product variants" ON public.product_variants FOR SELECT USING (is_active = true);
+CREATE POLICY "Public can view active campaigns" ON public.campaigns FOR SELECT USING (is_active = true);
+CREATE POLICY "Public can view active ticker messages" ON public.ticker_messages FOR SELECT USING (is_active = true);
+CREATE POLICY "Public can view approved reviews" ON public.reviews FOR SELECT USING (is_approved = true);
 CREATE POLICY "Public can view active coupons" ON public.coupons FOR SELECT USING (is_active = true);
-CREATE POLICY "Public can view reviews" ON public.reviews FOR SELECT USING (true);
 
--- User Profile Access
-CREATE POLICY "Users can view own profile" ON public.profiles FOR SELECT USING (auth.uid() = id);
-CREATE POLICY "Users can update own profile" ON public.profiles FOR UPDATE USING (auth.uid() = id);
+-- User Isolation Policies
+CREATE POLICY "Users view own profile" ON public.profiles FOR SELECT USING (auth.uid() = id);
+CREATE POLICY "Users update own profile" ON public.profiles FOR UPDATE USING (auth.uid() = id);
 
--- User Address Access
-CREATE POLICY "Users can view own addresses" ON public.addresses FOR SELECT USING (auth.uid() = user_id);
-CREATE POLICY "Users can insert own addresses" ON public.addresses FOR INSERT WITH CHECK (auth.uid() = user_id);
-CREATE POLICY "Users can update own addresses" ON public.addresses FOR UPDATE USING (auth.uid() = user_id);
-CREATE POLICY "Users can delete own addresses" ON public.addresses FOR DELETE USING (auth.uid() = user_id);
+CREATE POLICY "Users manage own addresses" ON public.addresses FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "Users manage own wishlists" ON public.wishlists FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "Users manage own cart" ON public.carts FOR ALL USING (auth.uid() = user_id);
 
--- Wishlist Access
-CREATE POLICY "Users can manage own wishlist" ON public.wishlists FOR ALL USING (auth.uid() = user_id);
-
--- Order Access (Users view own orders, public can place Cash on Delivery orders)
+-- Order Placement Policy (Public can place COD orders, users can view own orders)
+CREATE POLICY "Public can insert COD order" ON public.orders FOR INSERT WITH CHECK (true);
+CREATE POLICY "Public can insert order items" ON public.order_items FOR INSERT WITH CHECK (true);
 CREATE POLICY "Users can view own orders" ON public.orders FOR SELECT USING (auth.uid() = user_id OR auth.uid() IS NULL);
-CREATE POLICY "Anyone can create Cash on Delivery order" ON public.orders FOR INSERT WITH CHECK (true);
-CREATE POLICY "Anyone can create order items" ON public.order_items FOR INSERT WITH CHECK (true);
-CREATE POLICY "Users can view order items for their orders" ON public.order_items FOR SELECT USING (true);
 
--- Admin Full Access Policy Function
+-- Admin Security Definer Function
 CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS BOOLEAN AS $$
 BEGIN
@@ -286,30 +306,27 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- Admin Management Policies
-CREATE POLICY "Admins full access products" ON public.products FOR ALL USING (public.is_admin());
-CREATE POLICY "Admins full access categories" ON public.categories FOR ALL USING (public.is_admin());
-CREATE POLICY "Admins full access variants" ON public.product_variants FOR ALL USING (public.is_admin());
-CREATE POLICY "Admins full access orders" ON public.orders FOR ALL USING (public.is_admin());
-CREATE POLICY "Admins full access coupons" ON public.coupons FOR ALL USING (public.is_admin());
+-- Admin Full Access Policies
+CREATE POLICY "Admins manage products" ON public.products FOR ALL USING (public.is_admin());
+CREATE POLICY "Admins manage categories" ON public.categories FOR ALL USING (public.is_admin());
+CREATE POLICY "Admins manage variants" ON public.product_variants FOR ALL USING (public.is_admin());
+CREATE POLICY "Admins manage campaigns" ON public.campaigns FOR ALL USING (public.is_admin());
+CREATE POLICY "Admins manage ticker" ON public.ticker_messages FOR ALL USING (public.is_admin());
+CREATE POLICY "Admins manage orders" ON public.orders FOR ALL USING (public.is_admin());
+CREATE POLICY "Admins manage coupons" ON public.coupons FOR ALL USING (public.is_admin());
+CREATE POLICY "Admins manage reviews" ON public.reviews FOR ALL USING (public.is_admin());
 
 -- ==============================================================================
--- SEED DATA (Realistic Indian Fashion Catalog - Men & Women)
+-- INITIAL SEED DATA
 -- ==============================================================================
-
--- 1. Categories
-INSERT INTO public.categories (id, name, slug, description, image_url) VALUES
-('c1111111-1111-1111-1111-111111111111', 'Oversized T-Shirts', 'oversized-tees', 'Heavyweight luxury cotton streetwear tees with drop shoulders.', 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1000&auto=format&fit=crop'),
-('c2222222-2222-2222-2222-222222222222', 'Architectural Outerwear', 'outerwear', 'Bonded Melton wool trench coats and technical outerwear.', 'https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=1000&auto=format&fit=crop'),
-('c3333333-3333-3333-3333-333333333333', 'Bespoke Tailoring', 'tailoring', 'Avant-garde geometric blazers and tailored trousers.', 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1000&auto=format&fit=crop'),
-('c4444444-4444-4444-4444-444444444444', 'Cargo & Pants', 'cargo-pants', 'Sculptural wide-leg pleated trousers and modular utility cargo pants.', 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=1000&auto=format&fit=crop'),
-('c5555555-5555-5555-5555-555555555555', 'Hoodies & Sweatshirts', 'hoodies', '700 GSM loopback French terry oversized hoodies with structured hoods.', 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1000&auto=format&fit=crop')
-ON CONFLICT (slug) DO NOTHING;
-
--- 2. Coupons
-INSERT INTO public.coupons (code, discount_percent, min_purchase, max_discount, is_active) VALUES
-('KROMA10', 10, 999, 1500, true),
-('FIRST15', 15, 1499, 2500, true),
-('FESTIVE20', 20, 2999, 5000, true),
-('CODFAST', 5, 0, 500, true)
+INSERT INTO public.coupons (code, discount_type, discount_value, minimum_order_value, is_active) VALUES
+('KROMA10', 'percentage', 10, 799, true),
+('FIRSTFIT', 'percentage', 15, 1199, true),
+('GRAB04', 'percentage', 20, 1999, true),
+('CODFAST', 'percentage', 5, 0, true)
 ON CONFLICT (code) DO NOTHING;
+
+INSERT INTO public.ticker_messages (message_text, link_url, is_active) VALUES
+('⚡ BLACK FRIDAY SALE IS LIVE! BUY ANY 3 OVERSIZED TEES @ ₹999 • USE CODE KROMA10 ⚡', '/collections/men', true),
+('🔥 YOUR WARDROBE CALLED. IT NEEDS ATTENTION. • 100% CASH ON DELIVERY PAN-INDIA 🔥', '/collections/new-arrivals', true),
+('✨ GOOD OUTFITS. BETTER PRICES. FREE EXPRESS SHIPPING ON ALL ORDERS ABOVE ₹999 ✨', '/collections/best-sellers', true);

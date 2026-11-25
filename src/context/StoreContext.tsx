@@ -6,11 +6,15 @@ import {
   CartItem,
   Order,
   OrderStatus,
+  PaymentStatus,
   UserProfile,
   CustomerAddress,
-  Coupon
+  Coupon,
+  Campaign,
+  TickerMessage,
+  ProductReview
 } from '../data/types';
-import { PRODUCTS, VALID_COUPONS } from '../data/products';
+import { PRODUCTS, VALID_COUPONS, CAMPAIGNS, TICKER_MESSAGES, CUSTOMER_TESTIMONIALS } from '../data/products';
 import { supabase, isSupabaseConfigured } from '../lib/supabase/client';
 
 interface ToastState {
@@ -29,6 +33,7 @@ interface PlaceOrderParams {
     city: string;
     state: string;
     pincode: string;
+    landmark?: string;
   };
   notes?: string;
 }
@@ -39,6 +44,19 @@ interface StoreContextType {
   addProduct: (product: Product) => void;
   updateProduct: (id: string, updated: Partial<Product>) => void;
   deleteProduct: (id: string) => void;
+
+  // Campaigns (Homepage Fashion Campaigns)
+  campaigns: Campaign[];
+  addCampaign: (campaign: Campaign) => void;
+  updateCampaign: (id: string, updated: Partial<Campaign>) => void;
+  deleteCampaign: (id: string) => void;
+  reorderCampaigns: (reordered: Campaign[]) => void;
+
+  // Promotional Ticker Messages
+  tickerMessages: TickerMessage[];
+  addTickerMessage: (msg: TickerMessage) => void;
+  updateTickerMessage: (id: string, updated: Partial<TickerMessage>) => void;
+  deleteTickerMessage: (id: string) => void;
 
   // Cart
   cart: CartItem[];
@@ -55,10 +73,17 @@ interface StoreContextType {
   applyCoupon: (code: string) => { success: boolean; message: string };
   removeCoupon: () => void;
 
+  // Coupons Management
+  coupons: Coupon[];
+  addCoupon: (coupon: Coupon) => void;
+  updateCoupon: (code: string, updated: Partial<Coupon>) => void;
+  deleteCoupon: (code: string) => void;
+
   // Wishlist
   wishlist: string[];
   toggleWishlist: (productId: string) => void;
   isInWishlist: (productId: string) => boolean;
+  moveWishlistToCart: (productId: string, size?: string, color?: string) => void;
 
   // Orders & COD Checkout
   orders: Order[];
@@ -66,6 +91,13 @@ interface StoreContextType {
   getOrderById: (orderIdOrNumber: string) => Order | undefined;
   getOrdersForCustomer: (emailOrMobile: string) => Order[];
   updateOrderStatus: (orderNumber: string, status: OrderStatus) => Promise<boolean>;
+  updatePaymentStatus: (orderNumber: string, status: PaymentStatus) => Promise<boolean>;
+
+  // Customer Reviews
+  reviews: ProductReview[];
+  addReview: (review: ProductReview) => void;
+  approveReview: (id: string) => void;
+  rejectReview: (id: string) => void;
 
   // User Auth & Profile
   user: UserProfile | null;
@@ -81,6 +113,12 @@ interface StoreContextType {
   setIsCartOpen: (open: boolean) => void;
   isSearchOpen: boolean;
   setIsSearchOpen: (open: boolean) => void;
+  isWishlistOpen: boolean;
+  setIsWishlistOpen: (open: boolean) => void;
+  quickViewProduct: Product | null;
+  setQuickViewProduct: (product: Product | null) => void;
+  isSizeGuideOpen: boolean;
+  setIsSizeGuideOpen: (open: boolean) => void;
   toast: ToastState;
   showToast: (message: string, type?: 'success' | 'info' | 'error') => void;
 }
@@ -100,27 +138,28 @@ const INITIAL_DEMO_ORDERS: Order[] = [
       street: 'Linking Road, Bandra West',
       city: 'Mumbai',
       state: 'Maharashtra',
-      pincode: '400050'
+      pincode: '400050',
+      landmark: 'Near National College'
     },
     items: [
       {
-        productId: 'kroma-m-03',
-        name: 'Heavyweight 700 GSM Void Hoodie',
-        image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800&auto=format&fit=crop',
+        productId: 'kroma-bfs-01',
+        name: 'Boxy Full Sleeve Heavyweight Tee',
+        image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop',
         size: 'L',
-        color: 'Pitch Obsidian',
-        unitPrice: 3499,
+        color: 'Washed Charcoal',
+        unitPrice: 899,
         quantity: 1,
-        totalPrice: 3499
+        totalPrice: 899
       }
     ],
-    subtotal: 3499,
-    discountAmount: 350,
+    subtotal: 899,
+    discountAmount: 90,
     couponCode: 'KROMA10',
     deliveryFee: 0,
-    totalAmount: 3149,
+    totalAmount: 809,
     paymentMethod: 'CASH_ON_DELIVERY',
-    paymentStatus: 'PENDING_COD',
+    paymentStatus: 'Payment Pending',
     orderStatus: 'Shipped',
     trackingNumber: 'DELHIVERY-KRM-77291',
     expectedDelivery: '25 Nov 2026',
@@ -138,27 +177,28 @@ const INITIAL_DEMO_ORDERS: Order[] = [
       street: 'Whitefield Main Road',
       city: 'Bengaluru',
       state: 'Karnataka',
-      pincode: '560066'
+      pincode: '560066',
+      landmark: 'Opposite Forum Value Mall'
     },
     items: [
       {
         productId: 'kroma-w-01',
-        name: 'Sculpted Asymmetric Corset Blazer',
+        name: 'Asymmetric Ribbed Baby Tee',
         image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop',
         size: 'M',
-        color: 'Obsidian Black',
-        unitPrice: 6999,
-        quantity: 1,
-        totalPrice: 6999
+        color: 'Buttercream White',
+        unitPrice: 649,
+        quantity: 2,
+        totalPrice: 1298
       }
     ],
-    subtotal: 6999,
-    discountAmount: 1049,
-    couponCode: 'FIRST15',
+    subtotal: 1298,
+    discountAmount: 195,
+    couponCode: 'FIRSTFIT',
     deliveryFee: 0,
-    totalAmount: 5950,
+    totalAmount: 1103,
     paymentMethod: 'CASH_ON_DELIVERY',
-    paymentStatus: 'PENDING_COD',
+    paymentStatus: 'Payment Pending',
     orderStatus: 'Confirmed',
     trackingNumber: 'BLUEDART-KRM-88912',
     expectedDelivery: '26 Nov 2026'
@@ -167,11 +207,27 @@ const INITIAL_DEMO_ORDERS: Order[] = [
 
 export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [campaigns, setCampaigns] = useState<Campaign[]>(CAMPAIGNS);
+  const [tickerMessages, setTickerMessages] = useState<TickerMessage[]>(TICKER_MESSAGES);
+  const [coupons, setCoupons] = useState<Coupon[]>(VALID_COUPONS);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [orders, setOrders] = useState<Order[]>(INITIAL_DEMO_ORDERS);
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [reviews, setReviews] = useState<ProductReview[]>(
+    CUSTOMER_TESTIMONIALS.map((t, idx) => ({
+      id: t.id,
+      author: t.author,
+      rating: t.rating,
+      date: '2026-11-20',
+      comment: t.quote,
+      verified: t.verified,
+      city: t.city,
+      isApproved: true,
+    }))
+  );
+
   const [savedAddresses, setSavedAddresses] = useState<CustomerAddress[]>([
     {
       fullName: 'Aarav Sharma',
@@ -181,6 +237,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       city: 'Mumbai',
       state: 'Maharashtra',
       pincode: '400050',
+      landmark: 'Near National College',
       isDefault: true
     }
   ]);
@@ -188,6 +245,9 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   // UI state
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
   const [toast, setToast] = useState<ToastState>({ show: false, message: '', type: 'info' });
 
   const showToast = (message: string, type: 'success' | 'info' | 'error' = 'info') => {
@@ -214,6 +274,22 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         }
       }
 
+      const storedCampaigns = localStorage.getItem('kroma_campaigns');
+      if (storedCampaigns) {
+        const parsed = JSON.parse(storedCampaigns);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setCampaigns(parsed);
+        }
+      }
+
+      const storedTicker = localStorage.getItem('kroma_ticker_messages');
+      if (storedTicker) {
+        const parsed = JSON.parse(storedTicker);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setTickerMessages(parsed);
+        }
+      }
+
       const storedUser = localStorage.getItem('kroma_user');
       if (storedUser) setUser(JSON.parse(storedUser));
 
@@ -223,7 +299,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       const storedAddresses = localStorage.getItem('kroma_addresses');
       if (storedAddresses) setSavedAddresses(JSON.parse(storedAddresses));
     } catch (e) {
-      console.warn('Storage rehydration error:', e);
+      console.warn('Storage rehydration notice:', e);
     }
   }, []);
 
@@ -245,6 +321,18 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       localStorage.setItem('kroma_orders', JSON.stringify(orders));
     } catch {}
   }, [orders]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('kroma_campaigns', JSON.stringify(campaigns));
+    } catch {}
+  }, [campaigns]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('kroma_ticker_messages', JSON.stringify(tickerMessages));
+    } catch {}
+  }, [tickerMessages]);
 
   useEffect(() => {
     try {
@@ -287,10 +375,10 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     return Math.round((subtotal * appliedCoupon.discountPercent) / 100);
   }, [subtotal, appliedCoupon]);
 
-  // Indian standard delivery: Free on orders >= ₹1,999, else ₹150 flat
+  // Free shipping on orders >= ₹999, else flat ₹99
   const deliveryFee = useMemo(() => {
     if (subtotal === 0) return 0;
-    return subtotal >= 1999 ? 0 : 150;
+    return subtotal >= 999 ? 0 : 99;
   }, [subtotal]);
 
   const grandTotal = useMemo(() => {
@@ -351,64 +439,86 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   const clearCart = () => {
     setCart([]);
-    setAppliedCoupon(null);
   };
 
   const applyCoupon = (code: string) => {
-    const trimmed = code.trim().toUpperCase();
-    const coupon = VALID_COUPONS.find((c) => c.code === trimmed);
+    const cleanCode = code.trim().toUpperCase();
+    const found = coupons.find((c) => c.code.toUpperCase() === cleanCode);
 
-    if (!coupon) {
+    if (!found) {
+      showToast(`Coupon code "${cleanCode}" is invalid.`, 'error');
       return { success: false, message: 'Invalid coupon code.' };
     }
 
-    if (subtotal < coupon.minPurchase) {
-      return {
-        success: false,
-        message: `This coupon requires a minimum purchase of ₹${coupon.minPurchase.toLocaleString('en-IN')}.`,
-      };
+    if (subtotal < found.minPurchase) {
+      const needed = found.minPurchase - subtotal;
+      const msg = `Add ₹${needed.toLocaleString('en-IN')} more to your bag to apply ${found.code}.`;
+      showToast(msg, 'error');
+      return { success: false, message: msg };
     }
 
-    setAppliedCoupon(coupon);
-    showToast(`Coupon ${coupon.code} applied: ${coupon.discountPercent}% OFF!`, 'success');
-    return { success: true, message: `Applied ${coupon.discountPercent}% discount.` };
+    setAppliedCoupon(found);
+    showToast(`Code ${found.code} applied! Saved ${found.discountPercent}% on your order.`, 'success');
+    return { success: true, message: `Coupon ${found.code} applied.` };
   };
 
   const removeCoupon = () => {
     setAppliedCoupon(null);
-    showToast('Coupon removed', 'info');
+    showToast('Coupon removed from cart.', 'info');
+  };
+
+  // Coupons Management
+  const addCoupon = (coupon: Coupon) => {
+    setCoupons((prev) => [coupon, ...prev]);
+    showToast(`Coupon code "${coupon.code}" created!`, 'success');
+  };
+
+  const updateCoupon = (code: string, updated: Partial<Coupon>) => {
+    setCoupons((prev) => prev.map((c) => (c.code === code ? { ...c, ...updated } : c)));
+    showToast(`Coupon "${code}" updated.`, 'success');
+  };
+
+  const deleteCoupon = (code: string) => {
+    setCoupons((prev) => prev.filter((c) => c.code !== code));
+    showToast(`Coupon "${code}" deleted.`, 'info');
   };
 
   // Wishlist Handlers
   const toggleWishlist = (productId: string) => {
     setWishlist((prev) => {
       const exists = prev.includes(productId);
-      if (exists) {
-        showToast('Removed from wishlist', 'info');
-        return prev.filter((id) => id !== productId);
-      } else {
-        showToast('Saved to your private wishlist', 'success');
-        return [...prev, productId];
-      }
+      const updated = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
+      showToast(
+        exists ? 'Removed from wishlist' : 'Saved to your wishlist! Look good. Spend less.',
+        exists ? 'info' : 'success'
+      );
+      return updated;
     });
   };
 
-  const isInWishlist = (productId: string) => {
-    return wishlist.includes(productId);
+  const isInWishlist = (productId: string) => wishlist.includes(productId);
+
+  const moveWishlistToCart = (productId: string, size = 'L', color = '') => {
+    const prod = products.find((p) => p.id === productId);
+    if (prod) {
+      const selectedColor = color || prod.colors[0]?.name || 'Standard';
+      addToCart(prod, size, selectedColor, 1);
+      setWishlist((prev) => prev.filter((id) => id !== productId));
+      showToast(`Moved "${prod.name}" to bag!`, 'success');
+    }
   };
 
-  // Cash on Delivery Order Creation (Server and Supabase Integrated)
+  // Cash on Delivery Order Creation
   const placeCashOnDeliveryOrder = async (params: PlaceOrderParams): Promise<{ success: boolean; orderId?: string; error?: string }> => {
     const { customerName, customerEmail, customerMobile, shippingAddress, notes } = params;
 
-    // 1. Validation
+    // Validation
     if (!customerName || !customerName.trim()) {
       return { success: false, error: 'Full name is required.' };
     }
     if (!customerEmail || !customerEmail.includes('@')) {
       return { success: false, error: 'A valid email address is required.' };
     }
-    // 10-digit mobile number validation (standard in India)
     const cleanMobile = customerMobile.replace(/\D/g, '');
     if (cleanMobile.length < 10) {
       return { success: false, error: 'A valid 10-digit Indian mobile number is required for Cash on Delivery verification.' };
@@ -416,7 +526,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     if (!shippingAddress.houseNumber || !shippingAddress.street || !shippingAddress.city || !shippingAddress.state) {
       return { success: false, error: 'Complete delivery address is required.' };
     }
-    // 6-digit Indian PIN code validation
     const cleanPin = shippingAddress.pincode.replace(/\D/g, '');
     if (cleanPin.length !== 6) {
       return { success: false, error: 'A valid 6-digit Indian postal PIN code is required.' };
@@ -425,11 +534,9 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       return { success: false, error: 'Your shopping bag is empty.' };
     }
 
-    // 2. Generate unique order ID
     const randomDigits = Math.floor(100000 + Math.random() * 900000);
     const orderNumber = `KROMA-COD-${randomDigits}`;
 
-    // Expected delivery calculation (4-5 business days)
     const deliveryDate = new Date();
     deliveryDate.setDate(deliveryDate.getDate() + 4);
     const expectedDelivery = deliveryDate.toLocaleDateString('en-IN', {
@@ -462,6 +569,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         city: shippingAddress.city.trim(),
         state: shippingAddress.state.trim(),
         pincode: cleanPin,
+        landmark: shippingAddress.landmark?.trim()
       },
       items: orderItems,
       subtotal,
@@ -470,14 +578,14 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       deliveryFee,
       totalAmount: grandTotal,
       paymentMethod: 'CASH_ON_DELIVERY',
-      paymentStatus: 'PENDING_COD',
+      paymentStatus: 'Payment Pending',
       orderStatus: 'Confirmed',
       trackingNumber: `KRM-EXPRESS-${randomDigits}`,
       expectedDelivery,
-      notes: notes || 'Cash on Delivery. Collect cash upon doorstep delivery.',
+      notes: notes || 'Cash on Delivery. Please collect cash upon doorstep delivery.',
     };
 
-    // 3. Sync to Supabase if configured
+    // Supabase Sync if configured
     if (isSupabaseConfigured && supabase) {
       try {
         const { data: dbOrder, error: orderErr } = await supabase
@@ -499,7 +607,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
             total_amount: newOrder.totalAmount,
             coupon_code: newOrder.couponCode || null,
             payment_method: 'CASH_ON_DELIVERY',
-            payment_status: 'PENDING_COD',
+            payment_status: 'Payment Pending',
             order_status: 'Confirmed',
             tracking_number: newOrder.trackingNumber,
             notes: newOrder.notes,
@@ -510,7 +618,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         if (orderErr) {
           console.error('Supabase order creation error:', orderErr);
         } else if (dbOrder) {
-          // Insert order items
           const itemsToInsert = orderItems.map((item) => ({
             order_id: dbOrder.id,
             product_id: item.productId,
@@ -530,7 +637,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       }
     }
 
-    // 4. Update local state and inventory
     setOrders((prev) => [newOrder, ...prev]);
 
     // Decrement inventory stock
@@ -545,7 +651,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       })
     );
 
-    // Save address for future visits
     saveAddress({
       fullName: newOrder.customerName,
       mobile: newOrder.customerMobile,
@@ -554,6 +659,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       city: newOrder.shippingAddress.city,
       state: newOrder.shippingAddress.state,
       pincode: newOrder.shippingAddress.pincode,
+      landmark: newOrder.shippingAddress.landmark,
       isDefault: true,
     });
 
@@ -589,7 +695,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
           .update({ order_status: status, updated_at: new Date().toISOString() })
           .eq('order_number', orderNumber);
       } catch (e) {
-        console.warn('Supabase status update error:', e);
+        console.warn('Supabase status update notice:', e);
       }
     }
 
@@ -597,10 +703,30 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     return true;
   };
 
+  const updatePaymentStatus = async (orderNumber: string, status: PaymentStatus): Promise<boolean> => {
+    setOrders((prev) =>
+      prev.map((o) => (o.orderNumber === orderNumber ? { ...o, paymentStatus: status } : o))
+    );
+
+    if (isSupabaseConfigured && supabase) {
+      try {
+        await supabase
+          .from('orders')
+          .update({ payment_status: status, updated_at: new Date().toISOString() })
+          .eq('order_number', orderNumber);
+      } catch (e) {
+        console.warn('Supabase payment status update notice:', e);
+      }
+    }
+
+    showToast(`Order ${orderNumber} payment status updated to "${status}"`, 'success');
+    return true;
+  };
+
   // Product Management (Admin)
   const addProduct = (product: Product) => {
     setProducts((prev) => [product, ...prev]);
-    showToast(`Product "${product.name}" added to catalogue.`, 'success');
+    showToast(`Product "${product.name}" added to catalog.`, 'success');
   };
 
   const updateProduct = (id: string, updated: Partial<Product>) => {
@@ -615,6 +741,67 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     showToast('Product removed from catalog.', 'info');
   };
 
+  // Campaign Management (Admin)
+  const addCampaign = (campaign: Campaign) => {
+    setCampaigns((prev) => [...prev, campaign]);
+    showToast(`Campaign "${campaign.title}" added to homepage.`, 'success');
+  };
+
+  const updateCampaign = (id: string, updated: Partial<Campaign>) => {
+    setCampaigns((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, ...updated } : c))
+    );
+    showToast('Campaign banner updated.', 'success');
+  };
+
+  const deleteCampaign = (id: string) => {
+    setCampaigns((prev) => prev.filter((c) => c.id !== id));
+    showToast('Campaign banner removed.', 'info');
+  };
+
+  const reorderCampaigns = (reordered: Campaign[]) => {
+    setCampaigns(reordered);
+    showToast('Homepage campaign order updated.', 'success');
+  };
+
+  // Ticker Messages Management (Admin)
+  const addTickerMessage = (msg: TickerMessage) => {
+    setTickerMessages((prev) => [...prev, msg]);
+    showToast('Promotional ticker message added.', 'success');
+  };
+
+  const updateTickerMessage = (id: string, updated: Partial<TickerMessage>) => {
+    setTickerMessages((prev) =>
+      prev.map((m) => (m.id === id ? { ...m, ...updated } : m))
+    );
+    showToast('Promotional ticker message updated.', 'success');
+  };
+
+  const deleteTickerMessage = (id: string) => {
+    setTickerMessages((prev) => prev.filter((m) => m.id !== id));
+    showToast('Promotional ticker message deleted.', 'info');
+  };
+
+  // Customer Reviews Management
+  const addReview = (review: ProductReview) => {
+    setReviews((prev) => [review, ...prev]);
+    showToast('Thank you! Your review has been submitted for approval.', 'success');
+  };
+
+  const approveReview = (id: string) => {
+    setReviews((prev) =>
+      prev.map((r) => (r.id === id ? { ...r, isApproved: true } : r))
+    );
+    showToast('Review approved and published.', 'success');
+  };
+
+  const rejectReview = (id: string) => {
+    setReviews((prev) =>
+      prev.map((r) => (r.id === id ? { ...r, isApproved: false } : r))
+    );
+    showToast('Review rejected.', 'info');
+  };
+
   // Authentication Handlers
   const login = async (email: string, password = ''): Promise<{ success: boolean; error?: string }> => {
     const cleanEmail = email.trim().toLowerCase();
@@ -622,8 +809,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       return { success: false, error: 'Please enter a valid email address.' };
     }
 
-    // Admin demo detection
-    const isAdmin = cleanEmail.includes('admin') || cleanEmail === 'atelier@kromavoid.com';
+    const isAdmin = cleanEmail.includes('admin') || cleanEmail === 'atelier@kroma.in' || cleanEmail === 'admin@kroma.in';
 
     if (isSupabaseConfigured && supabase) {
       try {
@@ -632,13 +818,12 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
           password: password || 'KromaSecure2026!',
         });
         if (error) {
-          // If auth error, fall back to guest session for demo transparency
-          console.warn('Supabase sign-in warning:', error.message);
+          console.warn('Supabase sign-in note:', error.message);
         } else if (data.user) {
           const profile: UserProfile = {
             id: data.user.id,
             email: cleanEmail,
-            fullName: data.user.user_metadata?.full_name || 'KROMA Client',
+            fullName: data.user.user_metadata?.full_name || 'KROMA Customer',
             mobile: data.user.user_metadata?.mobile || '',
             role: isAdmin ? 'admin' : 'customer',
             createdAt: new Date().toISOString(),
@@ -652,7 +837,6 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       }
     }
 
-    // Local authentication fallback
     const profile: UserProfile = {
       id: `usr-${Date.now()}`,
       email: cleanEmail,
@@ -744,6 +928,15 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         addProduct,
         updateProduct,
         deleteProduct,
+        campaigns,
+        addCampaign,
+        updateCampaign,
+        deleteCampaign,
+        reorderCampaigns,
+        tickerMessages,
+        addTickerMessage,
+        updateTickerMessage,
+        deleteTickerMessage,
         cart,
         cartCount,
         subtotal,
@@ -757,14 +950,24 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         clearCart,
         applyCoupon,
         removeCoupon,
+        coupons,
+        addCoupon,
+        updateCoupon,
+        deleteCoupon,
         wishlist,
         toggleWishlist,
         isInWishlist,
+        moveWishlistToCart,
         orders,
         placeCashOnDeliveryOrder,
         getOrderById,
         getOrdersForCustomer,
         updateOrderStatus,
+        updatePaymentStatus,
+        reviews,
+        addReview,
+        approveReview,
+        rejectReview,
         user,
         login,
         register,
@@ -776,6 +979,12 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         setIsCartOpen,
         isSearchOpen,
         setIsSearchOpen,
+        isWishlistOpen,
+        setIsWishlistOpen,
+        quickViewProduct,
+        setQuickViewProduct,
+        isSizeGuideOpen,
+        setIsSizeGuideOpen,
         toast,
         showToast,
       }}

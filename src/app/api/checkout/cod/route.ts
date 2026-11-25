@@ -78,8 +78,8 @@ export async function POST(request: Request) {
       }
     }
 
-    // Free delivery over ₹1,999, else ₹150
-    const deliveryFee = calculatedSubtotal >= 1999 ? 0 : 150;
+    // Free delivery over ₹999, else ₹99
+    const deliveryFee = calculatedSubtotal >= 999 ? 0 : 99;
     const finalTotal = Math.max(0, calculatedSubtotal - discountAmount + deliveryFee);
 
     // 5. Generate unique Order ID
@@ -99,53 +99,57 @@ export async function POST(request: Request) {
     // 6. Save in Supabase if configured
     let dbOrderId = null;
     if (supabaseAdmin) {
-      const { data: dbOrder, error: dbError } = await supabaseAdmin
-        .from('orders')
-        .insert({
-          order_number: orderNumber,
-          customer_name: customerName.trim(),
-          customer_email: customerEmail.trim().toLowerCase(),
-          customer_mobile: cleanMobile,
-          shipping_house_no: shippingAddress.houseNumber.trim(),
-          shipping_street: shippingAddress.street.trim(),
-          shipping_city: shippingAddress.city.trim(),
-          shipping_state: shippingAddress.state.trim(),
-          shipping_pincode: cleanPincode,
-          subtotal: calculatedSubtotal,
-          discount_amount: discountAmount,
-          delivery_fee: deliveryFee,
-          total_amount: finalTotal,
-          coupon_code: couponCode || null,
-          payment_method: 'CASH_ON_DELIVERY',
-          payment_status: 'PENDING_COD',
-          order_status: 'Confirmed',
-          tracking_number: trackingNumber,
-          notes: notes || 'Cash on Delivery verified by customer.',
-        })
-        .select()
-        .single();
+      try {
+        const { data: dbOrder, error: orderErr } = await supabaseAdmin
+          .from('orders')
+          .insert({
+            order_number: orderNumber,
+            customer_name: customerName.trim(),
+            customer_email: customerEmail.trim().toLowerCase(),
+            customer_mobile: cleanMobile,
+            shipping_house_no: shippingAddress.houseNumber.trim(),
+            shipping_street: shippingAddress.street.trim(),
+            shipping_city: shippingAddress.city.trim(),
+            shipping_state: shippingAddress.state.trim(),
+            shipping_pincode: cleanPincode,
+            subtotal: calculatedSubtotal,
+            discount_amount: discountAmount,
+            delivery_fee: deliveryFee,
+            total_amount: finalTotal,
+            coupon_code: couponCode || null,
+            payment_method: 'CASH_ON_DELIVERY',
+            payment_status: 'Payment Pending',
+            order_status: 'Confirmed',
+            tracking_number: trackingNumber,
+            notes: notes || 'Cash on Delivery. Please collect cash upon doorstep delivery.',
+          })
+          .select()
+          .single();
 
-      if (dbError) {
-        console.error('Supabase orders table error:', dbError);
-      } else if (dbOrder) {
-        dbOrderId = dbOrder.id;
-        const itemsToInsert = validatedOrderItems.map((item) => ({
-          order_id: dbOrder.id,
-          product_id: item.productId,
-          product_name: item.name,
-          product_image: item.image,
-          size: item.size,
-          color: item.color,
-          unit_price: item.unitPrice,
-          quantity: item.quantity,
-          total_price: item.totalPrice,
-        }));
+        if (orderErr) {
+          console.warn('Supabase DB Insert notice:', orderErr.message);
+        } else if (dbOrder) {
+          dbOrderId = dbOrder.id;
 
-        await supabaseAdmin.from('order_items').insert(itemsToInsert);
+          const dbItems = validatedOrderItems.map((item) => ({
+            order_id: dbOrder.id,
+            product_id: item.productId,
+            product_name: item.name,
+            product_image: item.image,
+            size: item.size,
+            color: item.color,
+            unit_price: item.unitPrice,
+            quantity: item.quantity,
+            total_price: item.totalPrice,
+          }));
+
+          await supabaseAdmin.from('order_items').insert(dbItems);
+        }
+      } catch (dbEx) {
+        console.warn('Supabase DB execution notice:', dbEx);
       }
     }
 
-    // 7. Return complete order verification payload
     const orderPayload = {
       id: dbOrderId || `ord-${Date.now()}`,
       orderNumber,
@@ -163,26 +167,26 @@ export async function POST(request: Request) {
       items: validatedOrderItems,
       subtotal: calculatedSubtotal,
       discountAmount,
-      couponCode: couponCode || null,
+      couponCode: couponCode || undefined,
       deliveryFee,
       totalAmount: finalTotal,
-      paymentMethod: 'CASH_ON_DELIVERY',
-      paymentStatus: 'PENDING_COD',
-      orderStatus: 'Confirmed',
+      paymentMethod: 'CASH_ON_DELIVERY' as const,
+      paymentStatus: 'Payment Pending' as const,
+      orderStatus: 'Confirmed' as const,
       trackingNumber,
       expectedDelivery,
-      notes: notes || 'Cash on Delivery. Please collect exact amount upon delivery.',
+      notes: notes || 'Cash on Delivery. Please collect cash upon doorstep delivery.',
     };
 
     return NextResponse.json({
       success: true,
-      orderId: orderNumber,
+      message: 'Cash on Delivery order successfully verified and created.',
       order: orderPayload,
     });
   } catch (error: any) {
-    console.error('Checkout API error:', error);
+    console.error('COD Checkout API Error:', error);
     return NextResponse.json(
-      { error: error?.message || 'Server-side order processing failed.' },
+      { error: error.message || 'Internal server error while processing Cash on Delivery order.' },
       { status: 500 }
     );
   }
