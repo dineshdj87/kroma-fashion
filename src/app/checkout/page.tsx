@@ -282,17 +282,17 @@ export default function CheckoutPage() {
 
   // CHECKOUT FORM
   return (
-    <div className="min-h-screen py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white text-gray-900">
+    <div className="min-h-screen py-6 px-4 bg-white text-gray-900">
       
       {/* Title */}
-      <div className="mb-8 border-b border-gray-200 pb-4">
-        <span className="text-xs font-mono tracking-wider uppercase text-gray-500 font-bold">
+      <div className="mb-6 border-b border-gray-200 pb-4">
+        <span className="text-[11px] font-mono tracking-wider uppercase text-gray-500 font-bold">
           Cash On Delivery Checkout
         </span>
-        <h1 className="font-sans font-black text-2xl sm:text-3xl uppercase text-black mt-1">
+        <h1 className="font-sans font-black text-xl uppercase text-black mt-1">
           &quot;One step closer to looking dangerously good.&quot;
         </h1>
-        <p className="text-xs text-gray-600 mt-1 font-medium">
+        <p className="text-[11px] text-gray-600 mt-1 font-medium">
           Pay in cash upon doorstep delivery • Zero advance payment required
         </p>
       </div>
@@ -304,313 +304,306 @@ export default function CheckoutPage() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Left Col: Customer & Shipping Information */}
-          <div className="lg:col-span-7 space-y-6">
-            
-            {/* Step 1: Contact Details */}
-            <div className="bg-[#F8F9FA] border border-gray-200 p-5 sm:p-6 space-y-4 rounded-xs">
-              <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
-                <span className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-mono font-bold flex items-center justify-center">
-                  1
-                </span>
-                <h3 className="font-sans font-black uppercase text-sm tracking-wider text-black">
-                  Customer Information
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
-                <div className="sm:col-span-2 space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.fullName}
-                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    placeholder="e.g. Aarav Sharma"
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    Email Address (for order tracking) *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="client@example.com"
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    Mobile Number (10 digits for COD call) *
-                  </label>
-                  <div className="flex">
-                    <span className="px-3 py-2.5 bg-gray-200 border border-r-0 border-gray-300 text-black font-mono text-xs rounded-l-xs font-bold">
-                      +91
-                    </span>
-                    <input
-                      type="tel"
-                      required
-                      maxLength={10}
-                      value={formData.mobile}
-                      onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                      placeholder="9876543210"
-                      className="flex-1 bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-r-xs font-mono"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Step 2: Delivery Address */}
-            <div className="bg-[#F8F9FA] border border-gray-200 p-5 sm:p-6 space-y-4 rounded-xs">
-              <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
-                <span className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-mono font-bold flex items-center justify-center">
-                  2
-                </span>
-                <h3 className="font-sans font-black uppercase text-sm tracking-wider text-black">
-                  Doorstep Delivery Address
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
-                <div className="sm:col-span-2 space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    Flat / House No. / Building Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.houseNumber}
-                    onChange={(e) => setFormData({ ...formData, houseNumber: e.target.value })}
-                    placeholder="e.g. Flat 402, Signature Heights"
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs"
-                  />
-                </div>
-
-                <div className="sm:col-span-2 space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    Street, Area or Colony *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.street}
-                    onChange={(e) => setFormData({ ...formData, street: e.target.value })}
-                    placeholder="e.g. Linking Road, Bandra West"
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    Landmark (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.landmark}
-                    onChange={(e) => setFormData({ ...formData, landmark: e.target.value })}
-                    placeholder="e.g. Near National College"
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    City *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.city}
-                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    placeholder="e.g. Mumbai"
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    State *
-                  </label>
-                  <select
-                    value={formData.state}
-                    onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black focus:outline-none focus:border-black rounded-xs"
-                  >
-                    {indianStates.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    6-Digit Postal PIN Code *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={6}
-                    value={formData.pincode}
-                    onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                    placeholder="e.g. 400050"
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs font-mono"
-                  />
-                </div>
-
-                <div className="sm:col-span-2 space-y-1 pt-1">
-                  <label className="text-black uppercase tracking-wider block text-[11px] font-bold">
-                    Delivery Notes / Special Instructions
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="e.g. Call before arrival, leave with security guard"
-                    className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Step 3: Payment Method (Cash on Delivery ONLY) */}
-            <div className="bg-[#F8F9FA] border-2 border-[#018849] p-5 sm:p-6 space-y-3 rounded-xs">
-              <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
-                <span className="w-5 h-5 rounded-full bg-[#018849] text-white text-[11px] font-mono font-bold flex items-center justify-center">
-                  3
-                </span>
-                <h3 className="font-sans font-black uppercase text-sm tracking-wider text-black">
-                  Payment Method
-                </h3>
-              </div>
-
-              <div className="p-4 border border-[#018849] bg-emerald-50/50 space-y-1.5 rounded-xs">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2.5">
-                    <input
-                      type="radio"
-                      checked
-                      readOnly
-                      className="accent-[#018849] w-4 h-4"
-                    />
-                    <span className="text-xs font-bold uppercase text-black tracking-wider">
-                      CASH ON DELIVERY (COD) ONLY
-                    </span>
-                  </div>
-                  <span className="text-[10px] uppercase bg-[#018849] text-white font-extrabold px-2 py-0.5 rounded-xs">
-                    ZERO ADVANCE
-                  </span>
-                </div>
-                <p className="text-[11px] text-gray-600 pl-6">
-                  No credit card or online payment required. Inspect your package and pay cash or UPI to the courier agent upon doorstep arrival.
-                </p>
-              </div>
-            </div>
-
+      <form onSubmit={handleSubmit} className="space-y-6">
+        
+        {/* Step 1: Contact Details */}
+        <div className="bg-[#F8F9FA] border border-gray-200 p-4 sm:p-5 space-y-4 rounded-xs">
+          <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
+            <span className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0">
+              1
+            </span>
+            <h3 className="font-sans font-black uppercase text-xs tracking-wider text-black">
+              Customer Information
+            </h3>
           </div>
 
-          {/* Right Col: Order Summary */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#F8F9FA] border border-gray-200 p-6 rounded-xs sticky top-24 space-y-5">
-              
-              <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                <h3 className="font-sans font-black uppercase text-sm tracking-wider text-black">
-                  Order Summary ({cart.reduce((t, i) => t + i.quantity, 0)})
-                </h3>
-                <Link href="/cart" className="text-xs font-bold text-gray-500 hover:text-black underline">
-                  Edit
-                </Link>
-              </div>
-
-              {/* Items List */}
-              <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
-                {cart.map((item) => (
-                  <div key={item.id} className="flex space-x-3 text-xs border-b border-gray-100 pb-2.5 last:border-0">
-                    <img
-                      src={item.product.images[0]}
-                      alt={item.product.name}
-                      className="w-12 h-14 object-cover border border-gray-200 rounded-2xs"
-                    />
-                    <div className="flex-1 flex flex-col justify-between">
-                      <div>
-                        <h4 className="font-bold text-black line-clamp-1">{item.product.name}</h4>
-                        <span className="text-gray-500 text-[10px]">
-                          {item.size} • {item.color} • Qty {item.quantity}
-                        </span>
-                      </div>
-                      <span className="font-black text-black">
-                        ₹{(item.unitPrice * item.quantity).toLocaleString('en-IN')}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Price Breakdown */}
-              <div className="border-t border-gray-200 pt-3 space-y-2 text-xs font-medium">
-                <div className="flex justify-between text-gray-600">
-                  <span>Bag Subtotal</span>
-                  <span className="font-bold text-black">₹{subtotal.toLocaleString('en-IN')}</span>
-                </div>
-
-                {discountAmount > 0 && (
-                  <div className="flex justify-between text-[#018849] font-bold">
-                    <span>Discount {appliedCoupon && `(${appliedCoupon.code})`}</span>
-                    <span>-₹{discountAmount.toLocaleString('en-IN')}</span>
-                  </div>
-                )}
-
-                <div className="flex justify-between text-gray-600">
-                  <span>Shipping Charges</span>
-                  <span>{deliveryFee === 0 ? <strong className="text-[#018849]">FREE</strong> : `₹${deliveryFee}`}</span>
-                </div>
-
-                <div className="flex justify-between text-base font-black text-black pt-2 border-t border-gray-200">
-                  <span>Total Payable (COD)</span>
-                  <span className="text-lg font-black text-black">₹{grandTotal.toLocaleString('en-IN')}</span>
-                </div>
-              </div>
-
-              {/* Submit CTA Button */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-4 bg-[#018849] hover:bg-[#016F3C] text-white font-sans font-black text-xs uppercase tracking-widest rounded-xs transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? (
-                  <span>CONFIRMING ORDER...</span>
-                ) : (
-                  <>
-                    <span>PLACE CASH ON DELIVERY ORDER</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
-
-              <div className="text-center space-y-1">
-                <p className="text-[10px] text-gray-500 font-bold flex items-center justify-center space-x-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#018849]" />
-                  <span>100% Doorstep Cash On Delivery • 14-Day Free Exchange</span>
-                </p>
-              </div>
-
+          <div className="space-y-3.5 text-xs font-sans">
+            <div className="space-y-1">
+              <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                Full Name *
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.fullName}
+                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                placeholder="e.g. Aarav Sharma"
+                className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs text-xs"
+              />
             </div>
+
+            <div className="space-y-1">
+              <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                Email Address (for order tracking) *
+              </label>
+              <input
+                type="email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                placeholder="client@example.com"
+                className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs text-xs"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                Mobile Number (10 digits for COD call) *
+              </label>
+              <div className="flex w-full min-w-0">
+                <span className="shrink-0 px-3 py-2.5 bg-gray-200 border border-r-0 border-gray-300 text-black font-mono text-xs rounded-l-xs font-bold flex items-center justify-center">
+                  +91
+                </span>
+                <input
+                  type="tel"
+                  required
+                  maxLength={10}
+                  value={formData.mobile}
+                  onChange={(e) => setFormData({ ...formData, mobile: e.target.value.replace(/\D/g, '') })}
+                  placeholder="9876543210"
+                  className="w-full min-w-0 flex-1 bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-r-xs font-mono text-xs"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Step 2: Delivery Address */}
+        <div className="bg-[#F8F9FA] border border-gray-200 p-4 sm:p-5 space-y-4 rounded-xs">
+          <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
+            <span className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0">
+              2
+            </span>
+            <h3 className="font-sans font-black uppercase text-xs tracking-wider text-black">
+              Doorstep Delivery Address
+            </h3>
+          </div>
+
+          <div className="space-y-3.5 text-xs font-sans">
+            <div className="space-y-1">
+              <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                Flat / House No. / Building Name *
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.houseNumber}
+                onChange={(e) => setFormData({ ...formData, houseNumber: e.target.value })}
+                placeholder="e.g. Flat 402, Signature Heights"
+                className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs text-xs"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                Street, Area or Colony *
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.street}
+                onChange={(e) => setFormData({ ...formData, street: e.target.value })}
+                placeholder="e.g. Linking Road, Bandra West"
+                className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs text-xs"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                Landmark (Optional)
+              </label>
+              <input
+                type="text"
+                value={formData.landmark}
+                onChange={(e) => setFormData({ ...formData, landmark: e.target.value })}
+                placeholder="e.g. Near National College"
+                className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs text-xs"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="min-w-0 space-y-1">
+                <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                  City *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.city}
+                  onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                  placeholder="e.g. Mumbai"
+                  className="w-full min-w-0 bg-white border border-gray-300 px-3 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs text-xs"
+                />
+              </div>
+
+              <div className="min-w-0 space-y-1">
+                <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                  State *
+                </label>
+                <select
+                  value={formData.state}
+                  onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                  className="w-full min-w-0 bg-white border border-gray-300 px-2 py-2.5 text-black focus:outline-none focus:border-black rounded-xs text-xs"
+                >
+                  {indianStates.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                6-Digit Postal PIN Code *
+              </label>
+              <input
+                type="text"
+                required
+                maxLength={6}
+                value={formData.pincode}
+                onChange={(e) => setFormData({ ...formData, pincode: e.target.value.replace(/\D/g, '') })}
+                placeholder="e.g. 400050"
+                className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs font-mono text-xs"
+              />
+            </div>
+
+            <div className="space-y-1 pt-1">
+              <label className="text-black uppercase tracking-wider block text-[10px] font-bold">
+                Delivery Notes / Special Instructions
+              </label>
+              <input
+                type="text"
+                value={formData.notes}
+                onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                placeholder="e.g. Call before arrival, leave with security guard"
+                className="w-full bg-white border border-gray-300 px-3.5 py-2.5 text-black placeholder:text-gray-400 focus:outline-none focus:border-black rounded-xs text-xs"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Step 3: Payment Method (Cash on Delivery ONLY) */}
+        <div className="bg-[#F8F9FA] border-2 border-[#018849] p-4 sm:p-5 space-y-3 rounded-xs">
+          <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
+            <span className="w-5 h-5 rounded-full bg-[#018849] text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0">
+              3
+            </span>
+            <h3 className="font-sans font-black uppercase text-xs tracking-wider text-black">
+              Payment Method
+            </h3>
+          </div>
+
+          <div className="p-3.5 border border-[#018849] bg-emerald-50/50 space-y-1.5 rounded-xs">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <input
+                  type="radio"
+                  checked
+                  readOnly
+                  className="accent-[#018849] w-4 h-4"
+                />
+                <span className="text-xs font-bold uppercase text-black tracking-wider">
+                  CASH ON DELIVERY (COD) ONLY
+                </span>
+              </div>
+              <span className="text-[10px] uppercase bg-[#018849] text-white font-extrabold px-2 py-0.5 rounded-xs">
+                ZERO ADVANCE
+              </span>
+            </div>
+            <p className="text-[11px] text-gray-600 pl-6">
+              No credit card or online payment required. Inspect your package and pay cash or UPI to the courier agent upon doorstep arrival.
+            </p>
+          </div>
+        </div>
+
+        {/* Step 4: Order Summary */}
+        <div className="bg-[#F8F9FA] border border-gray-200 p-4 sm:p-5 rounded-xs space-y-4">
+          
+          <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+            <h3 className="font-sans font-black uppercase text-xs tracking-wider text-black">
+              Order Summary ({cart.reduce((t, i) => t + i.quantity, 0)} items)
+            </h3>
+            <Link href="/cart" className="text-[11px] font-bold text-gray-500 hover:text-black underline">
+              Edit Bag
+            </Link>
+          </div>
+
+          {/* Items List */}
+          <div className="space-y-3 max-h-56 overflow-y-auto pr-1">
+            {cart.map((item) => (
+              <div key={item.id} className="flex space-x-3 text-xs border-b border-gray-100 pb-2.5 last:border-0">
+                <img
+                  src={item.product.images[0]}
+                  alt={item.product.name}
+                  className="w-12 h-14 object-cover border border-gray-200 rounded-2xs shrink-0"
+                />
+                <div className="flex-1 min-w-0 flex flex-col justify-between">
+                  <div>
+                    <h4 className="font-bold text-black truncate">{item.product.name}</h4>
+                    <span className="text-gray-500 text-[10px] block">
+                      {item.size} • {item.color} • Qty {item.quantity}
+                    </span>
+                  </div>
+                  <span className="font-black text-black">
+                    ₹{(item.unitPrice * item.quantity).toLocaleString('en-IN')}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Price Breakdown */}
+          <div className="border-t border-gray-200 pt-3 space-y-2 text-xs font-medium">
+            <div className="flex justify-between text-gray-600">
+              <span>Bag Subtotal</span>
+              <span className="font-bold text-black">₹{subtotal.toLocaleString('en-IN')}</span>
+            </div>
+
+            {discountAmount > 0 && (
+              <div className="flex justify-between text-[#018849] font-bold">
+                <span>Discount {appliedCoupon && `(${appliedCoupon.code})`}</span>
+                <span>-₹{discountAmount.toLocaleString('en-IN')}</span>
+              </div>
+            )}
+
+            <div className="flex justify-between text-gray-600">
+              <span>Shipping Charges</span>
+              <span>{deliveryFee === 0 ? <strong className="text-[#018849]">FREE</strong> : `₹${deliveryFee}`}</span>
+            </div>
+
+            <div className="flex justify-between text-sm font-black text-black pt-2 border-t border-gray-200">
+              <span>Total Payable (COD)</span>
+              <span className="text-base font-black text-black">₹{grandTotal.toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+
+          {/* Submit CTA Button */}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full py-3.5 bg-[#018849] hover:bg-[#016F3C] text-white font-sans font-black text-xs uppercase tracking-widest rounded-xs transition-all shadow-md flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          >
+            {isSubmitting ? (
+              <span>CONFIRMING ORDER...</span>
+            ) : (
+              <>
+                <span>PLACE CASH ON DELIVERY ORDER</span>
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
+          </button>
+
+          <div className="text-center pt-1">
+            <p className="text-[10px] text-gray-500 font-bold flex items-center justify-center space-x-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#018849] shrink-0" />
+              <span>100% Doorstep Cash On Delivery • 14-Day Free Exchange</span>
+            </p>
           </div>
 
         </div>
+
       </form>
 
     </div>
