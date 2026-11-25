@@ -4,17 +4,15 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Menu,
+  SlidersHorizontal,
   Search,
   ShoppingCart,
   Heart,
-  Tag,
+  Gift,
   X,
   ChevronRight,
   Package,
   User,
-  ShieldCheck,
-  RotateCcw,
   Sparkles
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
@@ -57,113 +55,77 @@ export const Navbar: React.FC = () => {
       {/* Top Sunflower Yellow Continuous Marquee Bar */}
       <AnnouncementBar />
 
-      {/* Main Compact Sticky Header */}
-      <header className="sticky top-[27px] sm:top-[30px] z-40 bg-white border-b border-gray-200 select-none shadow-xs">
-        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 sm:h-16">
-            
-            {/* Left: Menu Hamburger Icon */}
-            <div className="flex items-center space-x-3">
-              <button
-                onClick={() => setDrawerOpen(true)}
-                aria-label="Open Category Navigation Drawer"
-                className="p-1.5 text-black hover:bg-gray-100 rounded-sm transition-colors flex items-center space-x-2"
-              >
-                <Menu className="w-6 h-6 stroke-[2]" />
-                <span className="hidden md:inline-block text-xs font-bold uppercase tracking-wider text-black">
-                  Menu
+      {/* Kwabey Sticky Header */}
+      <header className="sticky top-0 z-40 bg-white border-b border-gray-200 px-3 py-2.5 shadow-2xs select-none">
+        <div className="flex items-center justify-between">
+          
+          {/* Left: Sliders / Filter Menu Glyph (Kwabey signature) */}
+          <button
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open Navigation Menu"
+            className="p-1 text-black hover:opacity-70 transition-opacity"
+          >
+            <SlidersHorizontal className="w-5 h-5 stroke-[2]" />
+          </button>
+
+          {/* Center: Brand Wordmark (Stylized K R O M A) */}
+          <Link href="/" className="inline-block">
+            <span className="font-black text-xl sm:text-2xl tracking-[0.25em] text-black uppercase font-sans">
+              K R O M A
+            </span>
+          </Link>
+
+          {/* Right: Gift Deals, Search, Wishlist, Cart Bag */}
+          <div className="flex items-center space-x-3">
+            {/* Deals / Gift Icon */}
+            <Link
+              href="/collections/best-sellers"
+              title="Offers & Combos"
+              className="p-1 text-black hover:text-[#018849] transition-colors"
+            >
+              <Gift className="w-5 h-5 stroke-[2]" />
+            </Link>
+
+            {/* Search Magnifying Glass */}
+            <button
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Search"
+              className="p-1 text-black hover:text-[#018849] transition-colors"
+            >
+              <Search className="w-5 h-5 stroke-[2]" />
+            </button>
+
+            {/* Wishlist Heart */}
+            <button
+              onClick={() => setIsWishlistOpen(true)}
+              aria-label="Wishlist"
+              className="relative p-1 text-black hover:text-red-500 transition-colors"
+            >
+              <Heart className={`w-5 h-5 stroke-[2] ${wishlist.length > 0 ? 'fill-black' : ''}`} />
+              {wishlist.length > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] bg-[#E02020] text-white text-[8px] font-black rounded-full flex items-center justify-center px-0.5">
+                  {wishlist.length}
                 </span>
-              </button>
+              )}
+            </button>
 
-              {/* Desktop quick links */}
-              <nav className="hidden lg:flex items-center space-x-5 pl-4 text-xs font-bold uppercase tracking-wider text-gray-700">
-                <Link href="/collections/men" className="hover:text-black transition-colors">
-                  Men
-                </Link>
-                <Link href="/collections/women" className="hover:text-black transition-colors">
-                  Women
-                </Link>
-                <Link href="/collections/new-arrivals" className="hover:text-black transition-colors">
-                  New Arrivals
-                </Link>
-                <Link href="/collections/best-sellers" className="hover:text-black transition-colors text-[#E02020]">
-                  Offers
-                </Link>
-              </nav>
-            </div>
-
-            {/* Center: KROMA Wordmark Logo */}
-            <div className="flex-1 flex justify-center text-center">
-              <Link href="/" className="inline-block py-1">
-                <span className="font-black text-2xl sm:text-3xl tracking-[0.25em] text-black uppercase font-sans">
-                  KROMA
-                </span>
-              </Link>
-            </div>
-
-            {/* Right: Offers, Search, Wishlist, Shopping Bag */}
-            <div className="flex items-center space-x-2 sm:space-x-3.5">
-              
-              {/* Offers / Deals Icon */}
-              <Link
-                href="/collections/best-sellers"
-                title="Active Promotions & Combos"
-                className="p-1.5 text-black hover:text-[#018849] transition-colors relative"
-              >
-                <Tag className="w-5 h-5 stroke-[2]" />
-              </Link>
-
-              {/* Search Magnifying Glass */}
-              <button
-                onClick={() => setIsSearchOpen(true)}
-                aria-label="Search Catalog"
-                className="p-1.5 text-black hover:text-[#018849] transition-colors"
-              >
-                <Search className="w-5 h-5 stroke-[2]" />
-              </button>
-
-              {/* Wishlist Heart with Live Badge */}
-              <button
-                onClick={() => setIsWishlistOpen(true)}
-                aria-label="Saved Wishlist"
-                className="relative p-1.5 text-black hover:text-red-500 transition-colors"
-              >
-                <Heart className={`w-5 h-5 stroke-[2] ${wishlist.length > 0 ? 'fill-black' : ''}`} />
-                {wishlist.length > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] bg-[#E02020] text-white text-[9px] font-black rounded-full flex items-center justify-center px-0.5">
-                    {wishlist.length}
-                  </span>
-                )}
-              </button>
-
-              {/* Shopping Bag with Live Counter */}
-              <button
-                onClick={() => setIsCartOpen(true)}
-                aria-label="Shopping Bag"
-                className="relative p-1.5 text-black hover:opacity-80 transition-opacity"
-              >
-                <ShoppingCart className="w-5 h-5 stroke-[2]" />
-                <span className="absolute -top-1 -right-1.5 min-w-[18px] h-[18px] bg-black text-white text-[10px] font-black rounded-full flex items-center justify-center px-0.5">
-                  {cartCount}
-                </span>
-              </button>
-
-              {/* Account icon on desktop */}
-              <Link
-                href={user ? (user.role === 'admin' ? '/admin' : '/account') : '/account/login'}
-                className="hidden sm:inline-flex p-1.5 text-black hover:text-[#018849] transition-colors"
-                title={user ? `Signed in as ${user.fullName}` : 'Sign In'}
-              >
-                <User className="w-5 h-5 stroke-[2]" />
-              </Link>
-
-            </div>
-
+            {/* Shopping Cart Bag with Circular Badge */}
+            <button
+              onClick={() => setIsCartOpen(true)}
+              aria-label="Shopping Cart"
+              className="relative p-1 text-black"
+            >
+              <ShoppingCart className="w-5 h-5 stroke-[2]" />
+              <span className="absolute -top-1 -right-1.5 min-w-[16px] h-[16px] bg-black text-white text-[9px] font-black rounded-full flex items-center justify-center px-0.5">
+                {cartCount}
+              </span>
+            </button>
           </div>
+
         </div>
       </header>
 
-      {/* Sliding Shopping Category Drawer */}
+      {/* Kwabey Left Slide-Out Navigation Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex">
           {/* Backdrop */}
@@ -173,13 +135,13 @@ export const Navbar: React.FC = () => {
           />
 
           {/* Drawer Panel */}
-          <div className="relative w-[340px] max-w-[85vw] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200 text-black">
+          <div className="relative w-[300px] max-w-[80vw] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200 text-black">
             
             {/* Drawer Top Header */}
             <div className="p-4 border-b border-gray-200 flex items-center justify-between bg-[#F8F9FA]">
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-500">
-                  Fashion Directory
+                  Shop Directory
                 </span>
                 <h3 className="font-black text-lg tracking-widest uppercase text-black">
                   K R O M A
@@ -195,7 +157,7 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* Cash on Delivery Notice */}
-            <div className="bg-[#FFD900] px-4 py-2 border-b border-[#E6C400] text-black text-[11px] font-extrabold flex items-center justify-between">
+            <div className="bg-[#FFD100] px-4 py-2 border-b border-[#E6BC00] text-black text-[11px] font-black flex items-center justify-between">
               <span>⚡ 100% Cash On Delivery Pan-India</span>
               <span className="bg-black text-white px-1.5 py-0.5 text-[9px] rounded-xs uppercase">COD</span>
             </div>
@@ -207,7 +169,7 @@ export const Navbar: React.FC = () => {
                   key={cat.name}
                   href={cat.href}
                   onClick={() => setDrawerOpen(false)}
-                  className="flex items-center justify-between px-5 py-3 hover:bg-[#F8F9FA] transition-colors group"
+                  className="flex items-center justify-between px-4 py-3 hover:bg-[#F8F9FA] transition-colors group"
                 >
                   <span className="text-xs font-bold uppercase tracking-wide text-black group-hover:text-[#018849] transition-colors">
                     {cat.name}
@@ -218,13 +180,13 @@ export const Navbar: React.FC = () => {
                         {cat.badge}
                       </span>
                     )}
-                    <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
+                    <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-black transition-all" />
                   </div>
                 </Link>
               ))}
             </div>
 
-            {/* Bottom Actions: Account, Orders, Support */}
+            {/* Bottom Actions */}
             <div className="p-4 border-t border-gray-200 bg-[#F8F9FA] space-y-2">
               <Link
                 href="/track-order"
@@ -254,11 +216,6 @@ export const Navbar: React.FC = () => {
                   <span>Admin Dashboard</span>
                 </Link>
               )}
-
-              <div className="pt-2 text-[10px] text-gray-500 flex items-center justify-between border-t border-gray-200">
-                <span>Free 14-day doorstep exchange</span>
-                <span>BlueDart Express</span>
-              </div>
             </div>
 
           </div>

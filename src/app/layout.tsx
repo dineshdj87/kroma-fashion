@@ -14,13 +14,6 @@ export const metadata: Metadata = {
   title: 'KROMA — Dress Like You Mean It | Modern Indian Streetwear',
   description: 'Shop Trendy Boxy Full Sleeves, Heavyweight 280 GSM Graphic Tees, French Terry Hoodies & Utility Cargos. 100% Cash On Delivery Available Across India.',
   keywords: 'KROMA, Kwabey, Indian streetwear, oversized t-shirts, boxy full sleeves, cash on delivery fashion, graphic tees, hoodies, Gen Z clothing',
-  openGraph: {
-    title: 'KROMA — Dress Like You Mean It',
-    description: 'Look expensive. Spend sensibly. Live dramatically. 100% Cash On Delivery across India.',
-    siteName: 'KROMA Fashion',
-    locale: 'en_IN',
-    type: 'website',
-  },
 };
 
 export default function RootLayout({
@@ -38,27 +31,30 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-white text-[#111111] antialiased overflow-x-hidden min-h-screen font-sans selection:bg-[#FFD900] selection:text-black">
-        <StoreProvider>
-          {/* Main Top Announcement Bar & Sticky Header */}
-          <Navbar />
+      <body className="bg-white lg:bg-[#F2F2F2] text-[#2E2E2E] antialiased overflow-x-hidden min-h-screen font-sans">
+        {/* Kwabey Exact Mobile-First Centered Container Frame */}
+        <div className="w-full max-w-[480px] mx-auto bg-white min-h-screen flex flex-col shadow-2xl relative border-x border-gray-200">
+          <StoreProvider>
+            {/* Top Yellow Marquee Ticker & Sticky Header */}
+            <Navbar />
 
-          {/* Full-width Responsive Body */}
-          <main className="flex-1 bg-white min-h-[calc(100vh-140px)] pb-16 sm:pb-0">{children}</main>
+            {/* Page Body */}
+            <main className="flex-1 bg-white pb-14">{children}</main>
 
-          {/* Site Footer */}
-          <Footer />
+            {/* Footer */}
+            <Footer />
 
-          {/* Sticky Bottom COD Sale Banner on Mobile */}
-          <FloatingSaleBanner />
+            {/* Kwabey Bottom Sale Countdown Banner */}
+            <FloatingSaleBanner />
 
-          {/* Global Modals & Slide-out Drawers */}
-          <CartDrawer />
-          <WishlistDrawer />
-          <QuickViewModal />
-          <SearchModal />
-          <ToastNotification />
-        </StoreProvider>
+            {/* Global Interactive Modals & Drawers */}
+            <CartDrawer />
+            <WishlistDrawer />
+            <QuickViewModal />
+            <SearchModal />
+            <ToastNotification />
+          </StoreProvider>
+        </div>
       </body>
     </html>
   );
