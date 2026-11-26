@@ -60,6 +60,7 @@ export async function POST(request: Request) {
       validatedOrderItems.push({
         productId: product.id,
         name: product.name,
+        sku: product.sku || null,
         image: product.images[0],
         size: item.size || 'M',
         color: item.color || 'Standard',
