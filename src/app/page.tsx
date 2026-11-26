@@ -109,7 +109,44 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. PROMO CARD: EXCITING OFFERS (BUY ANY SHIRT UNDER ₹999)                 */}
+      {/* 3. SPLIT BANNER: SHOP MEN / SHOP WOMEN (PLACED ABOVE ₹999 SHIRT BANNER)   */}
+      {/* ========================================================================= */}
+      <section className="grid grid-cols-2 gap-0.5 bg-black">
+        {/* Left: shop MEN (Cyan Background) */}
+        <Link
+          href="/collections/men"
+          className="relative aspect-[3/4] bg-[#00C2CB] overflow-hidden group block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop"
+            alt="Shop Men"
+            className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-103 transition-transform"
+          />
+          <div className="absolute top-3 left-3 select-none">
+            <span className="text-white text-xs font-serif italic lowercase block">shop</span>
+            <span className="text-white text-xl font-black uppercase tracking-tight block -mt-1">MEN</span>
+          </div>
+        </Link>
+
+        {/* Right: shop WOMEN (Lavender Background) */}
+        <Link
+          href="/collections/women"
+          className="relative aspect-[3/4] bg-[#D8B4E2] overflow-hidden group block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop"
+            alt="Shop Women"
+            className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-103 transition-transform"
+          />
+          <div className="absolute top-3 left-3 select-none">
+            <span className="text-[#E02020] text-xs font-serif italic lowercase block">shop</span>
+            <span className="text-[#E02020] text-xl font-black uppercase tracking-tight block -mt-1">WOMEN</span>
+          </div>
+        </Link>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 4. PROMO CARD: EXCITING OFFERS (BUY ANY SHIRT UNDER ₹999)                 */}
       {/* ========================================================================= */}
       <section className="py-3 px-2.5 bg-[#F8F9FA]">
         <Link
@@ -226,41 +263,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
-      {/* ========================================================================= */}
-      {/* 8. SHOP MEN & SHOP WOMEN SPLIT CARDS (COMPACT QUICK JUMP)                 */}
-      {/* ========================================================================= */}
-      <section className="grid grid-cols-2 gap-0.5 bg-black mt-2">
-        <Link
-          href="/collections/men"
-          className="relative aspect-[3/4] bg-[#00C2CB] overflow-hidden group block"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop"
-            alt="Shop Men"
-            className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-103 transition-transform"
-          />
-          <div className="absolute top-3 left-3 select-none">
-            <span className="text-white text-xs font-serif italic lowercase block">shop</span>
-            <span className="text-white text-xl font-black uppercase tracking-tight block -mt-1">MEN</span>
-          </div>
-        </Link>
-
-        <Link
-          href="/collections/women"
-          className="relative aspect-[3/4] bg-[#D8B4E2] overflow-hidden group block"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop"
-            alt="Shop Women"
-            className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-103 transition-transform"
-          />
-          <div className="absolute top-3 left-3 select-none">
-            <span className="text-[#E02020] text-xs font-serif italic lowercase block">shop</span>
-            <span className="text-[#E02020] text-xl font-black uppercase tracking-tight block -mt-1">WOMEN</span>
-          </div>
-        </Link>
-      </section>
 
     </div>
   );
