@@ -3,15 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { RotateCcw } from 'lucide-react';
-import { useStore } from '@/context/StoreContext';
-import { ProductCard } from '@/components/ProductCard';
 
 export default function HomePage() {
-  const { products } = useStore();
-
-  const primaryDrops = products.slice(0, 8);
-  const secondaryDrops = products.slice(8, 12);
-
   return (
     <div className="bg-white text-[#2E2E2E]">
       
@@ -347,7 +340,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* 9. SECTION: EXCITING OFFERS (Screenshot 5 & Image 2)                      */}
       {/* ========================================================================= */}
-      <section className="py-4 bg-[#F8F9FA]">
+      <section className="py-4 bg-[#F8F9FA] pb-6">
         <div className="text-center pb-2">
           <h2 className="text-base font-extrabold uppercase tracking-wide text-black inline-block relative">
             Exciting Offers
@@ -355,10 +348,10 @@ export default function HomePage() {
           </h2>
         </div>
 
-        {/* Promo Banner Card */}
+        {/* Promo Banner Card 1: Regular Fit Shirts */}
         <div className="px-2.5">
           <Link
-            href="/collections/best-sellers"
+            href="/collections/men"
             className="block relative bg-white border border-gray-200 rounded-xs overflow-hidden shadow-2xs group"
           >
             <div className="relative aspect-[16/10] bg-gray-50 flex items-center justify-between overflow-hidden">
@@ -386,72 +379,39 @@ export default function HomePage() {
             </div>
           </Link>
         </div>
-      </section>
 
-      {/* ========================================================================= */}
-      {/* 10. PRODUCT GRID: MEN - T SHIRTS & STREETWEAR (From Client Video)         */}
-      {/* ========================================================================= */}
-      <section className="py-3 bg-white">
-        <div className="py-2 px-3 text-center border-b border-gray-100 mb-2">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-black">
-            Men - T Shirts &amp; Streetwear
-          </h2>
-        </div>
+        {/* Promo Banner Card 2: Buy Any 3 Oversized T-Shirts with Hoodie Photo */}
+        <div className="px-2.5 mt-3">
+          <Link
+            href="/collections/best-sellers"
+            className="block relative bg-white border border-gray-200 rounded-xs overflow-hidden shadow-2xs group"
+          >
+            <div className="relative aspect-[16/10] bg-gray-50 flex items-center justify-between overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1000&auto=format&fit=crop"
+                alt="Buy Any 3 Oversized T-Shirts"
+                className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-300"
+              />
 
-        <div className="p-2 sm:p-2.5">
-          <div className="grid grid-cols-2 gap-2">
-            {primaryDrops.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 11. COMBO DEAL BANNER: BUY 3 OVERSIZED TEES @ ₹999 (From Client Video)    */}
-      {/* ========================================================================= */}
-      <section className="p-2 bg-[#F8F9FA]">
-        <div className="bg-[#FFE600] p-4 text-center text-black border border-[#FFD100] rounded-xs space-y-1.5 shadow-2xs">
-          <span className="text-[10px] font-extrabold bg-black text-white px-2 py-0.5 uppercase rounded-xs">
-            COMBO DEAL
-          </span>
-          <h3 className="text-base font-extrabold uppercase tracking-tight">
-            BUY ANY 3 OVERSIZED TEES @ ₹999
-          </h3>
-          <p className="text-[11px] font-medium text-gray-800">
-            Cash On Delivery available across India • Code: <strong>GRAB04</strong>
-          </p>
-          <div className="pt-1">
-            <Link
-              href="/collections/best-sellers"
-              className="inline-block px-4 py-1.5 bg-black text-white text-[10px] font-extrabold uppercase rounded-xs hover:bg-gray-900 transition-colors"
-            >
-              CLAIM COMBO NOW →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 12. SECONDARY PRODUCT GRID: BEST SELLERS & HOODIES (From Client Video)    */}
-      {/* ========================================================================= */}
-      {secondaryDrops.length > 0 && (
-        <section className="py-3 bg-white">
-          <div className="py-2 px-3 text-center border-b border-gray-100 mb-2">
-            <h2 className="text-sm font-extrabold uppercase tracking-wide text-black">
-              Best Sellers &amp; Hoodies
-            </h2>
-          </div>
-
-          <div className="p-2 sm:p-2.5">
-            <div className="grid grid-cols-2 gap-2">
-              {secondaryDrops.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              {/* Text overlay */}
+              <div className="absolute inset-0 p-4 flex flex-col justify-center bg-gradient-to-r from-white/95 via-white/80 to-transparent max-w-[65%]">
+                <span className="text-[9px] font-extrabold uppercase text-gray-500 tracking-wider">
+                  COMBO DEAL • CODE: GRAB04
+                </span>
+                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-black leading-tight mt-0.5">
+                  BUY ANY 3 OVERSIZED<br />
+                  <span className="text-2xl sm:text-3xl font-black">T-SHIRTS @ ₹999</span>
+                </h3>
+                <div className="pt-2">
+                  <span className="inline-block px-3 py-1 bg-black text-white text-[9px] font-black uppercase tracking-wider rounded-xs">
+                    VIEW MORE
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </Link>
+        </div>
+      </section>
 
     </div>
   );

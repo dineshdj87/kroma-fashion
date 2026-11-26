@@ -8,7 +8,7 @@ export const AnnouncementBar: React.FC = () => {
   const { tickerMessages } = useStore();
   const activeMessages = tickerMessages.filter((m) => m.isActive);
 
-  const fallbackText = "BLACK FRIDAY SALE IS NOW LIVE | 100% CASH ON DELIVERY PAN-INDIA | BUY ANY 3 OVERSIZED TEES @ ₹999 | USE CODE: KROMA10 | 14-DAY DOORSTEP EXCHANGES";
+  const fallbackText = "BLACK FRIDAY SALE IS NOW LIVE | 100% CASH ON DELIVERY PAN-INDIA | BUY ANY 3 OVERSIZED T-SHIRTS @ ₹999 | USE CODE: KROMA10 | 14-DAY DOORSTEP EXCHANGES";
 
   const messageString = activeMessages.length > 0
     ? activeMessages.map((m) => m.text).join('   |   ')

@@ -25,7 +25,7 @@ export const BRAND_STORY = {
 };
 
 export const TICKER_MESSAGES: TickerMessage[] = [
-  { id: 'tm-1', text: '⚡ BLACK FRIDAY SALE IS LIVE! BUY ANY 3 OVERSIZED TEES @ ₹999 • USE CODE KROMA10 ⚡', linkUrl: '/collections/men', isActive: true },
+  { id: 'tm-1', text: '⚡ BLACK FRIDAY SALE IS LIVE! BUY ANY 3 OVERSIZED T-SHIRTS @ ₹999 • USE CODE KROMA10 ⚡', linkUrl: '/collections/men', isActive: true },
   { id: 'tm-2', text: '🔥 YOUR WARDROBE CALLED. IT NEEDS ATTENTION. • 100% CASH ON DELIVERY PAN-INDIA 🔥', linkUrl: '/collections/new-arrivals', isActive: true },
   { id: 'tm-3', text: '✨ GOOD OUTFITS. BETTER PRICES. FREE EXPRESS SHIPPING ON ALL ORDERS ABOVE ₹999 ✨', linkUrl: '/collections/best-sellers', isActive: true },
   { id: 'tm-4', text: '⚡ YOUR NEXT FAVOURITE FIT IS HERE. 14-DAY DOORSTEP EXCHANGES WITH ZERO HASSLE ⚡', linkUrl: '/collections/women', isActive: true },

@@ -31,7 +31,7 @@ export const FloatingSaleBanner: React.FC = () => {
     <div className="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-[480px] bg-[#FFF67A] border-t border-[#FFD100] px-3 py-1.5 flex items-center justify-between shadow-lg select-none">
       <Link href="/collections/best-sellers" className="flex-1 flex flex-col pr-2">
         <span className="text-[11px] font-bold text-black leading-tight truncate">
-          BUY ANY 3 OVERSIZED TEES @ ₹999 (GRAB04)
+          BUY ANY 3 OVERSIZED T-SHIRTS @ ₹999 (GRAB04)
         </span>
         <div className="flex items-center space-x-1 text-[11px] font-bold text-black mt-0.5">
           <span>ENDS IN :</span>
