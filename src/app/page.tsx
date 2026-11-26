@@ -3,42 +3,148 @@
 import React from 'react';
 import Link from 'next/link';
 import { RotateCcw } from 'lucide-react';
+import { HeroCarousel } from '@/components/HeroCarousel';
 
 export default function HomePage() {
   return (
     <div className="bg-white text-[#2E2E2E]">
       
       {/* ========================================================================= */}
-      {/* 1. HERO CAMPAIGN BANNER: EXPLORE BOXY FULL SLEEVES (Screenshot 1 & 2)     */}
+      {/* 1. HERO CAROUSEL: EXPLORE BOXY FULL SLEEVES & OVERSIZED FIT (MOVING SLIDER) */}
       {/* ========================================================================= */}
-      <section className="relative w-full overflow-hidden bg-gray-900 aspect-[3/4] sm:aspect-[4/5]">
-        <Link href="/collections/men" className="block w-full h-full relative">
-          <img
-            src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop"
-            alt="Explore Boxy Full Sleeves T-Shirt"
-            className="w-full h-full object-cover object-center filter brightness-95"
-            loading="eager"
-          />
+      <HeroCarousel />
 
-          {/* Exact Text Overlay matching Kwabey screenshot 1 & 2 */}
-          <div className="absolute top-5 left-5 right-5 pointer-events-none select-none">
-            <div className="flex flex-col">
-              <span className="text-white text-base sm:text-lg font-black uppercase tracking-tight leading-none drop-shadow-md">
-                EXPLORE
-              </span>
-              <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#E5FF00] leading-none drop-shadow-md mt-0.5">
-                BOXY FULL SLEEVES
-              </h1>
-              <span className="text-white text-base sm:text-lg font-black uppercase tracking-tight leading-none text-right pr-4 drop-shadow-md mt-0.5">
-                T-SHIRT
-              </span>
-            </div>
+      {/* ========================================================================= */}
+      {/* 2. STRIP 1: MADE WITH LOVE IN INDIA 🇮🇳                                    */}
+      {/* ========================================================================= */}
+      <section className="bg-black text-white text-center py-2.5 select-none">
+        <span className="text-[11px] font-black uppercase tracking-widest">
+          MADE WITH LOVE IN INDIA 🇮🇳
+        </span>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 3. SPLIT 2-UP BANNER: SHOP MEN / SHOP WOMEN                                */}
+      {/* ========================================================================= */}
+      <section className="grid grid-cols-2 gap-0.5 bg-black">
+        {/* Left: shop MEN (Cyan Background) */}
+        <Link
+          href="/collections/men"
+          className="relative aspect-[3/4] bg-[#00C2CB] overflow-hidden group block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop"
+            alt="Shop Men"
+            className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-103 transition-transform duration-300"
+          />
+          <div className="absolute top-3 left-3 select-none">
+            <span className="text-white text-xs font-serif italic lowercase block">shop</span>
+            <span className="text-white text-xl font-black uppercase tracking-tight block -mt-1">MEN</span>
+          </div>
+        </Link>
+
+        {/* Right: shop WOMEN (Lavender Background) */}
+        <Link
+          href="/collections/women"
+          className="relative aspect-[3/4] bg-[#D8B4E2] overflow-hidden group block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop"
+            alt="Shop Women"
+            className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-103 transition-transform duration-300"
+          />
+          <div className="absolute top-3 left-3 select-none">
+            <span className="text-[#E02020] text-xs font-serif italic lowercase block">shop</span>
+            <span className="text-[#E02020] text-xl font-black uppercase tracking-tight block -mt-1">WOMEN</span>
           </div>
         </Link>
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. STRIP 1: 3-UP VALUE PROPOSITIONS (Screenshot 3 & Image 3)              */}
+      {/* 4. FULL-WIDTH BANNER: REGULAR T SHIRTS (Authentic Studio Duo Photo)       */}
+      {/* ========================================================================= */}
+      <section className="relative w-full aspect-[4/5] bg-black overflow-hidden">
+        <Link href="/collections/men" className="block w-full h-full relative group">
+          <img
+            src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop"
+            alt="Regular T Shirts"
+            className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-102 transition-transform duration-500"
+          />
+          <div className="absolute bottom-5 left-5 pointer-events-none select-none">
+            <h2 className="text-3xl font-black text-white uppercase tracking-tight drop-shadow-md">
+              Regular T Shirts
+            </h2>
+          </div>
+        </Link>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 5. 2-COLUMN SPLIT CARDS: HOODIES, JACKETS & DESIGNER T-SHIRTS             */}
+      {/* ========================================================================= */}
+      <section className="grid grid-cols-2 gap-0.5 bg-white">
+        
+        {/* Row 1 Left: Graphic Tee on Mint Green */}
+        <Link
+          href="/collections/men"
+          className="relative aspect-[3/4] bg-[#98D8AA] overflow-hidden group block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800&auto=format&fit=crop"
+            alt="Graphic T-Shirts"
+            className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-300"
+          />
+        </Link>
+
+        {/* Row 1 Right: Lavender Hoodie */}
+        <Link
+          href="/collections/men"
+          className="relative aspect-[3/4] bg-[#B8C0FF] overflow-hidden group block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800&auto=format&fit=crop"
+            alt="Hoodies"
+            className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-300"
+          />
+        </Link>
+
+        {/* Row 2 Left: MEN JACKETS (Yellow Background) */}
+        <Link
+          href="/collections/men"
+          className="relative aspect-[3/4] bg-[#E5A93C] overflow-hidden group block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop"
+            alt="Men Jackets"
+            className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-300"
+          />
+          <div className="absolute top-2.5 right-2.5 text-right select-none">
+            <span className="text-white text-[10px] font-black uppercase tracking-wider block drop-shadow-sm leading-tight">
+              MEN<br />JACKETS
+            </span>
+          </div>
+        </Link>
+
+        {/* Row 2 Right: DESIGNER T-SHIRTS (Caramel/Tan Background) */}
+        <Link
+          href="/collections/men"
+          className="relative aspect-[3/4] bg-[#C59B6D] overflow-hidden group block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop"
+            alt="Designer T-Shirts"
+            className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-300"
+          />
+          <div className="absolute top-2.5 right-2.5 text-right select-none">
+            <span className="text-white text-[10px] font-black uppercase tracking-wider block drop-shadow-sm leading-tight">
+              DESIGNER<br />T-SHIRTS
+            </span>
+          </div>
+        </Link>
+
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 6. STRIP 2: 3-UP VALUE PROPOSITIONS (Matching Kwabey screenshot)           */}
       {/* ========================================================================= */}
       <section className="bg-[#222222] text-white py-3 px-3 select-none">
         <div className="grid grid-cols-3 gap-1 text-center items-center">
@@ -79,7 +185,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. SECTION: DISCOVER CATEGORIES (Screenshot 3 & Image 3)                  */}
+      {/* 7. SECTION: DISCOVER CATEGORIES (6 Colored Cards)                         */}
       {/* ========================================================================= */}
       <section className="py-4 bg-white">
         
@@ -200,136 +306,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. STRIP 2: MADE WITH LOVE IN INDIA 🇮🇳 (Screenshot 4 & Image 1 & 4)       */}
-      {/* ========================================================================= */}
-      <section className="bg-black text-white text-center py-2.5 select-none">
-        <span className="text-[11px] font-black uppercase tracking-widest">
-          MADE WITH LOVE IN INDIA 🇮🇳
-        </span>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 5. SPLIT 2-UP BANNER: SHOP MEN / SHOP WOMEN (Screenshot 4 & Image 4)       */}
-      {/* ========================================================================= */}
-      <section className="grid grid-cols-2 gap-0.5 bg-black">
-        {/* Left: shop MEN (Cyan Background) */}
-        <Link
-          href="/collections/men"
-          className="relative aspect-[3/4] bg-[#00C2CB] overflow-hidden group block"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop"
-            alt="Shop Men"
-            className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-103 transition-transform"
-          />
-          <div className="absolute top-3 left-3 select-none">
-            <span className="text-white text-xs font-serif italic lowercase block">shop</span>
-            <span className="text-white text-xl font-black uppercase tracking-tight block -mt-1">MEN</span>
-          </div>
-        </Link>
-
-        {/* Right: shop WOMEN (Lavender Background) */}
-        <Link
-          href="/collections/women"
-          className="relative aspect-[3/4] bg-[#D8B4E2] overflow-hidden group block"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop"
-            alt="Shop Women"
-            className="w-full h-full object-cover object-top filter brightness-95 group-hover:scale-103 transition-transform"
-          />
-          <div className="absolute top-3 left-3 select-none">
-            <span className="text-[#E02020] text-xs font-serif italic lowercase block">shop</span>
-            <span className="text-[#E02020] text-xl font-black uppercase tracking-tight block -mt-1">WOMEN</span>
-          </div>
-        </Link>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 6. FULL-WIDTH CAMPAIGN: REGULAR T SHIRTS / OVERSIZED FIT (Image 1 & 4)    */}
-      {/* ========================================================================= */}
-      <section className="relative w-full aspect-[4/5] bg-black overflow-hidden">
-        <Link href="/collections/men" className="block w-full h-full relative">
-          <img
-            src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop"
-            alt="Regular T Shirts"
-            className="w-full h-full object-cover object-center filter brightness-90"
-          />
-          <div className="absolute bottom-5 left-5 pointer-events-none select-none">
-            <h2 className="text-3xl font-black text-white uppercase tracking-tight drop-shadow-md">
-              Regular T Shirts
-            </h2>
-          </div>
-        </Link>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 7. 2-COLUMN CATEGORY SPLIT CARDS (Screenshot 5 & Image 2)                 */}
-      {/* ========================================================================= */}
-      <section className="grid grid-cols-2 gap-0.5 bg-white">
-        
-        {/* Row 1 Left: Graphic Tee on Lime Green */}
-        <Link
-          href="/collections/men"
-          className="relative aspect-[3/4] bg-[#98D8AA] overflow-hidden group block"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800&auto=format&fit=crop"
-            alt="Graphic Tees"
-            className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform"
-          />
-        </Link>
-
-        {/* Row 1 Right: Lavender Hoodie */}
-        <Link
-          href="/collections/men"
-          className="relative aspect-[3/4] bg-[#B8C0FF] overflow-hidden group block"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800&auto=format&fit=crop"
-            alt="Hoodies"
-            className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform"
-          />
-        </Link>
-
-        {/* Row 2 Left: MEN JACKETS (Yellow Background) */}
-        <Link
-          href="/collections/men"
-          className="relative aspect-[3/4] bg-[#E5A93C] overflow-hidden group block"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop"
-            alt="Men Jackets"
-            className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform"
-          />
-          <div className="absolute top-2.5 right-2.5 text-right select-none">
-            <span className="text-white text-[10px] font-black uppercase tracking-wider block drop-shadow-sm leading-tight">
-              MEN<br />JACKETS
-            </span>
-          </div>
-        </Link>
-
-        {/* Row 2 Right: DESIGNER T-SHIRTS (Caramel/Tan Background) */}
-        <Link
-          href="/collections/men"
-          className="relative aspect-[3/4] bg-[#C59B6D] overflow-hidden group block"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop"
-            alt="Designer T-Shirts"
-            className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform"
-          />
-          <div className="absolute top-2.5 right-2.5 text-right select-none">
-            <span className="text-white text-[10px] font-black uppercase tracking-wider block drop-shadow-sm leading-tight">
-              DESIGNER<br />T-SHIRTS
-            </span>
-          </div>
-        </Link>
-
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 8. STRIP 3: OVER 1 MILLION HAPPY CUSTOMERS (Screenshot 5 & Image 2)       */}
+      {/* 8. STRIP 3: OVER 1 MILLION HAPPY CUSTOMERS                                */}
       {/* ========================================================================= */}
       <section className="bg-black text-white text-center py-2.5 select-none">
         <span className="text-[11px] font-black uppercase tracking-widest">
@@ -338,7 +315,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 9. SECTION: EXCITING OFFERS (Screenshot 5 & Image 2)                      */}
+      {/* 9. SECTION: EXCITING OFFERS (2 High-Converting Campaign Cards)            */}
       {/* ========================================================================= */}
       <section className="py-4 bg-[#F8F9FA] pb-6">
         <div className="text-center pb-2">
